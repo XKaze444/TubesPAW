@@ -1,92 +1,137 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Show</title>
+@section('title', 'Detail Role')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pengguna.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/roleshow.css') }}">
+@endpush
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            background: #121212;
-        }
+@section('content')
+<div class="page rs-page">
 
-        .animation-container {
-            position: relative;
-            width: 250px;
-            height: 350px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-        }
+    <div class="rs-header">
+        <div>
+            <h1>Detail Role</h1>
+            <p>Informasi role dan hak akses yang dimilikinya.</p>
+        </div>
 
-        /* Animasi melompat */
-        .jump {
-            position: absolute;
-            bottom: 0;
-            animation: jump 1.2s ease-in-out infinite;
-        }
-
-        /* Animasi berputar */
-        .spin {
-            width: 180px;
-            height: 180px;
-            object-fit: contain;
-            animation: spin 1.5s linear infinite;
-        }
-
-        @keyframes jump {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-180px);
-            }
-        }
-
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Responsif */
-        @media (max-width: 600px) {
-            .spin {
-                width: 140px;
-                height: 140px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="animation-container">
-        <div class="jump">
-            <img
-                src="{{ asset('images/nadip.jpg') }}"
-                alt="Animated Image"
-                class="spin"
-            >
+        <div class="rs-header-actions">
+            <a href="{{ route('roles.index') }}" class="u-btn">Kembali</a>
+            <a href="{{ route('roles.edit', $role->id) }}" class="u-btn">Edit</a>
         </div>
     </div>
 
-</body>
-</html>
+    {{-- RINGKASAN ROLE --}}
+    <section class="rs-card rs-summary" style="{{ $role->color_style }}">
+        <div class="u-icon u-{{ $role->name }}">
+            <span class="u-glyph"
+                  style="--icon: url('{{ asset('icons/roles/' . ($role->icon ?? 'profile.svg')) }}')"></span>
+        </div>
+
+        <div class="rs-summary-info">
+            <h2>{{ ucfirst($role->name) }}</h2>
+            <p>{{ $role->description ?: 'Tidak ada deskripsi role.' }}</p>
+        </div>
+
+        <span class="u-badge u-{{ $role->name }}">{{ $role->users_count }} Pengguna</span>
+    </section>
+
+    {{-- INFORMASI --}}
+    <section class="rs-card">
+        <h3>Informasi Role</h3>
+
+        <dl class="rs-grid">
+            <div class="rs-item">
+                <dt>Nama role</dt>
+                <dd>{{ $role->name }}</dd>
+            </div>
+            <div class="rs-item">
+                <dt>Jenis</dt>
+                <dd>{{ $isCore ? 'Role inti (nama dikunci, tidak bisa dihapus)' : 'Role kustom' }}</dd>
+            </div>
+            <div class="rs-item">
+                <dt>Jumlah pengguna</dt>
+                <dd>{{ $role->users_count }}</dd>
+            </div>
+            <div class="rs-item">
+                <dt>Jumlah permission</dt>
+                <dd>{{ $role->permissions->count() }} dari {{ $allPermissions->count() }}</dd>
+            </div>
+            <div class="rs-item">
+                <dt>Dibuat</dt>
+                <dd>{{ $role->created_at?->format('d M Y, H:i') ?? '-' }}</dd>
+            </div>
+            <div class="rs-item">
+                <dt>Terakhir diubah</dt>
+                <dd>{{ $role->updated_at?->format('d M Y, H:i') ?? '-' }}</dd>
+            </div>
+        </dl>
+
+        @if ($users->isNotEmpty())
+            <div class="rs-divider"></div>
+            <h3>Pengguna dengan role ini</h3>
+            <ul class="rs-users">
+                @foreach ($users as $user)
+                    <li><strong>{{ $user->name }}</strong> <span>{{ $user->email }}</span></li>
+                @endforeach
+            </ul>
+            @if ($role->users_count > $users->count())
+                <p class="rs-note">dan {{ $role->users_count - $users->count() }} pengguna lainnya.
+                    <a href="{{ route('pengguna.index') }}">Lihat Daftar Pengguna</a></p>
+            @endif
+        @endif
+    </section>
+
+    {{-- HAK AKSES FITUR --}}
+    <section class="rs-card">
+        <h3>Hak Akses Fitur</h3>
+
+        @if ($isCore)
+            @if ($role->name === 'admin')
+                <p class="rs-note">Admin otomatis lolos semua pengecekan hak akses (Gate), jadi daftar di bawah adalah fitur yang memang disediakan untuk admin.</p>
+            @endif
+
+            @foreach ($features as $group => $items)
+                <div class="rs-group">
+                    <h4>{{ $group }}</h4>
+                    <ul class="rs-access">
+                        @foreach ($items as $item)
+                            <li class="{{ $item['allowed'] ? 'is-allowed' : 'is-denied' }}">
+                                <span class="rs-mark" aria-hidden="true">{{ $item['allowed'] ? '✓' : '✕' }}</span>
+                                <div>
+                                    <strong>{{ $item['name'] }}</strong>
+                                    <small>{{ $item['detail'] }}</small>
+                                </div>
+                                <span class="rs-state">{{ $item['allowed'] ? 'Boleh' : 'Tidak boleh' }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
+        @else
+            <p class="rs-note">Role kustom tidak punya daftar fitur bawaan. Hak aksesnya ditentukan oleh permission di bawah.</p>
+        @endif
+    </section>
+
+    {{-- PERMISSION --}}
+    <section class="rs-card">
+        <h3>Permission Manajemen Role</h3>
+        <p class="rs-note">Permission ini dipakai untuk membatasi akses ke halaman Manajemen Role.</p>
+
+        <ul class="rs-perms">
+            @forelse ($allPermissions as $permission)
+                @php $has = in_array($permission->id, $grantedIds, true); @endphp
+                <li class="{{ $has ? 'is-allowed' : 'is-denied' }}">
+                    <span class="rs-mark" aria-hidden="true">{{ $has ? '✓' : '✕' }}</span>
+                    <code>{{ $permission->name }}</code>
+                </li>
+            @empty
+                <li class="rs-note">Belum ada permission yang terdaftar.</li>
+            @endforelse
+        </ul>
+    </section>
+
+</div>
+@endsection

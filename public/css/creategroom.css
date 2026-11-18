@@ -1,0 +1,625 @@
+
+/* creategroom.css: form appointment grooming.
+   Dimuat setelah wash.css, memakai --ink, --accent, --radius dari sana. */
+
+/* ---------- Form Card ---------- */
+
+.groom-form-card {
+    max-width: 750px;
+    padding: 28px;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+/* ---------- Form Group ---------- */
+
+.groom-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.groom-form-group label {
+    font-weight: 700;
+}
+
+.groom-form-group label span {
+    color: #b3261e;
+}
+
+/* ---------- Input ---------- */
+
+.groom-form-group input,
+.groom-form-group select,
+.groom-form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.groom-form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.groom-form-group input:focus,
+.groom-form-group select:focus,
+.groom-form-group textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+/* ---------- Select ---------- */
+
+.groom-form-group select {
+    cursor: pointer;
+}
+
+/* ---------- Address ---------- */
+
+#groom-address-wrap {
+    margin-bottom: 22px;
+}
+
+/* ---------- Validation ---------- */
+
+.groom-form-error {
+    color: #b3261e;
+    font-size: 0.875rem;
+}
+
+/* ---------- Form Actions ---------- */
+
+.groom-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.groom-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.groom-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.groom-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.groom-btn-primary:hover {
+    border-color: var(--accent-dark);
+    background: var(--accent-dark);
+}
+
+.groom-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+    .groom-form-card {
+        padding: 20px;
+    }
+
+    .groom-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .groom-form-actions .groom-btn {
+        width: 100%;
+    }
+}
+
+/* ================================
+   TIKET GROOMING
+================================ */
+
+.groom-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.groom-header h1 {
+    margin: 0 0 8px;
+}
+
+.groom-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: .95rem;
+}
+
+.groom-ticket-card {
+    max-width: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+.groom-ticket-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8e5;
+}
+
+.groom-ticket-heading h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.groom-ticket-heading span {
+    color: #64748b;
+    font-size: .875rem;
+}
+
+.groom-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.groom-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.groom-table th,
+.groom-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8e5;
+    font-size: .9rem;
+}
+
+.groom-table th {
+    background: #f8faf9;
+    color: #64748b;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.groom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.groom-table tbody tr:hover {
+    background: #fafcfb;
+}
+
+.groom-ticket-code {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.groom-status,
+.groom-payment-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid #d6ddd9;
+    border-radius: 8px;
+    background: #f8faf9;
+    color: #475569;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.groom-ticket-empty {
+    padding: 24px;
+    text-align: center;
+    color: #64748b;
+}
+
+.groom-pagination {
+    padding: 16px 24px;
+    border-top: 1px solid #e2e8e5;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .groom-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .groom-header .groom-btn {
+        width: 100%;
+    }
+
+    .groom-ticket-heading {
+        padding: 16px;
+    }
+
+    .groom-table th,
+    .groom-table td {
+        padding: 12px 14px;
+    }
+}
+
+/* ================================
+   DETAIL TIKET GROOMING
+================================ */
+
+.groom-detail-card {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.groom-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8e5;
+}
+
+.groom-detail-label {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.groom-detail-heading h2 {
+    margin: 5px 0 0;
+    font-size: 1.35rem;
+}
+
+.groom-detail-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.groom-detail-section {
+    padding: 24px 0;
+    border-bottom: 1px solid #e2e8e5;
+}
+
+.groom-detail-section h3 {
+    margin: 0 0 20px;
+    font-size: 1rem;
+}
+
+.groom-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 32px;
+}
+
+.groom-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.groom-detail-item span {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.groom-detail-item strong {
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.groom-detail-full {
+    grid-column: 1 / -1;
+}
+
+.groom-rejection {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid #f0c4c1;
+    border-radius: 10px;
+    background: #fffafa;
+    color: #b3261e;
+}
+
+.groom-rejection p {
+    margin: 6px 0 0;
+    font-size: .9rem;
+}
+
+.groom-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.groom-btn-danger {
+    color: #b3261e;
+    border-color: #f0c4c1;
+    background: #fff;
+}
+
+.groom-btn-danger:hover {
+    background: #fdecea;
+    border-color: #b3261e;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .groom-detail-card {
+        padding: 20px;
+    }
+
+    .groom-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .groom-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .groom-detail-actions {
+        flex-direction: column;
+    }
+
+    .groom-detail-actions > *,
+    .groom-detail-actions .groom-btn {
+        width: 100%;
+    }
+}
+
+/* Compact Ticket Detail */
+.groom-detail-compact {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+}
+
+.groom-detail-compact .groom-detail-heading {
+    padding-bottom: 12px;
+    gap: 10px;
+}
+
+.groom-detail-compact .groom-detail-label {
+    font-size: 0.72rem;
+}
+
+.groom-detail-compact .groom-detail-heading h2 {
+    font-size: 1.1rem;
+    margin: 3px 0 0;
+}
+
+.groom-detail-compact .groom-detail-status {
+    gap: 6px;
+}
+
+.groom-detail-compact .groom-status,
+.groom-detail-compact .groom-payment-status {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+}
+
+.groom-detail-compact .groom-detail-section {
+    padding: 11px 0;
+}
+
+.groom-detail-compact .groom-detail-section h3 {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.groom-detail-compact .groom-detail-grid {
+    gap: 9px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.groom-detail-compact .groom-detail-item {
+    gap: 3px;
+}
+
+.groom-detail-compact .groom-detail-item span {
+    font-size: 0.7rem;
+}
+
+.groom-detail-compact .groom-detail-item strong {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.groom-detail-compact .groom-rejection {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+}
+
+.groom-detail-compact .groom-detail-actions {
+    margin-top: 12px;
+    gap: 7px;
+}
+
+.groom-detail-compact .groom-detail-actions .groom-btn {
+    min-height: 32px;
+    padding: 0 11px;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .groom-detail-compact {
+        padding: 13px 15px;
+    }
+
+    .groom-detail-compact .groom-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .groom-detail-compact .groom-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* Compact Ticket Detail */
+.groom-detail-compact {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 13px 16px;
+    border-radius: 12px;
+}
+
+.groom-detail-compact .groom-detail-heading {
+    padding-bottom: 10px;
+    gap: 8px;
+}
+
+.groom-detail-compact .groom-detail-label {
+    font-size: 0.68rem;
+}
+
+.groom-detail-compact .groom-detail-heading h2 {
+    font-size: 1rem;
+    margin: 3px 0 0;
+}
+
+.groom-detail-compact .groom-detail-status {
+    gap: 5px;
+}
+
+.groom-detail-compact .groom-status,
+.groom-detail-compact .groom-payment-status {
+    font-size: 0.65rem;
+    padding: 4px 7px;
+}
+
+.groom-detail-compact .groom-detail-section {
+    padding: 9px 0;
+}
+
+.groom-detail-compact .groom-detail-section h3 {
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+}
+
+.groom-detail-compact .groom-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+
+.groom-detail-compact .groom-detail-item {
+    gap: 2px;
+    min-width: 0;
+}
+
+.groom-detail-compact .groom-detail-item span {
+    font-size: 0.68rem;
+}
+
+.groom-detail-compact .groom-detail-item strong {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.groom-detail-compact .groom-detail-actions {
+    margin-top: 10px;
+    gap: 7px;
+}
+
+.groom-detail-compact .groom-detail-actions .groom-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+}
+
+.groom-detail-compact .groom-rejection {
+    padding: 9px 11px;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+    .groom-detail-compact {
+        padding: 12px;
+    }
+
+    .groom-detail-compact .groom-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .groom-detail-compact .groom-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.groom-payment-link { text-decoration: none; cursor: pointer; }
+.groom-payment-link:hover { filter: brightness(0.95); }
+
+.groom-payment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.groom-payment-link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+
+.groom-payment-link:hover {
+    background: #fff;
+    border-color: #0f7a55;
+}
+
+.groom-payment-paid {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.groom-payment-paid svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}

@@ -32,3 +32,6 @@
     </div>
 </main>
 @endsection
+@push('scripts')
+    <script src="{{ asset('js/role-select.js') }}"></script>
+@endpush

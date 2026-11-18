@@ -1,9 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
-use App\Models\User;
-use App\Models\Wash;
+use App\Enums\TicketStatus;
+use App\Models\Ticket;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -17,16 +16,17 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $range = $request->string('range')->toString();
-        if (! isset(self::RANGES[$range])) {
+
+        if (!isset(self::RANGES[$range])) {
             $range = 'month';
         }
 
         $user = $request->user();
-        $isStaff = $user->hasRole(User::ROLE_ADMIN, User::ROLE_PEKERJA);
+        $isStaff = $user->hasAnyRole(['admin', 'pekerja']);
 
-        // Pengguna hanya melihat cucian miliknya, admin dan pekerja melihat semua.
-        $base = Wash::query();
-        if (! $isStaff) {
+        $base = Ticket::query();
+
+        if (!$isStaff) {
             $base->where('user_id', $user->id);
         }
 
@@ -36,22 +36,44 @@ class DashboardController extends Controller
             'year' => now()->startOfYear(),
         };
 
-        $counts = (clone $base)
+        // Tiket pada periode yang dipilih.
+        $periodTickets = (clone $base)
             ->where('created_at', '>=', $start)
-            ->selectRaw('status, count(*) as total')
-            ->groupBy('status')
-            ->pluck('total', 'status');
+            ->with('service:id,name')
+            ->get(['id', 'service_id', 'status']);
 
-        $tickets = (clone $base)->with('user')->latest()->limit(8)->get();
+        // Statistik berdasarkan status, dipakai dashboard admin.
+        $counts = $periodTickets
+            ->groupBy(fn ($ticket) => $ticket->status->value)
+            ->map(fn ($tickets) => $tickets->count());
 
+        // Statistik berdasarkan layanan, khusus dashboard pengguna.
+        $serviceCounts = collect();
+
+        if (!$isStaff) {
+            $serviceCounts = $periodTickets
+                ->groupBy(fn ($ticket) => $ticket->service?->name ?? 'Layanan tidak tersedia')
+                ->map(fn ($tickets) => $tickets->count())
+                ->sortDesc();
+        }
+
+        // Daftar tiket terbaru.
+        $tickets = (clone $base)
+            ->with(['user', 'cat', 'service'])
+            ->latest()
+            ->limit(8)
+            ->get();
+$labels = collect(TicketStatus::cases())
+    ->mapWithKeys(fn ($status) => [$status->value => $status->name]);
         return view('dashboard', [
             'range' => $range,
             'ranges' => self::RANGES,
-            'labels' => Wash::labels(),
             'counts' => $counts,
             'total' => $counts->sum(),
+            'serviceCounts' => $serviceCounts,
             'tickets' => $tickets,
             'isStaff' => $isStaff,
+            'labels' => $labels,
         ]);
     }
 }

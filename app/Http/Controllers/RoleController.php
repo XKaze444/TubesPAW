@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Permission;
 
+
 class RoleController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
@@ -65,8 +66,29 @@ $role = Role::create([
 
     public function show(Role $role)
     {
-        $role->load('permissions');
-        return view('roles.show', compact('role'));
+        $role->load('permissions')->loadCount('users');
+
+        $isCore = in_array($role->name, ['admin', 'pekerja', 'pengguna'], true);
+
+        // Hak akses fitur hanya didefinisikan untuk role inti
+        $features = [];
+        if ($isCore) {
+            foreach (config('role_access') as $group => $items) {
+                $features[$group] = collect($items)->map(fn ($item) => [
+                    'name'    => $item[0],
+                    'detail'  => $item[1],
+                    'allowed' => in_array($role->name, $item[2], true),
+                ])->all();
+            }
+        }
+
+        $allPermissions = Permission::orderBy('name')->get();
+        $grantedIds     = $role->permissions->pluck('id')->all();
+
+        // Contoh beberapa pengguna dengan role ini
+        $users = $role->users()->orderBy('name')->limit(5)->get(['users.id', 'users.name', 'users.email']);
+
+        return view('roles.show', compact('role', 'isCore', 'features', 'allPermissions', 'grantedIds', 'users'));
     }
 
 public function edit(Role $role)
@@ -139,5 +161,26 @@ public function destroy(Role $role)
         ->all();
 }
 
+public function move(Role $role, string $direction)
+{
+    DB::transaction(function () use ($role, $direction) {
+        $roles = Role::orderBy('position')->orderBy('id')->lockForUpdate()->get();
+
+        // rapikan dulu supaya urutan selalu 1,2,3...
+        $roles->each(fn ($r, $i) => $r->position = $i + 1);
+
+        $index = $roles->search(fn ($r) => $r->id === $role->id);
+        $swap  = $direction === 'up' ? $index - 1 : $index + 1;
+
+        if (isset($roles[$swap])) {
+            [$roles[$index]->position, $roles[$swap]->position] =
+                [$roles[$swap]->position, $roles[$index]->position];
+        }
+
+        $roles->each->save();
+    });
+
+    return back();
+}
 
 }

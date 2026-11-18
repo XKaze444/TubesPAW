@@ -21,14 +21,18 @@
 
 <div class="form-group">
     <label for="role">Role</label>
-    <select name="role" id="role" required>
-        @foreach ($roles as $r)
-            <option value="{{ $r->name }}" {{ $selectedRole === $r->name ? 'selected' : '' }}>
-                {{ ucfirst($r->name) }}
-            </option>
-        @endforeach
-    </select>
-    @error('role') <small class="form-error">{{ $message }}</small> @enderror
+
+<select name="role" id="role" required>
+    @foreach ($roles as $r)
+        <option value="{{ $r->name }}" @selected($selectedRole === $r->name)>
+            {{ ucfirst($r->name) }}
+        </option>
+    @endforeach
+</select>
+
+    @error('role')
+        <small class="form-error">{{ $message }}</small>
+    @enderror
 </div>
 
 <div class="form-group">
@@ -44,3 +48,39 @@
     <label for="password_confirmation">Konfirmasi Password</label>
     <input type="password" name="password_confirmation" id="password_confirmation" autocomplete="new-password" {{ $editing ? '' : 'required' }}>
 </div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const root    = document.getElementById('roleSelect');
+    if (!root) return;
+
+    const trigger = document.getElementById('roleSelectTrigger');
+    const menu    = document.getElementById('roleSelectMenu');
+    const input   = document.getElementById('role');
+    const label   = document.getElementById('roleSelectValue');
+
+    const setLabel = (value) => {
+        label.textContent = value
+            ? value.charAt(0).toUpperCase() + value.slice(1)
+            : 'Pilih Role';
+    };
+
+    setLabel(input.value);
+
+    trigger.addEventListener('click', () => menu.classList.toggle('open'));
+
+    menu.querySelectorAll('.role-select-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            input.value = btn.dataset.value;
+            setLabel(btn.dataset.value);
+            menu.classList.remove('open');
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!root.contains(e.target)) menu.classList.remove('open');
+    });
+});
+</script>
+@endpush

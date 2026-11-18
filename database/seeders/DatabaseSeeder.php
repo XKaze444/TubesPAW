@@ -23,5 +23,8 @@ class DatabaseSeeder extends Seeder
                 'password' => Hash::make('password123'),
             ])->save();
         }
+
+        $this->call(ServiceSeeder::class);
+        $this->call(CatSeeder::class);
     }
 }

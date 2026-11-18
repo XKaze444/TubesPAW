@@ -1,0 +1,41 @@
+/* laporan.css: halaman laporan admin. Dimuat setelah wash.css dan todo.css. */
+
+.lap-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.lap-card {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 24px;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+}
+.lap-card:hover { border-color: var(--accent); }
+.lap-card h2 { margin: 0; font-size: 1.25rem; }
+.lap-card p { margin: 0; color: #64748b; }
+.lap-card .todo-btn { justify-self: start; }
+
+.lap-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.lap-stat {
+    padding: 14px 16px;
+    border: 1px solid #d6ddd9;
+    border-radius: 12px;
+    background: #fff;
+}
+.lap-stat span { display: block; color: #5b6b64; font-size: .8rem; }
+.lap-stat strong { display: block; margin-top: 2px; font-size: 1.1rem; }
+
+@media (max-width: 640px) {
+    .lap-cards { grid-template-columns: 1fr; }
+}

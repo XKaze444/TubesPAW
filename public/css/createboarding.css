@@ -1,0 +1,110 @@
+
+/* =================================
+   CREATE BOARDING
+================================= */
+
+.boarding-page {
+    width: 100%;
+}
+
+
+
+.boarding-page .cat-header p {
+    margin: 2;
+    color: #64748b;
+    font-size: .95rem;
+}
+
+/* Form Card */
+
+.boarding-form-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 0;
+}
+
+/* Form Sections */
+
+.boarding-form-section + .boarding-form-section {
+    margin-top: 28px;
+    padding-top: 26px;
+    border-top: 1px solid #e2e8e5;
+}
+
+.boarding-section-heading {
+    margin-bottom: 20px;
+}
+
+.boarding-section-heading h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.boarding-section-heading p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: .85rem;
+}
+
+/* Form Grid */
+
+.boarding-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.boarding-form-grid .groom-form-group {
+    min-width: 0;
+}
+
+.boarding-full {
+    grid-column: 1 / -1;
+}
+
+/* Field Hint */
+
+.boarding-field-hint {
+    margin-top: -2px;
+    color: #78847e;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+/* Actions */
+
+.boarding-form-actions {
+    padding-top: 22px;
+    border-top: 1px solid #e2e8e5;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .boarding-form-card {
+        padding: 20px;
+    }
+
+    .boarding-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .boarding-full {
+        grid-column: auto;
+    }
+
+    .boarding-form-section + .boarding-form-section {
+        margin-top: 22px;
+        padding-top: 22px;
+    }
+
+    .boarding-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .boarding-form-actions .groom-btn {
+        width: 100%;
+    }
+}

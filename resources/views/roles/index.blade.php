@@ -10,7 +10,7 @@
 
 @section('content')
 <main>
-    <div class="page">
+    <div class="page roles-page">
 
         @if (session('success'))
             <div class="notice">{{ session('success') }}</div>
