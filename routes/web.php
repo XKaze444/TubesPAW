@@ -13,6 +13,9 @@ use App\Http\Controllers\PekerjaHistoryController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\CatApiController;
+use App\Http\Controllers\ArticleController;
+
 
 
 Route::redirect('/', '/login');
@@ -39,6 +42,8 @@ Route::middleware(['auth', 'role:pengguna|admin'])
 
         Route::resource('tickets', TicketController::class);
         Route::resource('cats', CatController::class)->except('show');
+        Route::get('/cat-api', [CatApiController::class, 'index'])->name('cat-api.index');
+Route::get('/cat-api/breed/{id}', [CatApiController::class, 'breed'])->name('cat-api.breed');
     });
     
 
@@ -46,7 +51,8 @@ Route::middleware('auth')->group(function () {
 
     // Semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::view('/article', 'article')->name('article');
+Route::get('/article', [ArticleController::class, 'index'])
+    ->name('article');
     Route::view('/about', 'about')->name('about');
     Route::view('/wash-now', 'wash-now')->name('wash-now');
 
