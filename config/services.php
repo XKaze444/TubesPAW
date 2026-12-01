@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'catapi' => [
+    'key' => env('CAT_API_KEY'),
+    'url' => env('CAT_API_URL', 'https://api.thecatapi.com/v1'),
+],
+
 ];

@@ -356,3 +356,366 @@
     font-weight: 600;
 }
 .detail-list dd { margin: 0; font-weight: 600; }
+
+.role-select-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.role-select-current .role-select-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.role-select-current .u-glyph {
+    width: 18px;
+    height: 18px;
+}
+.u-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+.u-group-head {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.u-group-head::-webkit-details-marker { display: none; }
+
+.u-chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #64748b;
+    border-bottom: 2px solid #64748b;
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+}
+.u-group[open] .u-chevron { transform: rotate(45deg); }
+
+.u-move { margin-left: auto; display: flex; gap: 4px; }
+.u-move form { margin: 0; }
+.u-move-btn { min-height: 32px; padding: 0 10px; }
+.u-move-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.role-select { position: relative; }
+
+.role-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfd8d4;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.role-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    padding: 4px;
+    border: 1px solid #cfd8d4;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.role-select-menu.open { display: flex; }
+
+.role-select-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.role-select-option:hover { background: #f1f5f3; }
+
+.role-select-name { flex: 1; }
+
+.role-select-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--role-color, #e2e8e5);
+    font-size: .8rem;
+}
+
+
+/* ========================================
+   RESPONSIVE - MANAJEMEN ROLE
+   Khusus halaman roles.index
+======================================== */
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 601px) and (max-width: 820px) {
+
+    .roles-page .section-head h2 {
+        font-size: 1.5rem;
+    }
+
+    .roles-page .role-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .roles-page .role-stat-item {
+        min-width: 0;
+        padding: 14px 16px;
+    }
+
+    .roles-page .u-card {
+        display: grid;
+        grid-template-columns: 24px 48px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .roles-page .u-info {
+        min-width: 0;
+        flex-basis: auto;
+    }
+
+    .roles-page .u-email {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .roles-page .u-badge {
+        grid-column: 3 / 5;
+        justify-self: start;
+    }
+
+    .roles-page .u-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .roles-page .u-actions form {
+        display: flex;
+        min-width: 0;
+    }
+
+    .roles-page .u-actions .u-btn {
+        width: 100%;
+    }
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+
+    .roles-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Header */
+
+    .roles-page .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, auto) auto;
+        gap: 8px 10px;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .roles-page .section-head h2 {
+        font-size: 1.4rem;
+    }
+
+    .roles-page .section-head .count {
+        min-width: 34px;
+        padding: 2px 10px;
+        font-size: 0.9rem;
+    }
+
+    .roles-page .section-head > a {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-left: 0 !important;
+    }
+
+    /* Statistics */
+
+    .roles-page .role-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 18px 0 24px;
+    }
+
+    .roles-page .role-stat-item {
+        min-width: 0;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .roles-page .role-stat-number {
+        margin-top: 6px;
+        font-size: 1.5rem;
+    }
+
+    .roles-page .role-stat-caption {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .roles-page .u-count {
+        display: inline-flex;
+        max-width: 100%;
+        justify-content: center;
+        padding: 2px 9px;
+        font-size: 0.75rem;
+    }
+
+    /* Role Card */
+
+    .roles-page .role-list {
+        gap: 10px;
+    }
+
+    .roles-page .u-card {
+        display: grid;
+        grid-template-columns: 20px 44px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .roles-page .u-no {
+        width: 20px;
+        font-size: 0.8rem;
+    }
+
+    .roles-page .u-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+    }
+
+    .roles-page .u-glyph {
+        width: 23px;
+        height: 23px;
+    }
+
+    .roles-page .u-info {
+        min-width: 0;
+        flex-basis: auto;
+    }
+
+    .roles-page .u-name {
+        font-size: 0.95rem;
+    }
+
+    .roles-page .u-email {
+        margin-top: 3px;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-overflow: unset;
+    }
+
+    /* User Count Badge */
+
+    .roles-page .u-badge {
+        grid-column: 2 / -1;
+        justify-self: start;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+
+    /* Action Buttons */
+
+    .roles-page .u-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+        margin-top: 2px;
+    }
+
+    .roles-page .u-actions form {
+        display: flex;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .roles-page .u-actions .u-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 0 6px;
+        font-size: 0.8rem;
+        border-radius: 9px;
+    }
+
+    /* Notice */
+
+    .roles-page .notice {
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        font-size: 0.875rem;
+    }
+}
+
+
+/* ---------- Extra Small Mobile ---------- */
+
+@media (max-width: 380px) {
+
+    .roles-page .section-head h2 {
+        font-size: 1.25rem;
+    }
+
+    .roles-page .role-stat-item {
+        padding: 10px;
+    }
+
+    .roles-page .u-card {
+        grid-template-columns: 18px 40px minmax(0, 1fr);
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .roles-page .u-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .roles-page .u-name {
+        font-size: 0.9rem;
+    }
+
+    .roles-page .u-actions {
+        gap: 5px;
+    }
+
+    .roles-page .u-actions .u-btn {
+        padding: 0 3px;
+        font-size: 0.75rem;
+    }
+}

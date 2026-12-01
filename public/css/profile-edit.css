@@ -1,0 +1,114 @@
+/* ================================
+   EDIT PROFILE
+================================ */
+
+.edit-section {
+    padding: 5px 0 28px;
+}
+
+.edit-section + .edit-section {
+    padding-top: 25px;
+    border-top: 1px solid #e2e8e5;
+}
+
+.edit-section-heading {
+    margin-bottom: 22px;
+}
+
+.edit-section-heading h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.edit-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.edit-form-group label {
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.edit-form-group input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.edit-form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(14 124 90 / 10%);
+}
+
+.edit-form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edit-error {
+    color: #b3261e;
+    font-size: .8rem;
+}
+
+.edit-info {
+    padding: 13px 15px;
+    margin-bottom: 24px;
+    border: 1px solid #d6ddd9;
+    border-radius: 9px;
+    background: #f8faf9;
+    color: #475569;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.edit-info strong {
+    color: var(--ink);
+}
+
+.edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8e5;
+}
+
+@media (max-width: 600px) {
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .edit-actions {
+        flex-direction: column-reverse;
+    }
+
+    .edit-actions .profile-btn {
+        width: 100%;
+    }
+}

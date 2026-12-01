@@ -1,0 +1,287 @@
+
+/* ========================================
+   GROOMING TICKET DETAIL
+======================================== */
+
+.groom-show-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.groom-show-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.groom-show-header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.groom-show-header p {
+    margin: 6px 0 0;
+    color: #718078;
+    font-size: 13px;
+}
+
+.gs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid #dce4df;
+    border-radius: 9px;
+    color: var(--ink);
+    background: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.gs-btn:hover {
+    background: #f1f5f2;
+    border-color: #b8c8bf;
+}
+
+/* TICKET HEADER */
+
+.gs-ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 20px;
+    margin-bottom: 18px;
+    background: white;
+    border: 1px solid #e4eae6;
+    border-radius: 13px;
+}
+
+.gs-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #84918a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.gs-ticket-header h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.gs-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gs-badge {
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: #e9f5ee;
+    color: #16734f;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* CARD GRID */
+
+
+
+/* MAIN CARD LAYOUT */
+
+.gs-card-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: 16px;
+}
+
+.gs-left-column,
+.gs-right-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    align-items: stretch;
+    align-self: start;
+    height: fit-content;
+    min-width: 0;
+    gap: 16px !important;
+}
+
+.gs-right-column .gs-info-card {
+    width: 100%;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.gs-left-column .gs-info-card {
+    width: 100%;
+    margin: 0;
+}
+
+.gs-card-divider {
+    height: 1px;
+    background: #edf0ee;
+    margin: 21px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .gs-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .gs-left-column,
+    .gs-right-column {
+        gap: 12px !important;
+    }
+}
+
+
+/* INFORMATION CARD */
+
+.gs-info-card {
+    min-width: 0;
+    padding: 18px 19px;
+    background: #fff;
+    border: 1px solid #e5ebe7;
+    border-radius: 13px;
+    transition: border-color .2s ease;
+}
+
+.gs-info-card:hover {
+    border-color: #cbd9d0;
+}
+
+.gs-info-card h3 {
+    position: relative;
+    margin: 0 0 17px;
+    padding-left: 11px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.gs-info-card h3::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 3px;
+    height: 15px;
+    border-radius: 5px;
+    background: var(--accent);
+}
+
+/* INFORMATION CONTENT */
+
+.gs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 20px;
+}
+
+.gs-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gs-item span {
+    color: #89958e;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.gs-item strong {
+    color: #27372f;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.gs-full {
+    grid-column: 1 / -1;
+}
+
+/* REJECTION */
+
+.gs-rejection {
+    margin-top: 17px;
+    padding: 15px 17px;
+    border: 1px solid #f0d5d2;
+    border-radius: 11px;
+    background: #fff8f7;
+}
+
+.gs-rejection strong {
+    color: #a83229;
+    font-size: 13px;
+}
+
+.gs-rejection p {
+    margin: 6px 0 0;
+    color: #75433f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* NOTICE */
+
+.groom-show-page .notice {
+    margin-bottom: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .groom-show-header {
+        align-items: flex-start;
+    }
+
+    .groom-show-header h1 {
+        font-size: 21px;
+    }
+
+    .gs-card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .gs-ticket-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gs-info-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .gs-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .gs-full {
+        grid-column: auto;
+    }
+}

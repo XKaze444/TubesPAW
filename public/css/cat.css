@@ -1,0 +1,316 @@
+
+/* cat.css: halaman Kucing Saya.
+   Dimuat setelah wash.css, memakai --ink, --accent, --radius dari sana. */
+
+.cat-page {
+    --cat-bg: #e2e8e5;
+    --cat-fg: #12201b;
+}
+
+/* ---------- Header ---------- */
+
+.cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.cat-header h1 {
+    margin: 0 0 6px;
+}
+
+.cat-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+/* ---------- Grup ---------- */
+
+.cat-group {
+    margin-top: 24px;
+}
+
+.cat-group-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cat-group-head h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+.cat-count {
+    min-width: 32px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--cat-bg);
+    color: var(--cat-fg);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* ---------- List ---------- */
+
+.cat-list {
+    display: grid;
+    gap: 8px;
+}
+
+/* ---------- Kartu ---------- */
+
+.cat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.cat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--cat-bg);
+    font-size: 1.5rem;
+}
+
+.cat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cat-name {
+    margin: 0;
+    font-weight: 700;
+}
+
+.cat-meta {
+    margin: 2px 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.cat-meta span {
+    padding: 0 4px;
+}
+
+.cat-notes {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* ---------- Tombol ---------- */
+
+.cat-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.cat-actions form {
+    margin: 0;
+}
+
+.cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cat-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.cat-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.cat-btn-primary:hover {
+    border-color: var(--accent-dark);
+    background: var(--accent-dark);
+}
+
+.cat-btn-danger {
+    color: #b3261e;
+    border-color: #f0c4c1;
+}
+
+.cat-btn-danger:hover {
+    background: #fdecea;
+    border-color: #b3261e;
+}
+
+.cat-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Empty ---------- */
+
+.cat-empty {
+    padding: 18px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius);
+    color: #64748b;
+}
+
+/* ---------- Notification ---------- */
+
+.cat-error {
+    color: #b3261e;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 820px) {
+    .cat-card {
+        flex-wrap: wrap;
+    }
+
+    .cat-info {
+        flex-basis: calc(100% - 80px);
+    }
+
+    .cat-actions {
+        width: 100%;
+    }
+
+    .cat-actions .cat-btn {
+        flex: 1;
+    }
+
+    .cat-actions form {
+        display: flex;
+        flex: 1;
+    }
+
+    .cat-actions form button {
+        width: 100%;
+    }
+
+    .cat-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cat-header .cat-btn {
+        width: 100%;
+    }
+}
+
+/* ---------- Form ---------- */
+
+.cat-form-card {
+    max-width: 700px;
+    padding: 28px;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.cat-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.cat-form-group label {
+    font-weight: 700;
+}
+
+.cat-form-group label span {
+    color: #b3261e;
+}
+
+.cat-form-group input,
+.cat-form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.cat-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.cat-form-group input:focus,
+.cat-form-group textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.cat-form-error {
+    color: #b3261e;
+    font-size: 0.875rem;
+}
+
+/* ---------- Form Actions ---------- */
+
+.cat-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+@media (max-width: 600px) {
+    .cat-form-card {
+        padding: 20px;
+    }
+
+    .cat-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cat-form-actions .cat-btn {
+        width: 100%;
+    }
+}
+
+.cat-btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.cat-btn-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+}

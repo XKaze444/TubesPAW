@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Role;
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -14,7 +15,7 @@ class PenggunaController extends Controller
     public function index()
     {
         $users = User::with('roles')->orderBy('name')->get();
-        $roles = $this->orderedRoles();
+$roles = Role::withCount('users')->orderBy('position')->orderBy('id')->get();
 
         // Satu grup per role di database
         $groups = [];
@@ -39,7 +40,7 @@ class PenggunaController extends Controller
 
     public function create()
     {
-        $roles = Role::orderBy('id')->get();
+        $roles = Role::orderBy('position')->orderBy('id')->get();
 
         return view('pengguna.create', compact('roles'));
     }
@@ -65,16 +66,20 @@ class PenggunaController extends Controller
 
     public function show(User $user)
     {
-        $user->load('roles');
+        $user->load('roles')->loadCount(['cats', 'tickets']);
+
         $roleName = $this->primaryRole($user);
         $role = Role::where('name', $roleName)->first();
 
-        return view('pengguna.show', compact('user', 'roleName', 'role'));
+        // Jumlah tiket yang pernah dikerjakan user ini sebagai pekerja
+        $handledCount = Ticket::where('worker_id', $user->id)->count();
+
+        return view('pengguna.show', compact('user', 'roleName', 'role', 'handledCount'));
     }
 
     public function edit(User $user)
     {
-        $roles = Role::orderBy('id')->get();
+        $roles = Role::orderBy('position')->orderBy('id')->get();
         $currentRole = $this->primaryRole($user);
 
         return view('pengguna.edit', compact('user', 'roles', 'currentRole'));
@@ -126,14 +131,10 @@ class PenggunaController extends Controller
     }
 
     // Role diurutkan: admin, pekerja, pengguna, lalu role lain sesuai urutan dibuat
-    private function orderedRoles(): Collection
-    {
-        $priority = ['admin' => 0, 'pekerja' => 1, 'pengguna' => 2];
-
-        return Role::orderBy('id')->get()
-            ->sortBy(fn ($r) => ($priority[$r->name] ?? 99) * 100000 + $r->id)
-            ->values();
-    }
+private function orderedRoles(): Collection
+{
+    return Role::orderBy('position')->orderBy('id')->get();
+}
 
     // Role "utama" user = role pertama miliknya menurut urutan di atas.
     // Tanpa role dianggap pengguna.

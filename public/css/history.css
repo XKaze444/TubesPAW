@@ -1,0 +1,175 @@
+
+.history-page {
+    width: 100%;
+}
+
+.history-card {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #d6ddd9;
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e2e8e5;
+}
+
+.history-heading h3 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+}
+
+.history-heading span {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+/* Search & Filter */
+
+.history-filter {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 180px 200px auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8e5;
+}
+
+.history-filter input,
+.history-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .85rem;
+}
+
+.history-filter input:focus,
+.history-filter select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.history-filter .groom-btn {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+/* Type Badge */
+
+.history-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid #d6ddd9;
+    border-radius: 7px;
+    background: #f8faf9;
+    color: #475569;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* Status Badge */
+
+.history-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Menunggu - Kuning */
+.status-menunggu {
+    background: #fff7db;
+    border-color: #f5df9b;
+    color: #926300;
+}
+
+/* Diambil - Biru */
+.status-diambil {
+    background: #e8f1ff;
+    border-color: #bfd5ff;
+    color: #2457a6;
+}
+
+/* Dikerjakan - Ungu */
+.status-dikerjakan {
+    background: #f1eaff;
+    border-color: #d9c5ff;
+    color: #7041a6;
+}
+
+/* Selesai - Hijau */
+.status-selesai {
+    background: #dcfce7;
+    border-color: #a7e5bb;
+    color: #166534;
+}
+
+/* Ditolak - Merah */
+.status-ditolak {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* Dibatalkan - Abu-abu */
+.status-dibatalkan {
+    background: #f1f5f9;
+    border-color: #dbe2ea;
+    color: #475569;
+}
+
+/* Dieskalasi - Oranye */
+.status-dieskalasi {
+    background: #ffedd5;
+    border-color: #fed7aa;
+    color: #9a3412;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .history-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .history-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .history-heading {
+        padding: 18px;
+    }
+
+    .history-filter {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .history-search {
+        grid-column: auto;
+    }
+
+    .history-filter .groom-btn {
+        width: 100%;
+    }
+}

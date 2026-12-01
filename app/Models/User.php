@@ -34,4 +34,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function cats()    { return $this->hasMany(Cat::class); }
+    public function tickets() { return $this->hasMany(Ticket::class); }
+
+    
 }
+

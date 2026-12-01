@@ -1,64 +1,208 @@
+@use('App\Enums\TicketStatus')
+@use('App\Enums\PaymentStatus')
+@use('App\Enums\ServiceType')
+@use('App\Enums\PickupMethod')
+
 @extends('layouts.app')
 
 @section('title', 'To Do List')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/todo.css') }}">
 @endpush
 
 @section('content')
-<div class="page">
-    <h1>To Do List</h1>
+
+<div class="page todo-page">
+
+    <div class="todo-header">
+        <div>
+            <h1>To Do List</h1>
+            <p>Kelola dan pantau tiket grooming dan penitipan yang perlu dikerjakan.</p> <br>
+        </div>
+
+        @role('pekerja')
+            <div class="todo-header-actions">
+                <a href="{{ route('todo.index', ['pekerja' => auth()->id()]) }}" class="todo-btn">Lihat Tiket yang Sedang Dikerjakan</a>
+                <a href="{{ route('pekerja.history') }}" class="todo-btn">Riwayat Saya</a>
+            </div>
+        @endrole
+    </div>
 
     @if (session('status'))
-        <p class="notice" role="status">{{ session('status') }}</p>
+        <div class="notice" role="status">{{ session('status') }}</div>
     @endif
 
-    <section aria-labelledby="menunggu-title">
-        <div class="section-head">
-            <h2 id="menunggu-title">Menunggu diambil</h2>
-            <span class="count">{{ $menunggu->count() }}</span>
-        </div>
+    @if ($errors->any())
+        <div class="notice" role="alert">{{ $errors->first() }}</div>
+    @endif
 
-        <div class="list">
-            @forelse ($menunggu as $w)
-                <article class="job">
-                    <div>
-                        <p class="ticket-title">Tiket #{{ $w->id }}, {{ $w->user->name }}</p>
-                        <p class="ticket-meta">
-                            Masuk {{ $w->created_at->diffForHumans() }}@if ($w->catatan), catatan: {{ $w->catatan }}@endif
-                        </p>
-                    </div>
+    <p class="todo-total">Total tiket yang ditemukan: <strong>{{ $tickets->total() }}</strong></p>
 
-                    <form method="POST" action="{{ route('todo.take', $w) }}">
-                        @csrf
-                        <button type="submit" class="btn">Ambil cucian</button>
-                    </form>
-                </article>
-            @empty
-                <p class="empty">Tidak ada cucian yang menunggu.</p>
-            @endforelse
-        </div>
-    </section>
+    {{-- FILTER --}}
+    <form method="GET" action="{{ route('todo.index') }}" class="todo-filter">
+        <label>
+            <span>Status</span>
+            <select name="status" class="todo-select">
+                <option value="">Semua</option>
+                @foreach ($statusOptions as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['status'] === $opt->value)>{{ $opt->name }}</option>
+                @endforeach
+            </select>
+        </label>
 
-    <section aria-labelledby="dicuci-title">
-        <div class="section-head">
-            <h2 id="dicuci-title">Sedang dicuci</h2>
-            <span class="count">{{ $dicuci->count() }}</span>
-        </div>
+        <label>
+            <span>Jenis</span>
+            <select name="jenis" class="todo-select">
+                <option value="">Semua</option>
+                @foreach (ServiceType::cases() as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['jenis'] === $opt->value)>{{ $opt->name }}</option>
+                @endforeach
+            </select>
+        </label>
 
-        <div class="list">
-            @forelse ($dicuci as $w)
-                <article class="job">
-                    <div>
-                        <p class="ticket-title">Tiket #{{ $w->id }}, {{ $w->user->name }}</p>
-                        <p class="ticket-meta">Dipegang {{ $w->worker?->name ?? 'pekerja' }}, mulai {{ $w->updated_at->diffForHumans() }}</p>
-                    </div>
-                </article>
-            @empty
-                <p class="empty">Belum ada cucian yang sedang dicuci.</p>
-            @endforelse
+        <label>
+            <span>Metode</span>
+            <select name="metode" class="todo-select">
+                <option value="">Semua</option>
+                <option value="{{ PickupMethod::AntarSendiri->value }}" @selected($filters['metode'] === 'antar_sendiri')>Antar sendiri</option>
+                <option value="{{ PickupMethod::Dijemput->value }}" @selected($filters['metode'] === 'dijemput')>Dijemput</option>
+            </select>
+        </label>
+
+        <label>
+            <span>Pembayaran</span>
+            <select name="pembayaran" class="todo-select">
+                <option value="">Semua</option>
+                @foreach (PaymentStatus::cases() as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['pembayaran'] === $opt->value)>{{ $opt->label() }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label>
+            <span>Pekerja</span>
+            <select name="pekerja" class="todo-select">
+                <option value="">Semua</option>
+                <option value="none" @selected($filters['pekerja'] === 'none')>Belum ada pekerja</option>
+                @foreach ($workers as $worker)
+                    <option value="{{ $worker->id }}" @selected($filters['pekerja'] === (string) $worker->id)>{{ $worker->name }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label class="todo-filter-search">
+            <span>Cari tiket</span>
+            <input type="text" name="search" value="{{ $filters['search'] }}"
+                   class="todo-input" placeholder="Kode, pemilik, atau nama kucing">
+        </label>
+
+        <div class="todo-filter-actions">
+            <button type="submit" class="todo-btn todo-btn-primary">Filter</button>
+            @if (array_filter($filters))
+                <a href="{{ route('todo.index') }}" class="todo-btn">Reset</a>
+            @endif
         </div>
-    </section>
+    </form>
+
+    {{-- TABEL TIKET --}}
+    <div class="todo-table-wrap">
+        <table class="todo-table">
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Pemilik</th>
+                    <th>Kucing</th>
+                    <th>Layanan</th>
+                    <th>Jenis</th>
+                    <th>Metode</th>
+                    <th>Status</th>
+                    <th>Pembayaran</th>
+                    <th>Pekerja</th>
+                    <th>Dibuat</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($tickets as $ticket)
+                    <tr>
+                        <td class="todo-code">{{ $ticket->code }}</td>
+                        <td>{{ $ticket->user->name ?? '-' }}</td>
+                        <td>{{ $ticket->cat->name ?? '-' }}</td>
+                        <td>
+                            {{ $ticket->service->name ?? '-' }}
+                            @if ($ticket->isPenitipan() && $ticket->check_in_date)
+                                <small class="todo-sub">
+                                    {{ $ticket->check_in_date->format('d/m') }} - {{ $ticket->check_out_date->format('d/m') }}
+                                </small>
+                            @endif
+                        </td>
+                        <td><span class="todo-tag">{{ $ticket->type->name }}</span></td>
+                        <td>
+                            {{ $ticket->isDijemput() ? 'Dijemput' : 'Antar sendiri' }}
+                            @if ($ticket->isDijemput() && $ticket->address)
+                                <small class="todo-sub">{{ \Illuminate\Support\Str::limit($ticket->address, 40) }}</small>
+                            @endif
+                        </td>
+                        <td>
+                            <span class="todo-status todo-status-{{ $ticket->status->value }}">{{ $ticket->status->name }}</span>
+                            @if ($ticket->rejection_reason)
+                                <small class="todo-sub">Alasan: {{ \Illuminate\Support\Str::limit($ticket->rejection_reason, 40) }}</small>
+                            @endif
+                        </td>
+                        <td>@include('todo._payment-badge', ['ticket' => $ticket])</td>
+                        <td>{{ $ticket->worker?->name ?? '-' }}</td>
+                        <td>{{ $ticket->created_at->diffForHumans() }}</td>
+                        <td>
+                            <div class="todo-actions todo-actions-table">
+                                <a href="{{ route('todo.show', $ticket) }}" class="todo-btn">Detail</a>
+
+                                @role('pekerja')
+                                    @if ($ticket->status === TicketStatus::Menunggu)
+                                        <form method="POST" action="{{ route('todo.take', $ticket) }}">
+                                            @csrf
+                                            <button type="submit" class="todo-btn todo-btn-primary">
+                                                {{ $ticket->isDijemput() ? 'Ambil & Jemput' : 'Ambil Tiket' }}
+                                            </button>
+                                        </form>
+                                    @elseif (auth()->id() === $ticket->worker_id
+                                        && in_array($ticket->status, [TicketStatus::Diambil, TicketStatus::Dikerjakan], true))
+                                        @include('todo._status-form', ['ticket' => $ticket])
+                                    @endif
+                                @endrole
+
+                                @role('admin')
+                                    @include('todo._admin-actions', ['ticket' => $ticket])
+                                @endrole
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="11"><div class="todo-empty">Tidak ada tiket yang cocok.</div></td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @if ($tickets->hasPages())
+        <div class="todo-pagination">{{ $tickets->links('pagination.todo') }}</div>
+    @endif
+
 </div>
+
+<script>
+    // Tampilkan kolom alasan hanya saat "Batalkan tiket" dipilih
+    document.addEventListener('change', (e) => {
+        if (!e.target.matches('.todo-status-form select[name="status"]')) return;
+
+        const reason = e.target.closest('form').querySelector('input[name="rejection_reason"]');
+        const cancel = e.target.value === 'ditolak';
+
+        reason.hidden = !cancel;
+        reason.required = cancel;
+    });
+</script>
 @endsection

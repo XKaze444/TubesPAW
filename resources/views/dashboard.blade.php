@@ -3,83 +3,228 @@
 @section('title', 'Dashboard')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
 @endpush
-
-@use('App\Models\Wash')
-
 @section('content')
-<div class="page">
-    <h1>Welcome, {{ auth()->user()->name }}!</h1>
+@use('App\Enums\TicketStatus')
+<main class="page dashboard-page">
 
-    <section class="stats" aria-labelledby="stat-title">
-        <div class="stats-head">
-            <h2 id="stat-title">Statistik pencucian</h2>
-
-            <nav class="filter" aria-label="Rentang waktu">
-                @foreach ($ranges as $key => $label)
-                    <a href="{{ route('dashboard', ['range' => $key]) }}"
-                       @if ($range === $key) aria-current="true" @endif>{{ $label }}</a>
-                @endforeach
-            </nav>
+    <header class="dashboard-header">
+        <div><br>
+            <h1>Welcome, {{ auth()->user()->name }}!</h1>
+            <p class="dashboard-description">
+                {{ $isStaff
+                    ? 'Pantau aktivitas dan perkembangan tiket layanan.'
+                    : 'Pantau tiket dan layanan yang pernah kamu gunakan.' }}
+            </p>
         </div>
+    </header>
 
-        <div class="stats-body">
-            <div>
-                <p class="stat-number">{{ $total }}</p>
-                <p class="stat-caption">cucian, {{ strtolower($ranges[$range]) }}</p>
+    {{-- Statistik Admin --}}
+    @hasrole('admin')
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <div>
+                    <h2>Statistik Tiket</h2>
+                    <p>Ringkasan tiket berdasarkan periode.</p>
+                </div>
+
+                <nav class="dashboard-filter" aria-label="Rentang waktu">
+                    @foreach ($ranges as $key => $label)
+                        <a
+                            href="{{ route('dashboard', ['range' => $key]) }}"
+                            @if ($range === $key) aria-current="true" @endif
+                        >
+                            {{ $label }}
+                        </a>
+                    @endforeach
+                </nav>
             </div>
 
-            <dl class="stat-list">
-                @foreach ($labels as $key => $label)
-                    <div>
-                        <dt>{{ $label }}</dt>
-                        <dd>{{ $counts[$key] ?? 0 }}</dd>
+            <div class="admin-stats-card">
+                <div class="admin-total">
+                    <span class="stat-label">Total tiket</span>
+                    <strong>{{ $total }}</strong>
+                    <span class="stat-period">{{ $ranges[$range] }}</span>
+                </div>
+
+                <div class="admin-status-list">
+                    @foreach ($labels as $key => $label)
+                        <div class="admin-status-item">
+                            <span>{{ $label }}</span>
+                            <strong>{{ $counts[$key] ?? 0 }}</strong>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endhasrole
+
+    {{-- Statistik Pengguna --}}
+    @unless ($isStaff)
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <div>
+                    <h2>Aktivitas Saya</h2>
+                    <p>Ringkasan tiket dan layanan yang kamu pilih.</p>
+                </div>
+
+                <nav class="dashboard-filter" aria-label="Rentang waktu">
+                    @foreach ($ranges as $key => $label)
+                        <a
+                            href="{{ route('dashboard', ['range' => $key]) }}"
+                            @if ($range === $key) aria-current="true" @endif
+                        >
+                            {{ $label }}
+                        </a>
+                    @endforeach
+                </nav>
+            </div>
+
+            <div class="user-stats-grid">
+                <article class="user-total-card">
+                    <div class="user-stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M8 6H5.5A1.5 1.5 0 0 0 4 7.5v12A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 18.5 6H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M9 4h6v4H9zM8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </div>
-                @endforeach
-            </dl>
-        </div>
-    </section>
 
-    <section aria-labelledby="tiket-title">
-        <div class="section-head">
-            <h2 id="tiket-title">{{ $isStaff ? 'Tiket terbaru' : 'Tiket saya' }}</h2>
+                    <span class="user-stat-label">Total tiket dibuat</span>
+                    <strong class="user-stat-number">{{ $total }}</strong>
+                    <span class="user-stat-period">{{ $ranges[$range] }}</span>
+                </article>
+
+                <article class="service-stats-card">
+                    <div class="service-stats-heading">
+                        <div>
+                            <h3>Layanan yang digunakan</h3>
+                            <p>Jumlah tiket berdasarkan layanan.</p>
+                        </div>
+                    </div>
+
+                    @forelse ($serviceCounts as $serviceName => $count)
+                        <div class="service-stat-row">
+                            <div class="service-stat-info">
+                                <span class="service-stat-name">
+                                    {{ $serviceName }}
+                                </span>
+                                <strong>{{ $count }} tiket</strong>
+                            </div>
+
+                            <div class="service-stat-track">
+                                <span
+                                    class="service-stat-fill"
+                                    style="width: {{ $total > 0 ? ($count / $total) * 100 : 0 }}%"
+                                ></span>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="service-stats-empty">
+                            <p>Belum ada layanan yang digunakan pada periode ini.</p>
+                        </div>
+                    @endforelse
+                </article>
+            </div>
+        </section>
+    @endunless
+
+    {{-- Daftar Tiket --}}
+    <section class="dashboard-section ticket-section">
+        <div class="dashboard-section-heading ticket-heading">
+            <div>
+                <h2>{{ $isStaff ? 'Tiket Terbaru' : 'Tiket Saya' }}</h2>
+                <p>
+                    {{ $isStaff
+                        ? 'Daftar tiket yang baru masuk ke sistem.'
+                        : 'Perkembangan tiket layanan milikmu.' }}
+                </p>
+            </div>
         </div>
 
-        <div class="list">
+        <div class="dashboard-ticket-list">
             @forelse ($tickets as $t)
-                <article class="ticket">
-                    <div>
-                        <p class="ticket-title">Tiket #{{ $t->id }}@if ($isStaff), {{ $t->user->name }}@endif</p>
-                        <p class="ticket-meta">Masuk {{ $t->created_at->format('d/m/Y H:i') }}</p>
+                <article class="dashboard-ticket">
+                    <div class="dashboard-ticket-main">
+                        <div class="ticket-identity">
+                            <span class="ticket-code">#{{ $t->code }}</span>
+
+                            @if ($isStaff)
+                                <span class="ticket-owner">
+                                    {{ $t->user->name }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <h3 class="ticket-service-name">
+                            {{ $t->service?->name ?? 'Layanan tidak tersedia' }}
+                        </h3>
+
+                        <div class="ticket-details">
+                            <span>
+                                {{ $t->cat?->name ?? 'Data kucing tidak tersedia' }}
+                            </span>
+                            <span class="ticket-detail-dot"></span>
+                            <span>
+                                {{ $t->created_at->format('d/m/Y, H:i') }}
+                            </span>
+                        </div>
                     </div>
 
-                    <div>
-                        @if ($t->status === Wash::DITOLAK)
-                            <div class="bar-rejected"></div>
-                            <p class="reason">Ditolak: {{ $t->rejection_reason }}</p>
+                    <div class="dashboard-ticket-progress">
+                        @if ($t->status === TicketStatus::Ditolak)
+                            <div class="ticket-rejected">
+                                <span class="ticket-status-dot"></span>
+                                <strong>Ditolak</strong>
+                            </div>
+
+                            @if ($t->rejection_reason)
+                                <p class="ticket-rejection-reason">
+                                    {{ $t->rejection_reason }}
+                                </p>
+                            @endif
                         @else
-                            <ol class="steps" aria-label="Status tiket">
-                                @foreach (Wash::steps() as $key => $label)
-                                    <li @class([
-                                            'done' => $t->step() >= $loop->iteration,
-                                            'current' => $t->step() === $loop->iteration,
+                            <ol class="ticket-steps" aria-label="Status tiket">
+                                @foreach ($t->steps() as $key => $label)
+                                    <li
+                                        @class([
+                                            'ticket-step',
+                                            'is-done' => $t->step() >= $loop->iteration,
+                                            'is-current' => $t->step() === $loop->iteration,
                                         ])
-                                        @if ($t->step() === $loop->iteration) aria-current="step" @endif>{{ $label }}</li>
+                                        @if ($t->step() === $loop->iteration)
+                                            aria-current="step"
+                                        @endif
+                                    >
+                                        <span class="ticket-step-marker"></span>
+                                        <span class="ticket-step-label">
+                                            {{ $label }}
+                                        </span>
+                                    </li>
                                 @endforeach
                             </ol>
                         @endif
                     </div>
                 </article>
             @empty
-                <p class="empty">
-                    Belum ada tiket.
-                    @unless ($isStaff)
-                        Tekan <a href="{{ url('/wash-now') }}">Wash now</a> untuk mulai mencuci.
-                    @endunless
-                </p>
+                <div class="dashboard-empty">
+                    <div class="dashboard-empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7 3.75h7l5 5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.75a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M14 4v5h5M9 14h6M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Belum ada tiket</h3>
+                    <p>
+                        {{ $isStaff
+                            ? 'Belum ada tiket yang masuk ke sistem.'
+                            : 'Kamu belum membuat tiket layanan.' }}
+                    </p>
+                </div>
             @endforelse
         </div>
     </section>
-</div>
+
+</main>
 @endsection

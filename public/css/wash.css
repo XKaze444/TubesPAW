@@ -475,6 +475,103 @@ main { padding: 32px; }
 }
 
 
+.role-select {
+    position: relative;
+    width: 100%;
+}
+
+.role-select-trigger {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border, #ddd);
+    border-radius: var(--radius, 10px);
+    background: white;
+    color: var(--ink, #222);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.role-select-arrow {
+    color: #888;
+}
+
+.role-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 6px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+}
+
+.role-select.open .role-select-menu {
+    display: block;
+}
+
+.role-select-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.role-select-option:hover,
+.role-select-option.selected {
+    background: #f5f5f5;
+}
+
+.role-select-icon,
+.role-select-badge,
+.role-select-current .role-select-icon {
+    --role-ink: color-mix(in srgb, var(--role-color), black 60%);
+}
+
+.role-select-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--role-color);
+    color: var(--role-ink);
+}
+
+.role-select-icon .u-glyph {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.role-select-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--role-color);
+    color: var(--role-ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
 
 /* ---------- Layar kecil ---------- */
 
