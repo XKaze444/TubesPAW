@@ -47,6 +47,7 @@ $roles = Role::withCount('users')->orderBy('position')->orderBy('id')->get();
 
     public function store(Request $request)
     {
+        abort_unless(auth()->user()?->hasRole('admin'), 403);
         $data = $request->validate([
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
@@ -87,6 +88,7 @@ $roles = Role::withCount('users')->orderBy('position')->orderBy('id')->get();
 
     public function update(Request $request, User $user)
     {
+        abort_unless(auth()->user()?->hasRole('admin'), 403);
         $data = $request->validate([
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
@@ -117,6 +119,7 @@ $roles = Role::withCount('users')->orderBy('position')->orderBy('id')->get();
 
     public function destroy(User $user)
     {
+        abort_unless(auth()->user()?->hasRole('admin'), 403);
         if ($user->id === auth()->id()) {
             return back()->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
         }
