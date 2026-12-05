@@ -10,7 +10,7 @@ protected $guarded = ['id'];
 
 protected function casts(): array
 {
-    return ['birth_date' => 'date'];
+    return ['birth_date' => 'date', 'weight' => 'decimal:2'];
 }
 
 public function user()    { return $this->belongsTo(User::class); }

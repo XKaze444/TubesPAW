@@ -31,6 +31,39 @@
 </div>
 
 <div class="cat-form-group">
+    <label for="gender">Jenis Kelamin</label>
+    <select id="gender" name="gender">
+        <option value="">-- Pilih jenis kelamin --</option>
+        <option value="Jantan" @selected(old('gender', $cat->gender ?? '') == 'Jantan')>
+            Jantan
+        </option>
+        <option value="Betina" @selected(old('gender', $cat->gender ?? '') == 'Betina')>
+            Betina
+        </option>
+    </select>
+    @error('gender')
+        <small class="cat-form-error">{{ $message }}</small>
+    @enderror
+</div>
+
+<div class="cat-form-group">
+    <label for="weight">Berat Badan (kg)</label>
+    <input
+        type="number"
+        id="weight"
+        name="weight"
+        step="0.01"
+        min="0.01"
+        max="999.99"
+        value="{{ old('weight', $cat->weight ?? '') }}"
+        placeholder="Contoh: 3.50"
+    >
+    @error('weight')
+        <small class="cat-form-error">{{ $message }}</small>
+    @enderror
+</div>
+
+<div class="cat-form-group">
     <label for="birth_date">Tanggal Lahir</label>
     <input
         type="date"
@@ -41,6 +74,17 @@
     @error('birth_date')
         <small class="cat-form-error">{{ $message }}</small>
     @enderror
+</div>
+
+<div class="cat-form-group">
+    <label>Usia Kucing</label>
+    <input
+        type="text"
+        id="cat_age"
+        value=""
+        placeholder="Otomatis berdasarkan tanggal lahir"
+        readonly
+    >
 </div>
 
 <div class="cat-form-group">
@@ -55,3 +99,57 @@
         <small class="cat-form-error">{{ $message }}</small>
     @enderror
 </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const birthDateInput = document.getElementById('birth_date');
+    const ageInput = document.getElementById('cat_age');
+
+    function calculateAge() {
+        const value = birthDateInput.value;
+
+        if (!value) {
+            ageInput.value = '';
+            return;
+        }
+
+        const [year, month, day] = value.split('-').map(Number);
+        const today = new Date();
+
+        let years = today.getFullYear() - year;
+        let months = today.getMonth() - (month - 1);
+
+        if (today.getDate() < day) {
+            months--;
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        if (years > 0) {
+            ageInput.value = years + ' tahun ' + months + ' bulan';
+        } else if (months > 0) {
+            ageInput.value = months + ' bulan';
+        } else {
+            const start = new Date(year, month - 1, day);
+            const end = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                today.getDate()
+            );
+
+            const totalDays = Math.floor(
+                (end - start) / (1000 * 60 * 60 * 24)
+            );
+
+            ageInput.value = totalDays + ' hari';
+        }
+    }
+
+    birthDateInput.addEventListener('change', calculateAge);
+    calculateAge();
+});
+</script>

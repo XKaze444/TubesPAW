@@ -42,18 +42,52 @@
 
                     <div class="cat-icon">🐱</div>
 
+                    
                     <div class="cat-info">
                         <p class="cat-name">{{ $cat->name }}</p>
+
                         <p class="cat-meta">
                             {{ $cat->breed ?? 'Ras tidak diketahui' }}
-                            <span>·</span>
-                            {{ $cat->birth_date?->format('d M Y') ?? 'Tanggal lahir tidak diketahui' }}
+                        </p>
+
+                        <p class="cat-meta">
+                            Jenis kelamin: {{ $cat->gender ?? 'Belum diketahui' }}
+                        </p>
+
+                        <p class="cat-meta">
+                            Berat badan:
+                            {{ $cat->weight !== null ? $cat->weight . ' kg' : 'Belum diketahui' }}
+                        </p>
+
+                        <p class="cat-meta">
+                            Tanggal lahir:
+                            {{ $cat->birth_date?->format('d M Y') ?? 'Tidak diketahui' }}
+                        </p>
+
+                        <p class="cat-meta">
+                            Usia:
+                            @if ($cat->birth_date)
+                                @php
+                                    $age = $cat->birth_date->diff(now());
+                                @endphp
+
+                                @if ($age->y > 0)
+                                    {{ $age->y }} tahun {{ $age->m }} bulan
+                                @elseif ($age->m > 0)
+                                    {{ $age->m }} bulan
+                                @else
+                                    {{ $age->days }} hari
+                                @endif
+                            @else
+                                Belum diketahui
+                            @endif
                         </p>
 
                         @if ($cat->special_notes)
                             <p class="cat-notes">{{ $cat->special_notes }}</p>
                         @endif
                     </div>
+
 
                     <div class="cat-actions">
                         <a href="{{ route('pengguna.cats.edit', $cat) }}"
