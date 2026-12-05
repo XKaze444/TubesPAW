@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
 @endpush
 @section('content')
+
 @use('App\Enums\TicketStatus')
 <main class="page dashboard-page">
 

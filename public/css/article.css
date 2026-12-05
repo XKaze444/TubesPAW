@@ -266,6 +266,16 @@
     color: white;
 }
 
+.article-page {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+main {
+    margin-top: 0;
+    padding-top: 0;
+}
+
 /* Empty State */
 
 .article-empty,
@@ -341,4 +351,8 @@
     .breed-link {
         transition: none;
     }
+}
+
+body {
+    margin: 0;
 }

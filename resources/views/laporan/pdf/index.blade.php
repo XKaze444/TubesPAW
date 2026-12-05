@@ -10,7 +10,7 @@
 
 @section('content')
 <div class="page todo-page">
-
+<br>
     <div class="todo-header">
         <div>
             <h1>Lihat Laporan</h1>
