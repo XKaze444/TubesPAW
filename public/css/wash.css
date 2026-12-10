@@ -1,7 +1,10 @@
-/* wash.css: dashboard dan To Do.
+/* wash.css: dashboard, To Do, dan manajemen role.
    Palet dan font diambil dari login.css, jadi bisa dipakai tanpa file CSS lain. */
 
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
+
 :root {
+    /* Palet utama */
     --ground: #f2f4f3;
     --field: #e2e8e5;
     --ink: #12201b;
@@ -9,17 +12,23 @@
     --accent-dark: #0a6248;
     --error: #b3261e;
 
-    /* Selisih tone di atas bidang gelap (--ink), diturunkan dari palet yang sama */
+    /* Netral tambahan (dipakai juga oleh creategroom.css) */
+    --muted: #5f6f68;
+    --line: #cbd5e1;
+    --border: #d6ddd9;
+    --surface: #f8faf9;
+
+    /* Selisih tone di atas bidang gelap (--ink) */
     --ink-step: color-mix(in srgb, var(--ground) 9%, var(--ink));
 
-    --radius: 15px;
+    --radius: 22px;
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
     color: var(--ink);
@@ -30,22 +39,36 @@ main { padding: 32px; }
 
 .page { max-width: 1100px; margin: 0 auto; }
 
+/* ---------- Kartu dasar (field) ---------- */
+
+.ticket,
+.job,
+.role-card,
+.role-form-card,
+.notice,
+.empty {
+    border-radius: var(--radius);
+    background: var(--field);
+}
+
 /* ---------- Judul ---------- */
 
 .page h1 {
-    margin: 0 0 40px;
+    margin: 0 0 24px;
     font-size: 35px;
     line-height: 1;
     letter-spacing: -0.04em;
     font-weight: 700;
 }
+
 .page h2 {
     margin: 0;
     font-size: 1.75rem;
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
-.page section + section { margin-top: 64px; }
+
+.page section + section { margin-top: 40px; }
 
 .section-head {
     display: flex;
@@ -53,6 +76,7 @@ main { padding: 32px; }
     gap: 12px;
     margin-bottom: 16px;
 }
+
 .count {
     min-width: 40px;
     padding: 2px 14px;
@@ -60,14 +84,11 @@ main { padding: 32px; }
     background: var(--field);
     text-align: center;
     font-weight: 700;
-    color: var(--ink);
 }
-
-
 
 .list { display: grid; gap: 8px; }
 
-/* ---------- Statistik: bidang gelap, sama seperti sisi kiri halaman login ---------- */
+/* ---------- Statistik (bidang gelap) ---------- */
 
 .stats {
     padding: 32px;
@@ -75,6 +96,7 @@ main { padding: 32px; }
     background: var(--ink);
     color: var(--ground);
 }
+
 .stats-head {
     display: flex;
     flex-wrap: wrap;
@@ -83,9 +105,9 @@ main { padding: 32px; }
     gap: 16px;
     margin-bottom: 32px;
 }
-.stats-head h2 { margin: 0; }
 
 .filter { display: flex; flex-wrap: wrap; gap: 4px; }
+
 .filter a {
     display: inline-flex;
     align-items: center;
@@ -96,6 +118,7 @@ main { padding: 32px; }
     font-weight: 600;
     text-decoration: none;
 }
+
 .filter a:hover { background: var(--ink-step); }
 .filter a[aria-current="true"] { background: var(--ground); color: var(--ink); }
 .filter a:focus-visible { outline: 3px solid var(--ground); outline-offset: 2px; }
@@ -106,6 +129,7 @@ main { padding: 32px; }
     gap: 48px;
     align-items: end;
 }
+
 .stat-number {
     margin: 0;
     font-size: 50px;
@@ -113,6 +137,7 @@ main { padding: 32px; }
     letter-spacing: -0.05em;
     font-weight: 700;
 }
+
 .stat-caption { margin: 8px 0 0; }
 
 .stat-list {
@@ -121,12 +146,15 @@ main { padding: 32px; }
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
 }
+
 .stat-list > div {
     padding: 16px 20px;
     border-radius: var(--radius);
     background: var(--ink-step);
 }
+
 .stat-list dt { margin: 0; }
+
 .stat-list dd {
     margin: 4px 0 0;
     font-size: 2rem;
@@ -143,9 +171,8 @@ main { padding: 32px; }
     gap: 24px;
     align-items: center;
     padding: 20px 24px;
-    border-radius: var(--radius);
-    background: var(--field);
 }
+
 .ticket-title { margin: 0; font-size: 1.125rem; font-weight: 700; }
 .ticket-meta { margin: 4px 0 0; }
 
@@ -158,23 +185,22 @@ main { padding: 32px; }
     gap: 8px;
     font-size: 0.9375rem;
 }
-.steps li::before {
-    content: "";
+
+.steps li::before { content: ""; }
+
+.steps li::before,
+.bar-rejected {
     display: block;
     height: 8px;
     margin-bottom: 8px;
     border-radius: 4px;
     background: var(--ground);
 }
+
 .steps li.done::before { background: var(--accent); }
 .steps li.current { font-weight: 700; }
 
-.bar-rejected {
-    height: 8px;
-    margin-bottom: 8px;
-    border-radius: 4px;
-    background: var(--error);
-}
+.bar-rejected { background: var(--error); }
 .reason { margin: 0; color: var(--error); font-weight: 600; }
 
 /* ---------- To Do ---------- */
@@ -185,9 +211,8 @@ main { padding: 32px; }
     justify-content: space-between;
     gap: 16px;
     padding: 16px 16px 16px 24px;
-    border-radius: var(--radius);
-    background: var(--field);
 }
+
 .job form { margin: 0; flex-shrink: 0; }
 
 .btn {
@@ -201,60 +226,37 @@ main { padding: 32px; }
     font-weight: 700;
     cursor: pointer;
 }
+
 .btn:hover { background: var(--accent-dark); }
+
 .btn:focus-visible,
 .empty a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.notice {
-    margin: 0 0 32px;
-    padding: 16px 24px;
-    border-radius: var(--radius);
-    background: var(--field);
-    font-weight: 600;
-}
-.empty {
-    margin: 0;
-    padding: 24px;
-    border-radius: var(--radius);
-    background: var(--field);
-}
+.notice { margin: 0 0 32px; padding: 16px 24px; font-weight: 600; }
+.empty { margin: 0; padding: 24px; }
 .empty a { color: var(--accent); font-weight: 700; }
 
-/* ---------- Role Icon ---------- */
+/* ---------- Role: icon ---------- */
 
 .role-icon {
     width: 56px;
     height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-shrink: 0;
+    display: grid;
+    place-items: center;
     padding: 8px;
-    border-radius: 14px;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-.role-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+.role-icon img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Admin - Gold */
-.role-admin {
-    background: #f5e7bd;
-}
+.role-admin    { background: #f5e7bd; } /* Admin: gold */
+.role-pekerja  { background: #dbeafe; } /* Pekerja: blue */
+.role-pengguna { background: #d1fae5; } /* Pengguna: green */
 
-/* Pekerja - Blue */
-.role-pekerja {
-    background: #dbeafe;
-}
+/* ---------- Role: kartu ---------- */
 
-/* Pengguna - Green */
-.role-pengguna {
-    background: #d1fae5;
-}
-
-/* Role Card */
 .role-card {
     display: flex;
     align-items: center;
@@ -262,8 +264,6 @@ main { padding: 32px; }
     flex-wrap: wrap;
     gap: 20px;
     padding: 20px 24px;
-    border-radius: var(--radius);
-    background: var(--field);
 }
 
 .role-info {
@@ -274,42 +274,8 @@ main { padding: 32px; }
     min-width: 200px;
 }
 
-.role-info h3 {
-    margin: 0;
-    font-size: 1.125rem;
-}
-
-.role-info p {
-    margin: 4px 0 0;
-}
-
-.role-icon {
-    width: 56px;
-    height: 56px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.role-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.role-admin {
-    background: #f5e7bd;
-}
-
-.role-pekerja {
-    background: #dbeafe;
-}
-
-.role-pengguna {
-    background: #d1fae5;
-}
+.role-info h3 { margin: 0; font-size: 1.125rem; }
+.role-info p { margin: 4px 0 0; }
 
 .role-meta {
     display: flex;
@@ -318,35 +284,23 @@ main { padding: 32px; }
     text-align: right;
 }
 
-.role-badge {
-    font-weight: 700;
-}
+.role-badge { font-weight: 700; }
+.role-date { font-size: 0.875rem; color: var(--muted); }
 
-.role-date {
-    font-size: 0.875rem;
-    color: #64748b;
-}
+/* ---------- Role: tombol aksi ---------- */
 
-/* Action Buttons */
-.role-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.role-actions form {
-    margin: 0;
-}
+.role-actions { display: flex; align-items: center; gap: 8px; }
+.role-actions form { margin: 0; }
 
 .role-btn {
     min-height: 40px;
-    background: var(--accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 8px 18px;
     border: 0;
     border-radius: 10px;
+    background: var(--accent);
     color: white;
     font: inherit;
     font-size: 0.9rem;
@@ -356,42 +310,20 @@ main { padding: 32px; }
     transition: background-color 0.15s;
 }
 
-.btn-edit {
-    background: #2563eb;
-}
+.btn-edit { background: #2563eb; }
+.btn-edit:hover { background: #1d4ed8; }
 
-.btn-edit:hover {
-    background: #1d4ed8;
-}
+.btn-delete { background: #dc2626; }
+.btn-delete:hover { background: #b91c1c; }
 
-.btn-delete {
-    background: #dc2626;
-}
+.btn-cancel { background: var(--muted); }
+.btn-cancel:hover { background: #475569; }
 
-.btn-delete:hover {
-    background: #b91c1c;
-}
+.role-btn:disabled { background: #9ca3af; cursor: not-allowed; }
 
-.role-btn:disabled {
-    background: #9ca3af;
-    cursor: not-allowed;
-}
+/* ---------- Role: form edit ---------- */
 
-.btn-cancel {
-    background: #64748b;
-}
-
-.btn-cancel:hover {
-    background: #475569;
-}
-
-/* Edit Form */
-.role-form-card {
-    max-width: 700px;
-    padding: 28px;
-    border-radius: var(--radius);
-    background: var(--field);
-}
+.role-form-card { max-width: 700px; padding: 28px; }
 
 .form-group {
     display: flex;
@@ -400,15 +332,13 @@ main { padding: 32px; }
     margin-bottom: 24px;
 }
 
-.form-group label {
-    font-weight: 700;
-}
+.form-group label { font-weight: 700; }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
     padding: 12px 16px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--line);
     border-radius: 10px;
     background: white;
     color: var(--ink);
@@ -416,69 +346,17 @@ main { padding: 32px; }
     resize: vertical;
 }
 
-.form-group input:disabled {
-    background: #e5e7eb;
-    cursor: not-allowed;
-}
+.form-group input:disabled { background: #e5e7eb; cursor: not-allowed; }
+.form-group small { color: var(--muted); font-size: 0.85rem; }
 
-.form-group small {
-    color: #64748b;
-    font-size: 0.85rem;
-}
+.form-error { color: var(--error) !important; }
+.role-error { color: var(--error); }
 
-.form-error {
-    color: var(--error) !important;
-}
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
+/* ---------- Role: dropdown custom ---------- */
 
-.role-error {
-    color: var(--error);
-}
-
-@media (max-width: 820px) {
-    .role-card {
-        align-items: stretch;
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    .role-meta {
-        text-align: left;
-    }
-
-    .role-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .role-actions form,
-    .role-actions .role-btn {
-        width: 100%;
-    }
-
-    .role-form-card {
-        padding: 20px;
-    }
-
-    .form-actions {
-        flex-direction: column-reverse;
-    }
-
-    .form-actions .role-btn {
-        width: 100%;
-    }
-}
-
-
-.role-select {
-    position: relative;
-    width: 100%;
-}
+.role-select { position: relative; width: 100%; }
 
 .role-select-trigger {
     width: 100%;
@@ -487,18 +365,16 @@ main { padding: 32px; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border: 1px solid var(--border, #ddd);
-    border-radius: var(--radius, 10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: white;
-    color: var(--ink, #222);
+    color: var(--ink);
     cursor: pointer;
     font: inherit;
     text-align: left;
 }
 
-.role-select-arrow {
-    color: #888;
-}
+.role-select-arrow { color: #888; }
 
 .role-select-menu {
     display: none;
@@ -514,9 +390,7 @@ main { padding: 32px; }
     box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
 }
 
-.role-select.open .role-select-menu {
-    display: block;
-}
+.role-select.open .role-select-menu { display: block; }
 
 .role-select-option {
     width: 100%;
@@ -533,9 +407,7 @@ main { padding: 32px; }
 }
 
 .role-select-option:hover,
-.role-select-option.selected {
-    background: #f5f5f5;
-}
+.role-select-option.selected { background: #f5f5f5; }
 
 .role-select-icon,
 .role-select-badge,
@@ -572,19 +444,57 @@ main { padding: 32px; }
     font-weight: 700;
 }
 
-
 /* ---------- Layar kecil ---------- */
 
 @media (max-width: 820px) {
     main { padding: 24px 20px 48px; }
+
     .stats { padding: 24px 20px; }
     .stats-body { grid-template-columns: 1fr; gap: 24px; }
     .stat-list { grid-template-columns: repeat(2, 1fr); }
+
     .ticket { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+
     .job { flex-direction: column; align-items: stretch; padding: 20px; }
     .btn { width: 100%; }
+
+    .role-card { flex-direction: column; align-items: stretch; padding: 20px; }
+    .role-meta { text-align: left; }
+    .role-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .role-actions form,
+    .role-actions .role-btn { width: 100%; }
+
+    .role-form-card { padding: 20px; }
+    .form-actions { flex-direction: column-reverse; }
+    .form-actions .role-btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .btn, .filter a { transition: background-color 0.15s; }
 }
+
+/* ---------- Tema hijau ---------- */
+
+.page h1,
+.page h2,
+.stat-number,
+.stat-list dd,
+.ticket-title { font-family: "Fredoka", "Plus Jakarta Sans", sans-serif; }
+
+.page h1 { color: var(--accent); }
+
+.stats { background: var(--accent); color: #fff; }
+.filter a { color: #fff; border-radius: 999px; }
+.filter a:hover { background: var(--accent-dark); }
+.filter a[aria-current="true"] { background: #fff; color: var(--accent-dark); }
+.filter a:focus-visible { outline-color: #fff; }
+.stat-list > div { background: #fff; color: var(--ink); }
+
+.steps li::before { background: var(--field); }
+.steps li.done::before { background: var(--accent); }
+.btn, .role-btn { border-radius: 999px; }
+
+.ticket,
+.job,
+.role-card,
+.role-form-card { background: #fff; border: 1px solid var(--border); }

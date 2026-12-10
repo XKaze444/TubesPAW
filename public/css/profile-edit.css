@@ -1,32 +1,24 @@
-/* ================================
-   EDIT PROFILE
-================================ */
+/* Edit Profil. Dimuat bareng profile.css (tombol .profile-btn ada di sana).
+   Tema Anabul. */
 
-.edit-section {
-    padding: 5px 0 28px;
-}
+.edit-section { padding: 5px 0 28px; }
 
 .edit-section + .edit-section {
-    padding-top: 25px;
-    border-top: 1px solid #e2e8e5;
+    padding-top: 28px;
+    border-top: 2px dashed var(--field);
 }
 
-.edit-section-heading {
-    margin-bottom: 22px;
-}
+.edit-section-heading { margin-bottom: 22px; }
 
 .edit-section-heading h3 {
     margin: 0 0 6px;
-    color: var(--ink);
-    font-size: 1rem;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 1.3rem;
     font-weight: 700;
 }
 
-.edit-section-heading p {
-    margin: 0;
-    color: #64748b;
-    font-size: .85rem;
-}
+.edit-section-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
 
 .edit-form-group {
     display: flex;
@@ -35,34 +27,31 @@
     margin-bottom: 20px;
 }
 
-.edit-form-group label {
-    color: var(--ink);
-    font-size: .875rem;
-    font-weight: 600;
-}
+.edit-form-group label { color: var(--ink); font-size: .875rem; font-weight: 700; }
 
 .edit-form-group input {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    background: #fff;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid var(--field);
+    border-radius: 14px;
+    background: var(--ground);
     color: var(--ink);
     font: inherit;
-    font-size: .875rem;
-    transition: border-color .15s, box-shadow .15s;
+    font-size: .95rem;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
 }
+
+.edit-form-group input:hover { border-color: var(--line); }
 
 .edit-form-group input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(14 124 90 / 10%);
+    background: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-.edit-form-group input::placeholder {
-    color: #94a3b8;
-}
+.edit-form-group input::placeholder { color: var(--muted); opacity: .8; }
 
 .edit-form-grid {
     display: grid;
@@ -70,45 +59,31 @@
     gap: 18px;
 }
 
-.edit-error {
-    color: #b3261e;
-    font-size: .8rem;
-}
+.edit-error { color: var(--error); font-size: .8rem; font-weight: 600; }
 
 .edit-info {
-    padding: 13px 15px;
+    padding: 14px 18px;
     margin-bottom: 24px;
-    border: 1px solid #d6ddd9;
-    border-radius: 9px;
-    background: #f8faf9;
-    color: #475569;
-    font-size: .85rem;
+    border-radius: 18px;
+    background: color-mix(in srgb, #ffd25a 28%, #fff);
+    color: #4a3200;
+    font-size: .875rem;
     line-height: 1.6;
 }
 
-.edit-info strong {
-    color: var(--ink);
-}
+.edit-info strong { color: #4a3200; }
 
 .edit-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    padding-top: 22px;
-    border-top: 1px solid #e2e8e5;
+    padding-top: 24px;
+    border-top: 2px dashed var(--field);
 }
 
 @media (max-width: 600px) {
-    .edit-form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
+    .edit-form-grid { grid-template-columns: 1fr; gap: 0; }
 
-    .edit-actions {
-        flex-direction: column-reverse;
-    }
-
-    .edit-actions .profile-btn {
-        width: 100%;
-    }
+    .edit-actions { flex-direction: column-reverse; }
+    .edit-actions .profile-btn { width: 100%; }
 }

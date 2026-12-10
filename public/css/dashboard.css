@@ -1,80 +1,79 @@
-html,
-body {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-}
+/* dashboard.css: dashboard admin dan pengguna.
+   Tema: medali total, panel hijau "Perjalanan Anabul", tiket model stub + stempel.
+   Memakai variabel dari wash.css (--accent, --ink, --ground, dst). */
 
-.dashboard-page,
-.dashboard-page * {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-}
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
 
 html,
 body {
     margin: 0;
     padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
 }
 
-body {
-    padding-top: 0 !important;
-}
+body { padding-top: 0 !important; }
+body:has(.dashboard-page) { background: var(--ground, #f2f4f3); }
 
-.dashboard-page {
-    margin-top: 0;
-}
+.dashboard-page,
+.dashboard-page * { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+
 :root {
-    --dashboard-bg: var(--ground, #f2f4f3);
     --dashboard-card: #ffffff;
     --dashboard-ink: var(--ink, #12201b);
-    --dashboard-muted: #78847e;
-    --dashboard-border: #dce3df;
+    --dashboard-muted: color-mix(in srgb, var(--dashboard-ink) 66%, #fff);
     --dashboard-accent: var(--accent, #0e7c5a);
     --dashboard-accent-dark: var(--accent-dark, #0a6248);
-    --dashboard-radius: var(--radius, 15px);
+    --dashboard-border: color-mix(in srgb, var(--dashboard-accent) 14%, #fff);
+
+    --dash-deep: color-mix(in srgb, var(--dashboard-accent-dark) 78%, var(--dashboard-ink));
+    --dash-yellow: #ffd25a;
+    --dash-gold: #c28f00;
+    --dash-blue: #cfe3ff;
+    --dash-mint: #c8f0e6;
+    --dash-lime: #dcf3c8;
+    --dash-red: #b3261e;
 }
 
 .dashboard-page {
+    position: relative;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding-bottom: 40px;
+    padding-bottom: 48px;
     color: var(--dashboard-ink);
 }
 
-/* Header */
+/* ---------- Header ---------- */
 
 .dashboard-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 32px;
+    padding-top: 40px;
+    margin-bottom: 24px;
 }
 
-.dashboard-eyebrow {
-    margin: 0 0 8px;
-    color: var(--dashboard-accent);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
+.dashboard-eyebrow { display: none; }
 
 .dashboard-header h1 {
     margin: 0;
-    font-size: clamp(24px, 3vw, 30px);
+    color: var(--dashboard-ink);
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
     font-weight: 700;
-    letter-spacing: -0.8px;
+    line-height: 1.05;
+    letter-spacing: -1px;
 }
 
 .dashboard-description {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     color: var(--dashboard-muted);
-    font-size: 14px;
+    font-size: 16px;
 }
 
-/* Section */
+/* ---------- Section ---------- */
 
-.dashboard-section {
-    margin-bottom: 32px;
-}
+.dashboard-section { margin-bottom: 32px; }
 
 .dashboard-section-heading {
     display: flex;
@@ -86,7 +85,8 @@ body {
 
 .dashboard-section-heading h2 {
     margin: 0;
-    font-size: 18px;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.3px;
 }
@@ -94,99 +94,264 @@ body {
 .dashboard-section-heading p {
     margin: 5px 0 0;
     color: var(--dashboard-muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
-/* Period filter */
+/* Section admin: heading + filter ditumpuk, rata kiri, jauh dari medali */
+.dashboard-section:has(.admin-stats-card) .dashboard-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 14px;
+    padding-right: 270px;
+}
+
+/* Kalau mau mirip desain awal (tanpa teks "Statistik Tiket"), aktifkan ini:
+.dashboard-section:has(.admin-stats-card) .dashboard-section-heading > div:first-child {
+    display: none;
+}
+*/
+
+/* ---------- Filter periode (pill putih) ---------- */
 
 .dashboard-filter {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px;
-    border: 1px solid var(--dashboard-border);
-    border-radius: 10px;
-    background: var(--dashboard-card);
+    padding: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
 }
 
 .dashboard-filter a {
-    padding: 7px 11px;
-    border-radius: 7px;
-    color: var(--dashboard-muted);
-    font-size: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    color: var(--dashboard-ink);
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background .15s, color .15s;
 }
 
-.dashboard-filter a:hover {
-    color: var(--dashboard-ink);
-    background: #f2f5f3;
-}
+.dashboard-filter a:hover { background: color-mix(in srgb, var(--dashboard-accent) 8%, #fff); }
 
 .dashboard-filter a[aria-current="true"] {
-    color: #ffffff;
     background: var(--dashboard-accent);
-}
-
-/* Admin statistics */
-
-.admin-stats-card {
-    display: grid;
-    grid-template-columns: minmax(180px, 0.8fr) 2fr;
-    gap: 28px;
-    padding: 24px;
-    border: 1px solid var(--dashboard-border);
-    border-radius: var(--dashboard-radius);
-    background: var(--dashboard-card);
-}
-
-.admin-total {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-right: 24px;
-    border-right: 1px solid var(--dashboard-border);
-}
-
-.stat-label,
-.stat-period {
-    color: var(--dashboard-muted);
-    font-size: 13px;
-}
-
-.admin-total strong {
-    margin: 7px 0 2px;
-    color: var(--dashboard-ink);
-    font-size: 38px;
-    line-height: 1.2;
+    color: #fff;
     font-weight: 700;
 }
 
+/* ---------- Statistik admin ---------- */
+
+.admin-stats-card {
+    display: block;
+    margin-top: 56px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* Medali total tiket (nempel di kanan atas halaman) */
+.admin-total {
+    position: absolute;
+    top: 56px;
+    right: 26px;
+    z-index: 2;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 7px solid var(--dash-gold);
+    border-radius: 50%;
+    background: var(--dash-yellow);
+    color: #4a3200;
+    text-align: center;
+}
+
+/* Pita merah */
+.admin-total::before {
+    content: "";
+    position: absolute;
+    top: -48px;
+    left: 50%;
+    width: 236px;
+    height: 48px;
+    transform: translateX(-50%);
+    border-bottom: 16px solid #d94f3d;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* Kaitan medali */
+.admin-total::after {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    transform: translateX(-50%);
+    border: 5px solid var(--dash-gold);
+    border-radius: 50%;
+}
+
+.admin-total .stat-label { color: #4a3200; font-size: 15px; font-weight: 600; order: 2; }
+.admin-total .stat-period { display: none; }
+
+.admin-total strong {
+    order: 1;
+    margin: 0;
+    color: #4a3200;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Panel hijau tua: Perjalanan Anabul */
 .admin-status-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
     gap: 12px;
+    padding: 32px;
+    border-radius: 36px;
+    background: var(--dash-deep);
+}
+
+.admin-status-list::before {
+    content: "Perjalanan Anabul";
+    order: 0;
+    flex: 0 0 100%;
+    margin-bottom: 12px;
+    color: #fff;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.admin-status-list::after {
+    content: "";
+    order: 2;
+    flex: 0 0 100%;
+    margin: 20px 0 8px;
+    border-top: 2px dashed rgba(255, 255, 255, .35);
 }
 
 .admin-status-item {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid var(--dashboard-border);
-    border-radius: 10px;
-    color: var(--dashboard-muted);
-    font-size: 13px;
+    text-align: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .admin-status-item strong {
-    color: var(--dashboard-ink);
-    font-size: 16px;
+    order: -1;
+    margin-bottom: 12px;
+    color: #fff;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
 }
 
-/* User statistics */
+/* 4 langkah utama */
+.admin-status-item:nth-child(-n+4) { order: 1; flex: 1 1 0; min-width: 140px; }
+
+.admin-status-item:nth-child(-n+4)::before {
+    content: "";
+    order: -2;
+    width: 112px;
+    height: 112px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--tint) var(--icon) center / 52px no-repeat;
+}
+
+.admin-status-item:nth-child(-n+4)::after {
+    content: var(--caption);
+    order: 2;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, .92);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.admin-status-item:nth-child(1) {
+    --tint: var(--dash-yellow);
+    --caption: "Anabul di ruang tunggu";
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3.5 3.5l4.5 3h8l4.5-3V13a8.5 8.5 0 0 1-17 0z'/%3E%3Ccircle cx='9' cy='12' r='1.1' fill='%2312201b'/%3E%3Ccircle cx='15' cy='12' r='1.1' fill='%2312201b'/%3E%3Cpath fill='%23e2412f' d='M11 14.5h2l-1 1.4z'/%3E%3C/svg%3E");
+}
+.admin-status-item:nth-child(2) {
+    --tint: var(--dash-blue);
+    --caption: "Sudah dipegang groomer";
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a44b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v9M8.5 8.5L12 12l3.5-3.5M4 15h16l-2 5H6z'/%3E%3C/svg%3E");
+}
+.admin-status-item:nth-child(3) {
+    --tint: var(--dash-mint);
+    --caption: "Lagi dimandiin dan dirapihin";
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5f50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3a3 3 0 100 6 3 3 0 000-6zM6 15a3 3 0 100 6 3 3 0 000-6zM8.5 8L20 18M8.5 16L20 6'/%3E%3C/svg%3E");
+}
+.admin-status-item:nth-child(4) {
+    --tint: var(--dash-lime);
+    --caption: "Wangi, siap dijemput";
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214d0f' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z'/%3E%3C/svg%3E");
+}
+
+/* 3 chip "Keluar jalur" */
+.admin-status-item:nth-child(n+5) {
+    order: 3;
+    flex-direction: row;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-status-item:nth-child(n+5) strong {
+    order: 0;
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-status-item:nth-child(n+5)::before { display: none; }
+
+.admin-status-item:nth-child(5) { position: relative; margin-left: 104px; background: #fde6ec; color: #9f1d45; }
+.admin-status-item:nth-child(6) { background: #eeeef4; color: #4b4b63; }
+.admin-status-item:nth-child(7) { background: #ffeadb; color: #8f3d0c; }
+
+.admin-status-item:nth-child(5)::before {
+    content: "Keluar jalur:";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: -98px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    transform: translateY(-50%);
+    background: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- Statistik pengguna ---------- */
 
 .user-stats-grid {
     display: grid;
@@ -197,9 +362,9 @@ body {
 .user-total-card,
 .service-stats-card {
     min-width: 0;
-    padding: 22px;
+    padding: 26px;
     border: 1px solid var(--dashboard-border);
-    border-radius: var(--dashboard-radius);
+    border-radius: 28px;
     background: var(--dashboard-card);
 }
 
@@ -207,62 +372,47 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    border: 0;
+    background: var(--dash-deep);
+    color: #fff;
 }
 
 .user-stat-icon {
     display: grid;
-    width: 42px;
-    height: 42px;
+    width: 56px;
+    height: 56px;
     place-items: center;
     margin-bottom: 20px;
-    border-radius: 12px;
-    color: var(--dashboard-accent);
-    background: #eaf4ef;
+    border-radius: 50%;
+    color: var(--dash-deep);
+    background: var(--dash-yellow);
 }
 
-.user-stat-icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.user-stat-label {
-    color: var(--dashboard-muted);
-    font-size: 13px;
-}
+.user-stat-icon svg { width: 26px; height: 26px; }
+.user-stat-label { color: rgba(255, 255, 255, .9); font-size: 14px; }
 
 .user-stat-number {
     margin-top: 5px;
-    font-size: 36px;
-    line-height: 1.2;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 48px;
     font-weight: 700;
-    letter-spacing: -1px;
+    line-height: 1.1;
 }
 
-.user-stat-period {
-    margin-top: 8px;
-    color: var(--dashboard-muted);
-    font-size: 12px;
-}
+.user-stat-period { margin-top: 8px; color: rgba(255, 255, 255, .8); font-size: 12px; }
 
-.service-stats-heading {
-    margin-bottom: 20px;
-}
+.service-stats-heading { margin-bottom: 20px; }
 
 .service-stats-heading h3 {
     margin: 0;
-    font-size: 15px;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
     font-weight: 700;
 }
 
-.service-stats-heading p {
-    margin: 5px 0 0;
-    color: var(--dashboard-muted);
-    font-size: 12px;
-}
+.service-stats-heading p { margin: 5px 0 0; color: var(--dashboard-muted); font-size: 13px; }
 
-.service-stat-row + .service-stat-row {
-    margin-top: 18px;
-}
+.service-stat-row + .service-stat-row { margin-top: 18px; }
 
 .service-stat-info {
     display: flex;
@@ -272,207 +422,170 @@ body {
     margin-bottom: 9px;
 }
 
-.service-stat-name {
-    color: var(--dashboard-ink);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.service-stat-info strong {
-    flex-shrink: 0;
-    color: var(--dashboard-muted);
-    font-size: 12px;
-    font-weight: 600;
-}
+.service-stat-name { font-size: 14px; font-weight: 700; }
+.service-stat-info strong { flex-shrink: 0; color: var(--dashboard-muted); font-size: 12px; font-weight: 600; }
 
 .service-stat-track {
     width: 100%;
-    height: 7px;
+    height: 10px;
     overflow: hidden;
-    border-radius: 20px;
-    background: #edf1ee;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--dashboard-accent) 9%, #fff);
 }
 
 .service-stat-fill {
     display: block;
     height: 100%;
-    min-width: 3px;
+    min-width: 6px;
     border-radius: inherit;
-    background: var(--dashboard-accent);
+    background: var(--dash-yellow);
 }
 
-.service-stats-empty {
-    padding: 18px 0 8px;
-    color: var(--dashboard-muted);
-    font-size: 13px;
+.service-stats-empty { padding: 18px 0 8px; color: var(--dashboard-muted); font-size: 13px; }
+
+/* ---------- Tiket terbaru: stub + stempel ---------- */
+
+.ticket-section { margin-top: 40px; }
+
+.ticket-section .dashboard-section-heading {
+    flex-direction: row;
+    padding-right: 0;
 }
 
-/* Ticket list */
-
-.ticket-section {
-    margin-top: 34px;
+.ticket-section .dashboard-section-heading h2 {
+    color: var(--dashboard-ink);
+    font-size: 28px;
 }
 
 .dashboard-ticket-list {
-    overflow: hidden;
-    border: 1px solid var(--dashboard-border);
-    border-radius: var(--dashboard-radius);
-    background: var(--dashboard-card);
+    display: grid;
+    gap: 14px;
+    overflow: visible;
+    border: 0;
+    background: transparent;
 }
 
 .dashboard-ticket {
     display: grid;
-    grid-template-columns: minmax(190px, 0.85fr) minmax(0, 1.4fr);
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    grid-template-rows: minmax(18px, 1fr) auto auto auto minmax(18px, 1fr);
     align-items: center;
-    gap: 28px;
-    padding: 22px 24px;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 24px;
+    background: #fff;
 }
 
-.dashboard-ticket + .dashboard-ticket {
-    border-top: 1px solid var(--dashboard-border);
-}
+.dashboard-ticket + .dashboard-ticket { border-top: 1px solid var(--dashboard-border); }
 
-.dashboard-ticket-main {
-    min-width: 0;
-}
+/* Biar kode, nama layanan, dan detail bisa ditata langsung di grid tiket */
+.dashboard-ticket-main,
+.ticket-identity { display: contents; }
 
-.ticket-identity {
+.dashboard-page .ticket-code {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+    border-right: 4px dotted #fff8dc;
+    background: var(--dash-yellow);
+    color: var(--dashboard-ink);
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.ticket-code {
+.ticket-code::before {
+    content: "No. Tiket";
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ticket-owner {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 12px 2px 28px;
+    border: 0;
     color: var(--dashboard-accent);
     font-size: 12px;
     font-weight: 700;
 }
 
-.ticket-owner {
-    padding-left: 8px;
-    border-left: 1px solid var(--dashboard-border);
-    color: var(--dashboard-muted);
-    font-size: 12px;
-}
+.ticket-owner::before { content: none; }
 
 .ticket-service-name {
-    margin: 8px 0 7px;
-    font-size: 15px;
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    padding: 0 12px 0 28px;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
     font-weight: 700;
 }
 
 .ticket-details {
+    grid-column: 2;
+    grid-row: 4;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    padding: 4px 12px 0 28px;
     color: var(--dashboard-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
-.ticket-detail-dot {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #aab4ae;
-}
-
-/* Ticket progress */
+.ticket-detail-dot { width: 3px; height: 3px; border-radius: 50%; background: #b4b0d0; }
 
 .dashboard-ticket-progress {
-    min-width: 0;
+    grid-column: 3;
+    grid-row: 1 / -1;
+    align-self: center;
+    padding: 0 32px 0 12px;
 }
 
-.ticket-steps {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
+/* Cuma status aktif yang tampil, sebagai stempel */
+.ticket-steps { display: flex; justify-content: flex-end; margin: 0; padding: 0; list-style: none; }
+.ticket-step { display: none; }
+.ticket-step.is-current { display: block; }
+.ticket-step-marker,
+.ticket-step::after { display: none !important; }
 
-.ticket-step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+.dashboard-page .ticket-step.is-current .ticket-step-label,
+.dashboard-page .ticket-rejected {
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-width: 0;
-    color: #a0aaa4;
-    text-align: center;
+    padding: 8px 18px;
+    border: 2px solid var(--dash-red);
+    border-radius: 10px;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--dash-red);
+    background: transparent;
+    color: var(--dash-red);
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(-6deg);
 }
 
-.ticket-step:not(:last-child)::after {
-    position: absolute;
-    top: 5px;
-    left: calc(50% + 10px);
-    width: calc(100% - 14px);
-    height: 2px;
-    content: "";
-    background: #e5eae7;
-}
-
-.ticket-step.is-done:not(:last-child)::after {
-    background: #b7d9c8;
-}
-
-.ticket-step-marker {
-    position: relative;
-    z-index: 1;
-    width: 11px;
-    height: 11px;
-    border: 2px solid #dce3df;
-    border-radius: 50%;
-    background: #ffffff;
-}
-
-.ticket-step.is-done .ticket-step-marker {
-    border-color: var(--dashboard-accent);
-    background: var(--dashboard-accent);
-}
-
-.ticket-step.is-current .ticket-step-marker {
-    outline: 3px solid #dcefe5;
-}
-
-.ticket-step-label {
-    font-size: 10px;
-    line-height: 1.4;
-    white-space: normal;
-}
-
-.ticket-step.is-done .ticket-step-label {
-    color: var(--dashboard-accent-dark);
-    font-weight: 600;
-}
-
-/* Rejected ticket */
-
-.ticket-rejected {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #b3261e;
-    font-size: 12px;
-}
-
-.ticket-status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #b3261e;
-}
+.ticket-step.is-current .ticket-step-label::before { content: none; }
+.ticket-status-dot { display: none; }
 
 .ticket-rejection-reason {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
     color: var(--dashboard-muted);
     font-size: 12px;
     line-height: 1.5;
+    text-align: right;
 }
 
-/* Empty state */
+/* ---------- Empty state ---------- */
 
 .dashboard-empty {
     display: flex;
@@ -480,128 +593,84 @@ body {
     align-items: center;
     justify-content: center;
     padding: 48px 20px;
+    border-radius: 24px;
+    background: #fff;
     text-align: center;
 }
 
 .dashboard-empty-icon {
     display: grid;
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     place-items: center;
     margin-bottom: 14px;
-    border-radius: 14px;
-    color: var(--dashboard-muted);
-    background: #f0f3f1;
+    border-radius: 50%;
+    color: var(--dash-deep);
+    background: var(--dash-yellow);
 }
 
-.dashboard-empty-icon svg {
-    width: 24px;
-    height: 24px;
-}
+.dashboard-empty-icon svg { width: 28px; height: 28px; }
+.dashboard-empty h3 { margin: 0; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-size: 18px; }
+.dashboard-empty p { margin: 6px 0 0; color: var(--dashboard-muted); font-size: 13px; }
 
-.dashboard-empty h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.dashboard-empty p {
-    margin: 6px 0 0;
-    color: var(--dashboard-muted);
-    font-size: 13px;
-}
-
-/* Responsive */
+/* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-    .user-stats-grid {
-        grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
+    .user-stats-grid { grid-template-columns: 1fr; }
+
+    .dashboard-section:has(.admin-stats-card) .dashboard-section-heading { padding-right: 0; }
+
+    /* Medali pindah ke atas panel, di tengah */
+    .admin-total {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 64px auto 28px;
     }
+
+    .admin-stats-card { margin-top: 0; }
+
+    .admin-status-item:nth-child(-n+4) { flex: 1 1 40%; }
 
     .dashboard-ticket {
         grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-rows: none;
     }
 
-    .dashboard-ticket-progress {
-        padding-top: 16px;
-        border-top: 1px solid #edf0ee;
-    }
+    .dashboard-page .ticket-code,
+    .ticket-owner,
+    .ticket-service-name,
+    .ticket-details,
+    .dashboard-ticket-progress { grid-column: 1; grid-row: auto; }
+
+    .dashboard-page .ticket-code { border-right: 0; border-bottom: 4px dotted #fff8dc; padding: 16px 24px; }
+    .ticket-owner { padding-top: 18px; }
+    .ticket-details { padding-bottom: 4px; }
+    .dashboard-ticket-progress { padding: 14px 28px 22px; }
+    .ticket-steps { justify-content: flex-start; }
+    .ticket-rejection-reason { text-align: left; }
 }
 
 @media (max-width: 600px) {
-    .dashboard-header {
-        margin-bottom: 25px;
-    }
+    .dashboard-header { padding-top: 24px; }
 
-    .dashboard-section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
+    .dashboard-section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .dashboard-filter { width: 100%; }
+    .dashboard-filter a { flex: 1; padding: 10px 8px; text-align: center; }
 
-    .dashboard-filter {
-        width: 100%;
-    }
+    .admin-total { width: 150px; height: 150px; }
+    .admin-total strong { font-size: 56px; }
+    .admin-total::before { width: 200px; }
 
-    .dashboard-filter a {
-        flex: 1;
-        text-align: center;
-    }
-
-    .user-stats-grid {
-        grid-template-columns: 1fr;
-    }
+    .admin-status-list { padding: 24px 18px; border-radius: 28px; }
+    .admin-status-list::before { font-size: 20px; }
+    .admin-status-item:nth-child(-n+4)::before { width: 88px; height: 88px; background-size: 42px; }
+    .admin-status-item:nth-child(n+5) { padding: 8px 14px; font-size: 13px; }
+    .admin-status-item:nth-child(5) { margin-left: 0; }
+    .admin-status-item:nth-child(5)::before { display: none; }
 
     .user-total-card,
-    .service-stats-card {
-        padding: 19px;
-    }
+    .service-stats-card { padding: 20px; }
 
-    .user-total-card {
-        min-height: 170px;
-    }
-
-    .admin-stats-card {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 19px;
-    }
-
-    .admin-total {
-        padding: 0 0 16px;
-        border-right: 0;
-        border-bottom: 1px solid var(--dashboard-border);
-    }
-
-    .admin-status-list {
-        gap: 8px;
-    }
-
-    .admin-status-item {
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .dashboard-ticket {
-        padding: 19px;
-    }
-
-    .ticket-steps {
-        gap: 2px;
-    }
-
-    .ticket-step-label {
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 380px) {
-    .admin-status-list {
-        grid-template-columns: 1fr;
-    }
-
-    .ticket-step-label {
-        font-size: 8px;
-    }
+    .ticket-service-name { font-size: 19px; }
 }

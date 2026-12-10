@@ -1,41 +1,134 @@
-/* laporan.css: halaman laporan admin. Dimuat setelah wash.css dan todo.css. */
+/* laporan.css: halaman laporan admin. Dimuat setelah wash.css dan todo.css.
+   Tema: sama seperti dashboard (panel hijau tua, lingkaran pastel, heading Fredoka, tombol pill). */
+
+:root {
+    --lap-deep: color-mix(in srgb, var(--accent-dark) 78%, var(--ink));
+    --lap-yellow: #ffd25a;
+    --lap-blue: #cfe3ff;
+    --lap-mint: #c8f0e6;
+    --lap-lime: #dcf3c8;
+}
+
+/* ---------- Kartu menu laporan ---------- */
 
 .lap-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;
 }
+
 .lap-card {
+    position: relative;
     display: grid;
     gap: 10px;
     align-content: start;
-    padding: 24px;
-    border: 1px solid #d6ddd9;
-    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
     background: #fff;
     color: var(--ink);
     text-decoration: none;
+    overflow: hidden;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
 }
-.lap-card:hover { border-color: var(--accent); }
-.lap-card h2 { margin: 0; font-size: 1.25rem; }
-.lap-card p { margin: 0; color: #64748b; }
-.lap-card .todo-btn { justify-self: start; }
+
+.lap-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Lingkaran ikon pastel */
+.lap-card::before {
+    content: "";
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background-color: var(--lap-yellow);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d503c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 30px;
+}
+
+.lap-card:nth-child(2)::before { background-color: var(--lap-blue); }
+.lap-card:nth-child(3)::before { background-color: var(--lap-mint); }
+.lap-card:nth-child(4)::before { background-color: var(--lap-lime); }
+
+.lap-card h2 {
+    margin: 0;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.lap-card p { margin: 0 0 12px; color: var(--muted); }
+
+.lap-card .todo-btn {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0 24px;
+    border-color: var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+.lap-card .todo-btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+/* ---------- Ringkasan angka ---------- */
 
 .lap-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 14px;
+    margin-bottom: 24px;
 }
+
 .lap-stat {
-    padding: 14px 16px;
-    border: 1px solid #d6ddd9;
-    border-radius: 12px;
-    background: #fff;
+    padding: 20px 22px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--lap-yellow);
+    color: #4a3200;
 }
-.lap-stat span { display: block; color: #5b6b64; font-size: .8rem; }
-.lap-stat strong { display: block; margin-top: 2px; font-size: 1.1rem; }
+
+.lap-stat span { display: block; font-size: .85rem; font-weight: 700; }
+
+.lap-stat strong {
+    display: block;
+    margin-top: 6px;
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+/* Kotak pertama: panel hijau tua seperti "Perjalanan Anabul" */
+.lap-stat:first-child {
+    background: var(--lap-deep);
+    color: #fff;
+}
+
+.lap-stat:nth-child(2) { background: var(--lap-blue); color: #1a44b8; }
+.lap-stat:nth-child(3) { background: var(--lap-mint); color: #0b5f50; }
+.lap-stat:nth-child(4) { background: var(--lap-lime); color: #1c6b37; }
+.lap-stat:nth-child(5) { background: #fde6ec; color: #9f1d45; }
+.lap-stat:nth-child(6) { background: #eeeef4; color: #4b4b63; }
+.lap-stat:nth-child(7) { background: #ffeadb; color: #8f3d0c; }
+
+/* ---------- Responsive ---------- */
 
 @media (max-width: 640px) {
     .lap-cards { grid-template-columns: 1fr; }
+    .lap-card { padding: 24px; border-radius: 22px; }
+    .lap-card .todo-btn { width: 100%; justify-self: stretch; }
+    .lap-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lap-stat { padding: 16px 18px; border-radius: 18px; }
+    .lap-stat strong { font-size: 1.6rem; }
 }
