@@ -132,3 +132,23 @@
     .lap-stat { padding: 16px 18px; border-radius: 18px; }
     .lap-stat strong { font-size: 1.6rem; }
 }
+
+/* Animasi hover kartu Lihat Laporan (sama kayak Role & Daftar Pengguna) */
+*:has(> :is(h2, h3, h4) ~ a[href*="laporan"]) {
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+*:has(> :is(h2, h3, h4) ~ a[href*="laporan"]):hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Ikon miring dikit */
+*:has(> :is(h2, h3, h4) ~ a[href*="laporan"]) > :first-child {
+    transition: transform .2s;
+}
+
+*:has(> :is(h2, h3, h4) ~ a[href*="laporan"]):hover > :first-child {
+    transform: rotate(-6deg) scale(1.06);
+}

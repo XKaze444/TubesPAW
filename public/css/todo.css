@@ -414,3 +414,237 @@
 .todo-pagination a:hover { background: #ffe156; }
 .todo-pagination [aria-current] span,
 .todo-pagination span[aria-current] { background: var(--accent); color: #fff; }
+/* ========================================
+   TAMPILAN BARU (senada dengan menu Role)
+======================================== */
+
+.todo-header h1 {
+    color: var(--ink);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(32px, 4.5vw, 44px);
+    line-height: 1.05;
+}
+
+.todo-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #e3e6ff;
+    color: #2d3880;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+/* ---------- Filter ---------- */
+
+.todo-filter {
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--border, #dcdff2);
+    border-radius: 28px;
+    background: linear-gradient(180deg, #fff 40%, #f6f7ff);
+}
+.todo-filter label { color: var(--ink); font-size: .8rem; }
+.todo-filter .todo-select,
+.todo-filter .todo-input {
+    padding: 0 16px;
+    border: 1px solid var(--field);
+    border-radius: 999px;
+    background-color: var(--ground);
+    color: var(--ink);
+    font-weight: 600;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.todo-filter .todo-select:focus,
+.todo-filter .todo-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.todo-filter .todo-btn { padding: 0 28px; border-radius: 999px; }
+
+/* ---------- Tabel: tiap baris rapi dan lega ---------- */
+
+.todo-table-wrap {
+    padding: 8px 12px 12px;
+    border: 1px solid var(--border, #dcdff2);
+    border-radius: 28px;
+}
+.todo-table { border-collapse: separate; border-spacing: 0; }
+
+.todo-table th {
+    padding: 14px 10px;
+    border-bottom: 2px dashed var(--field);
+    background: #fff;
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.todo-table td,
+.todo-table tbody tr:nth-child(even) td {
+    padding: 14px 10px;
+    border-top: 0;
+    border-bottom: 1px solid #eef0fa;
+    background: #fff;
+    color: var(--ink);
+    transition: background-color .15s;
+}
+.todo-table tbody tr:hover td { background: #f4f5ff; }
+.todo-table tbody tr:last-child td { border-bottom: 0; }
+.todo-table tbody tr td:first-child { border-radius: 16px 0 0 16px; }
+.todo-table tbody tr td:last-child { border-radius: 0 16px 16px 0; }
+
+.todo-table td.todo-code { color: var(--accent); vertical-align: middle; }
+
+.todo-table td .todo-code {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: #eef0ff;
+    font-size: .78rem;
+}
+
+/* ---------- Label dan status ---------- */
+
+.todo-table .todo-tag,
+.todo-table .todo-pay {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #eef0f8;
+    color: #4a5078;
+    font-size: .76rem;
+}
+.todo-table .todo-pay-paid { background: #d9f5e6; color: #14532d; }
+
+.todo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    font-size: .76rem;
+}
+.todo-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.todo-status-menunggu   { background: #fff3c4; color: #7a5200; }
+.todo-status-diambil    { background: #dbeafe; color: #1e40af; }
+.todo-status-dikerjakan { background: #c8f0e6; color: #06574a; }
+.todo-status-selesai    { background: #d9f5e6; color: #14672f; }
+.todo-status-ditolak    { background: #ffe0ec; color: #9d174d; }
+.todo-status-dibatalkan { background: #eef0f8; color: #5b607e; }
+.todo-status-dieskalasi { background: #ffe6d5; color: #9a3d00; }
+
+/* ---------- Tombol aksi: tinggi seragam ---------- */
+
+.todo-actions-table { gap: 6px; }
+.todo-actions-table form { display: flex; margin: 0; }
+
+.todo-table .todo-actions-table a,
+.todo-table .todo-actions-table button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--line);
+    color: var(--ink);
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, background-color .2s, color .2s;
+}
+.todo-table .todo-actions-table a:hover,
+.todo-table .todo-actions-table button:hover { transform: translateY(-2px); background: var(--field); }
+
+.todo-table .todo-actions-table a[href*="/edit"] { background: #e3e6ff; box-shadow: none; color: #2d3880; }
+.todo-table .todo-actions-table a[href*="/edit"]:hover { background: var(--accent); color: #fff; }
+
+.todo-table .todo-actions-table form:has(input[name="_method"][value="DELETE" i]) button { background: #ffe0ec; box-shadow: none; color: #9d174d; }
+.todo-table .todo-actions-table form:has(input[name="_method"][value="DELETE" i]) button:hover { background: var(--error); color: #fff; }
+
+/* ---------- Halaman ---------- */
+
+.todo-pagination a,
+.todo-pagination span:not(:has(*)) { border: 1px solid var(--border, #dcdff2); }
+
+.todo-table tbody tr td:first-child { padding-left: 16px; }
+.todo-table td:nth-child(6) { min-width: 96px; }
+
+/* ========================================
+   TABEL LEBIH LEGA: tiap tiket satu kartu
+======================================== */
+
+.page:has(.todo-table-wrap) { max-width: 1600px; }
+
+.todo-table-wrap {
+    padding: 0 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.todo-table { border-spacing: 0 14px; margin-top: -8px; }
+
+.todo-table th {
+    padding: 8px 14px;
+    border: 0;
+    background: transparent;
+}
+
+.todo-table tbody tr td,
+.todo-table tbody tr:nth-child(even) td {
+    height: 76px;
+    padding: 18px 14px;
+    border-top: 1px solid var(--border, #dcdff2);
+    border-bottom: 1px solid var(--border, #dcdff2);
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.todo-table tbody tr td:first-child {
+    padding-left: 18px;
+    border-left: 1px solid var(--border, #dcdff2);
+    border-radius: 20px 0 0 20px;
+}
+
+/* Kolom Aksi nempel di kanan, tetap kelihatan walau tabel digeser */
+.todo-table th:last-child,
+.todo-table tbody tr td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+}
+.todo-table th:last-child { background: var(--ground, #fff); }
+.todo-table tbody tr td:last-child {
+    padding-right: 18px;
+    border-right: 1px solid var(--border, #dcdff2);
+    border-radius: 0 20px 20px 0;
+    box-shadow: -10px 0 14px -12px rgba(30, 36, 87, .25);
+}
+
+.todo-table tbody tr:hover td { border-color: #b9bfe8; background: #f6f7ff; }
+.todo-table .todo-sub { max-width: 170px; margin-top: 4px; }
+.todo-actions-table { gap: 8px; }
+.todo-table th:last-child { background: #fff; }
+.todo-table tbody tr:last-child td { border-bottom: 1px solid var(--border, #dcdff2); }
+.todo-table tbody tr:last-child:hover td { border-color: #b9bfe8; }
+
+.todo-table tbody tr td { vertical-align: middle; }
+.todo-table tbody tr td.todo-code { color: var(--accent); }
