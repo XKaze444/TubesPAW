@@ -8,18 +8,29 @@ class CatRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // otorisasi ditangani Policy di controller
+        return true;
     }
 
-    public function rules(): array
-    {
-        return [
-            'name'          => ['required', 'string', 'max:100'],
-            'breed'         => ['nullable', 'string', 'max:100'],
-            'birth_date'    => ['nullable', 'date', 'before_or_equal:today'],
-            'gender'        => ['nullable', 'string', 'in:jantan,betina'],
-            'weight'        => ['nullable', 'numeric', 'gte:0', 'max:999.99'], 
-            'special_notes' => ['nullable', 'string', 'max:500'],
-        ];
-    }
+public function rules(): array
+{
+    return [
+        'name' => ['required', 'string', 'max:255'],
+        'breed' => ['nullable', 'string', 'max:255'],
+        'gender' => ['required', 'in:Jantan,Betina'],
+        'weight' => ['nullable', 'numeric', 'min:0.01', 'max:999.99'],
+        'birth_date' => ['required', 'date', 'before_or_equal:today'],
+        'special_notes' => ['nullable', 'string'],
+    ];
+}
+
+public function messages(): array
+{
+    return [
+        'birth_date.required' => 'Tanggal lahir kucing wajib diisi.',
+        'birth_date.date' => 'Format tanggal lahir tidak valid.',
+        'birth_date.before_or_equal' => 'Kucingnya belum lahir?',
+        'gender.required' => 'Silakan pilih jenis kelamin kucing.',
+        'gender.in' => 'Jenis kelamin yang dipilih tidak valid.',
+    ];
+}
 }

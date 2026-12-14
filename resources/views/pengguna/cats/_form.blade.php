@@ -64,15 +64,18 @@
 </div>
 
 <div class="cat-form-group">
-    <label for="birth_date">Tanggal Lahir</label>
+    <label for="birth_date">Tanggal Lahir <span>*</span></label>
     <input
         type="date"
-        id="birth_date"
         name="birth_date"
-        value="{{ old('birth_date', isset($cat) ? $cat->birth_date?->format('Y-m-d') : '') }}"
+        id="birth_date"
+        value="{{ old('birth_date', $cat->birth_date ?? '') }}"
+        max="{{ date('Y-m-d') }}"
+        required
     >
+
     @error('birth_date')
-        <small class="cat-form-error">{{ $message }}</small>
+        <small class="error-message">{{ $message }}</small>
     @enderror
 </div>
 

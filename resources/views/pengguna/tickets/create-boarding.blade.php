@@ -57,7 +57,15 @@
                         @error('cat_id')
                             <p class="groom-form-error">{{ $message }}</p>
                         @enderror
+                        <p class="groom-form-hint">
+    Belum punya data kucing?
+    <a href="{{ url('/pengguna/cats/create') }}">
+        Tambah Kucing di sini
+    </a>
+</p>
                     </div>
+
+                    
 
 <div class="groom-form-group boarding-full">
     <label for="service_id">Jenis Kamar <span>*</span></label>

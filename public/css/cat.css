@@ -253,7 +253,8 @@
 }
 
 .cat-form-group input,
-.cat-form-group textarea {
+.cat-form-group textarea,
+.cat-form-group select {
     width: 100%;
     padding: 12px 16px;
     border: 1px solid #cbd5e1;
@@ -261,6 +262,16 @@
     background: #fff;
     color: var(--ink);
     font: inherit;
+    min-height: 46px;
+    cursor: pointer;
+}
+
+.cat-form-group input:focus,
+.cat-form-group textarea:focus,
+.cat-form-group select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
 }
 
 .cat-form-group textarea {
