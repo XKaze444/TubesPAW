@@ -1,74 +1,86 @@
-
-/* ========================================
-   GROOMING TICKET DETAIL
-======================================== */
+/* groomshow.css: detail tiket grooming (admin/pekerja).
+   Tema Anabul: Fredoka, kartu bulat besar, stub tiket kuning, garis putus-putus, tombol pill. */
 
 .groom-show-page {
+    --gs-deep: color-mix(in srgb, var(--accent-dark) 78%, var(--ink));
+    --gs-yellow: #ffd25a;
+    --gs-border: color-mix(in srgb, var(--accent) 14%, #fff);
+
     max-width: 1200px;
     margin: 0 auto;
 }
 
-/* HEADER */
+/* ---------- Header halaman ---------- */
 
 .groom-show-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .groom-show-header h1 {
     margin: 0;
-    font-size: 25px;
-    font-weight: 700;
     color: var(--ink);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(30px, 4.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.8px;
 }
 
-.groom-show-header p {
-    margin: 6px 0 0;
-    color: #718078;
-    font-size: 13px;
-}
+.groom-show-header p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
 
 .gs-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 9px 16px;
-    border: 1px solid #dce4df;
-    border-radius: 9px;
+    min-height: 44px;
+    padding: 0 24px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
     color: var(--ink);
-    background: white;
+    font-size: .9rem;
+    font-weight: 700;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .2s ease;
+    transition: background-color .15s, border-color .15s;
 }
 
-.gs-btn:hover {
-    background: #f1f5f2;
-    border-color: #b8c8bf;
-}
+.gs-btn:hover { background: var(--ground); border-color: var(--muted); }
+.gs-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* TICKET HEADER */
+/* ---------- Header tiket: stub kuning ---------- */
 
 .gs-ticket-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding: 17px 20px;
-    margin-bottom: 18px;
-    background: white;
-    border: 1px solid #e4eae6;
-    border-radius: 13px;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 0 28px 0 0;
+    overflow: hidden;
+    border: 1px solid var(--gs-border);
+    border-radius: 28px;
+    background: #fff;
+}
+
+.gs-ticket-header > div:first-child {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 240px;
+    padding: 22px 28px;
+    border-right: 4px dotted #fff8dc;
+    background: var(--gs-yellow);
 }
 
 .gs-label {
     display: block;
-    margin-bottom: 5px;
-    color: #84918a;
+    margin-bottom: 4px;
+    color: #4a3200;
     font-size: 11px;
     font-weight: 600;
 }
@@ -76,212 +88,168 @@
 .gs-ticket-header h2 {
     margin: 0;
     color: var(--ink);
-    font-size: 20px;
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: .3px;
 }
 
-.gs-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
+.gs-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
 .gs-badge {
-    padding: 6px 11px;
-    border-radius: 7px;
-    background: #e9f5ee;
-    color: #16734f;
-    font-size: 11px;
-    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 10%, #fff);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 700;
 }
 
-/* CARD GRID */
-
-
-
-/* MAIN CARD LAYOUT */
+/* ---------- Layout kartu ---------- */
 
 .gs-card-grid {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     align-items: start;
-    gap: 16px;
+    gap: 20px;
 }
 
 .gs-left-column,
 .gs-right-column {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start !important;
+    justify-content: flex-start;
     align-items: stretch;
     align-self: start;
     height: fit-content;
     min-width: 0;
-    gap: 16px !important;
+    gap: 20px;
 }
 
-.gs-right-column .gs-info-card {
-    width: 100%;
-    flex: 0 0 auto;
-    margin: 0;
-}
-
-.gs-left-column .gs-info-card {
-    width: 100%;
-    margin: 0;
-}
+.gs-right-column .gs-info-card,
+.gs-left-column .gs-info-card { width: 100%; margin: 0; }
+.gs-right-column .gs-info-card { flex: 0 0 auto; }
 
 .gs-card-divider {
-    height: 1px;
-    background: #edf0ee;
-    margin: 21px 0;
+    height: 0;
+    margin: 22px 0;
+    border-top: 2px dashed var(--field);
+    background: none;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 700px) {
-    .gs-card-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-    }
-
-    .gs-left-column,
-    .gs-right-column {
-        gap: 12px !important;
-    }
-}
-
-
-/* INFORMATION CARD */
+/* ---------- Kartu info ---------- */
 
 .gs-info-card {
     min-width: 0;
-    padding: 18px 19px;
+    padding: 26px 28px;
+    border: 1px solid var(--gs-border);
+    border-radius: 28px;
     background: #fff;
-    border: 1px solid #e5ebe7;
-    border-radius: 13px;
-    transition: border-color .2s ease;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 .gs-info-card:hover {
-    border-color: #cbd9d0;
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .gs-info-card h3 {
     position: relative;
-    margin: 0 0 17px;
-    padding-left: 11px;
-    color: var(--ink);
-    font-size: 14px;
+    margin: 0 0 18px;
+    padding-left: 22px;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 1.2rem;
     font-weight: 700;
 }
 
+/* Titik kuning, ganti garis vertikal lama */
 .gs-info-card h3::before {
     content: "";
     position: absolute;
-    top: 2px;
+    top: 50%;
     left: 0;
-    width: 3px;
-    height: 15px;
-    border-radius: 5px;
-    background: var(--accent);
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--gs-yellow);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gs-yellow) 30%, #fff);
 }
 
-/* INFORMATION CONTENT */
+/* ---------- Isi info ---------- */
 
 .gs-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px 20px;
+    gap: 12px;
 }
 
 .gs-item {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: var(--ground);
 }
 
-.gs-item span {
-    color: #89958e;
-    font-size: 11px;
-    font-weight: 500;
-}
+.gs-item span { color: var(--muted); font-size: 12px; font-weight: 600; }
 
 .gs-item strong {
-    color: #27372f;
-    font-size: 13px;
-    font-weight: 600;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-.gs-full {
-    grid-column: 1 / -1;
-}
+.gs-full { grid-column: 1 / -1; }
 
-/* REJECTION */
+/* ---------- Penolakan ---------- */
 
 .gs-rejection {
-    margin-top: 17px;
-    padding: 15px 17px;
-    border: 1px solid #f0d5d2;
-    border-radius: 11px;
-    background: #fff8f7;
+    margin-top: 18px;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 20px;
+    background: #fde6ec;
 }
 
 .gs-rejection strong {
-    color: #a83229;
-    font-size: 13px;
+    color: #9f1d45;
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
 }
 
-.gs-rejection p {
-    margin: 6px 0 0;
-    color: #75433f;
-    font-size: 13px;
-    line-height: 1.6;
+.gs-rejection p { margin: 6px 0 0; color: #7a2a42; font-size: 13px; line-height: 1.6; }
+
+/* ---------- Notice ---------- */
+
+.groom-show-page .notice { margin-bottom: 20px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .gs-ticket-header { flex-wrap: wrap; padding: 0; }
+    .gs-ticket-header > div:first-child { min-width: 0; width: 100%; border-right: 0; border-bottom: 4px dotted #fff8dc; }
+    .gs-badges { justify-content: flex-start; padding: 16px 24px 20px; }
 }
-
-/* NOTICE */
-
-.groom-show-page .notice {
-    margin-bottom: 16px;
-}
-
-/* RESPONSIVE */
 
 @media (max-width: 700px) {
-    .groom-show-header {
-        align-items: flex-start;
-    }
+    .groom-show-header { align-items: flex-start; flex-direction: column; }
+    .groom-show-header .gs-btn { width: 100%; }
 
-    .groom-show-header h1 {
-        font-size: 21px;
-    }
+    .gs-card-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .gs-left-column,
+    .gs-right-column { gap: 14px; }
 
-    .gs-card-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .gs-ticket-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .gs-info-card {
-        padding: 16px;
-    }
+    .gs-info-card { padding: 20px; border-radius: 22px; }
+    .gs-ticket-header { border-radius: 22px; }
 }
 
 @media (max-width: 400px) {
-    .gs-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    .gs-full {
-        grid-column: auto;
-    }
+    .gs-grid { grid-template-columns: 1fr; gap: 10px; }
+    .gs-full { grid-column: auto; }
 }

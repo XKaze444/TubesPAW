@@ -61,15 +61,17 @@
                 </a>
             @endif
 
-            <a href="{{ route('article') }}"
-               @if (request()->routeIs('article')) aria-current="page" @endif>
-                Article
-            </a>
+             @if (!auth()->user()->hasRole('admin'))
+                <a href="{{ route('article') }}"
+                @if (request()->routeIs('article')) aria-current="page" @endif>
+                    Article
+                </a>
 
-            <a href="{{ route('about') }}"
-               @if (request()->routeIs('about')) aria-current="page" @endif>
+                <a href="{{ route('about') }}"
+            @if (request()->routeIs('about')) aria-current="page" @endif>
                 About Us
-            </a>
+                </a>
+            @endif
 
             @if (auth()->user()->hasRole('pengguna'))
                 <a href="{{ route('pengguna.tickets.create') }}"

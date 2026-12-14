@@ -17,6 +17,8 @@ class CatRequest extends FormRequest
             'name'          => ['required', 'string', 'max:100'],
             'breed'         => ['nullable', 'string', 'max:100'],
             'birth_date'    => ['nullable', 'date', 'before_or_equal:today'],
+            'gender'        => ['nullable', 'string', 'in:jantan,betina'],
+            'weight'        => ['nullable', 'numeric', 'gte:0', 'max:999.99'], 
             'special_notes' => ['nullable', 'string', 'max:500'],
         ];
     }

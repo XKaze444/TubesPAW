@@ -104,7 +104,6 @@
 
     <div class="user-form-divider"></div>
 
-    {{-- BAGIAN 2: KEAMANAN AKUN --}}
     <div class="user-form-section">
 
         <div class="user-form-section-header">
