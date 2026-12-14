@@ -1763,3 +1763,24 @@
     .permission-option input[type="checkbox"]::after,
     .icon-option input:checked + .icon-tile { animation: none; transition: none; }
 }
+
+/* Perbaikan jarak Daftar Role di HP */
+@media (max-width: 600px) {
+    .user-index-header {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .user-index-header .u-header-actions {
+        width: 100%;
+        margin: 0;
+        padding-top: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-index-header .u-header-actions > * {
+        width: 100%;
+    }
+}

@@ -687,3 +687,99 @@ main { padding: 32px; }
 
     @keyframes pilih-muncul { from { opacity: 0; transform: translateY(-8px); } }
 }
+
+/* ========================================
+   HEADER HALAMAN: posisi, font, ukuran disamain semua
+======================================== */
+
+/* ---------- Wadah: lebar & posisi kiri sama di semua halaman ---------- */
+
+:is(.page, .dashboard-page, .user-edit-page, .profile-page, .groom-show-page, .rs-page) {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* ---------- Pembungkus header: jarak bawah sama ---------- */
+
+:is(.dashboard-header, .profile-header, .rs-header, .groom-show-header, .groom-header,
+    .cat-header, .todo-header, .user-edit-header, .user-index-header, .user-detail-header) {
+    margin-top: 0 !important;
+    margin-bottom: 28px !important;
+    padding-top: 0 !important;
+    text-align: left !important;
+}
+
+/* Header yang punya tombol di kanan: judul kiri, tombol kanan */
+:is(.dashboard-header, .rs-header, .groom-show-header, .groom-header,
+    .user-index-header, .user-detail-header) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+}
+
+/* ---------- Judul: font & ukuran sama ---------- */
+
+main h1,
+:is(.dashboard-header, .profile-header, .rs-header, .groom-show-header, .groom-header,
+    .cat-header, .todo-header) h1,
+.user-edit-header h2,
+.page:has(.role-stats) .section-head h2 {
+    margin: 0 !important;
+    color: var(--ink) !important;
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif !important;
+    font-size: clamp(32px, 4.5vw, 44px) !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.8px !important;
+}
+
+/* ---------- Subjudul: font & ukuran sama ---------- */
+
+main h1 + p,
+.dashboard-description,
+:is(.profile-header, .rs-header, .groom-show-header, .groom-header,
+    .cat-header, .todo-header, .user-edit-header) p,
+.page:has(.role-stats) .section-head::after {
+    margin: 8px 0 0 !important;
+    color: var(--muted) !important;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+}
+
+/* ---------- Halaman Daftar Role: judul + jumlah + tombol, subjudul di bawah ---------- */
+
+.page:has(.role-stats) .section-head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0 14px !important;
+    margin-bottom: 28px !important;
+}
+
+.page:has(.role-stats) .section-head h2 { order: 0; }
+.page:has(.role-stats) .section-head .count { order: 0; }
+.page:has(.role-stats) .section-head > a { order: 0; margin-left: auto !important; }
+
+.page:has(.role-stats) .section-head::after {
+    content: "Kelola role dan hak akses pengguna.";
+    order: 1;
+    flex: 0 0 100%;
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 700px) {
+    :is(.dashboard-header, .rs-header, .groom-show-header, .groom-header,
+        .user-index-header, .user-detail-header) {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}

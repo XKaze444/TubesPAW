@@ -758,3 +758,11 @@ body:has(.dashboard-page) { background: #f3f4fc; }
     height: auto;
     object-fit: contain;
 }
+
+.dashboard-page {
+    margin-top: -50px;
+}
+
+.dashboard-header {
+    padding-top: 40px;
+}

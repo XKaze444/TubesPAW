@@ -313,3 +313,62 @@ svg {
     }
 }
 
+/* ========================================
+   FIX RESPONSIVE HEADER DAFTAR ROLE
+======================================== */
+
+/* Desktop */
+.user-index-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .user-index-header {
+        gap: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .user-index-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        margin-bottom: 24px;
+    }
+
+    .user-index-header .user-edit-header {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .user-index-header .u-header-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin: 0;
+        padding-top: 4px;
+        gap: 12px;
+    }
+
+    .user-index-header .u-header-actions > * {
+        width: 100%;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 380px) {
+    .user-index-header {
+        gap: 18px;
+    }
+
+    .user-index-header .u-header-actions {
+        gap: 10px;
+    }
+}
