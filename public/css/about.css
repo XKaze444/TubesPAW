@@ -1,0 +1,199 @@
+/* about.css: halaman About Us. Pakai variabel dari wash.css. */
+
+.about {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--ink);
+}
+
+.about section + section { margin-top: 56px; }
+
+.about h1,
+.about h2,
+.about h3 { margin: 0; letter-spacing: -0.02em; }
+
+.about h2 { font-size: 1.75rem; line-height: 1.15; margin-bottom: 20px; }
+.about h3 { font-size: 1.1rem; margin-bottom: 8px; }
+
+.about p { margin: 0; line-height: 1.65; }
+
+.about-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+/* ---------- Hero ---------- */
+
+.about-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 48px;
+    border-radius: var(--radius);
+    background: var(--field);
+}
+
+.about-hero h1 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.about-hero-text > p {
+    margin-top: 16px;
+    color: var(--muted);
+}
+
+.about-hero-logo {
+    display: grid;
+    place-items: center;
+}
+
+.about-hero-logo img {
+    width: min(100%, 280px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 12px 30px rgb(30 36 87 / 15%);
+    background: #fff;
+}
+
+/* ---------- Tombol ---------- */
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .15s ease;
+}
+
+.about-btn:hover { background: var(--accent-dark); }
+
+.about-btn-ghost {
+    background: #fff;
+    color: var(--accent);
+}
+.about-btn-ghost:hover { background: var(--lavender); }
+
+.about-btn-light { background: #fff; color: var(--accent-dark); }
+.about-btn-light:hover { background: var(--lavender); }
+
+.about-btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+.about-btn-outline:hover { background: rgb(255 255 255 / 15%); }
+
+.about-btn:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
+
+/* ---------- Cerita ---------- */
+
+.about-story-body {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+}
+
+/* ---------- Statistik ---------- */
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.about-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--butter);
+}
+
+.about-stat strong { font-size: 1.8rem; line-height: 1.2; }
+.about-stat span { font-size: .875rem; }
+
+/* ---------- Kartu ---------- */
+
+.about-grid { display: grid; gap: 16px; }
+.about-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.about-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.about-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.about-card p { color: var(--muted); font-size: .92rem; }
+
+.about-card-accent { border-top: 6px solid var(--periwinkle); }
+
+/* ---------- Lokasi ---------- */
+
+.about-visit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 40px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+}
+
+.about-visit h2 { margin-bottom: 12px; }
+.about-visit p + p { margin-top: 10px; }
+.about-visit .about-actions { margin-top: 0; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+    .about-grid-4,
+    .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+    .about-hero {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+    }
+    .about-hero-logo { order: -1; }
+    .about-hero-logo img { width: 180px; }
+    .about-grid-3 { grid-template-columns: 1fr; }
+    .about-visit { padding: 28px 22px; }
+}
+
+@media (max-width: 520px) {
+    .about-grid-4,
+    .about-stats { grid-template-columns: 1fr; }
+    .about-actions .about-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-btn { transition: none; }
+}

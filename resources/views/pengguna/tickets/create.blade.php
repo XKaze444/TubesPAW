@@ -20,6 +20,20 @@
     <div class="groom-layout">
 
         <div class="groom-form-card">
+<div class="ticket-hidingcat">
+    <picture>
+        <source
+            media="(max-width: 600px)"
+            srcset="{{ asset('images/dashboard-hidingcat.png') }}"
+        >
+
+        <img
+            src="{{ asset('images/ticket-hidingcat.png') }}"
+            alt=""
+            aria-hidden="true"
+        >
+    </picture>
+</div>
             <h2 class="groom-form-title">Data appointment</h2>
             <p class="groom-form-sub">Kolom bertanda * wajib diisi.</p>
 

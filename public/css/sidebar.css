@@ -1,0 +1,261 @@
+/* sidebar.css: sidebar kiri (scroll, buka/tutup) + layout halaman yang ngikutin lebar sidebar.
+   Warna dibuat mandiri (--sb-*) supaya tetap sama di semua halaman,
+   termasuk yang tidak memuat wash.css. */
+
+:root {
+    --sb-width: 260px;
+    --sb-bg: #f3f4fc;
+    --sb-field: #e3e6f8;
+    --sb-ink: #1e2457;
+    --sb-muted: #6a70a0;
+    --sb-accent: #3d4a9e;
+    --sb-accent-dark: #2d3880;
+    --sb-border: #d9ddf2;
+    --sb-speed: .25s;
+    --sb-topbar: 76px; /* ruang atas supaya isi halaman tidak ketimpa tombol toggle */
+}
+
+.sidebar,
+.sidebar *,
+.sidebar-toggle {
+    box-sizing: border-box;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: var(--sb-width);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--sb-bg);
+    color: var(--sb-ink);
+    border-right: 1px solid var(--sb-border);
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    transition: transform var(--sb-speed) ease, visibility 0s linear 0s;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-border) transparent;
+}
+
+/* Header ikut nempel di atas saat sidebar di-scroll.
+   Padding kiri disisakan buat tombol toggle yang melayang di atasnya. */
+.sidebar-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 68px;
+    flex-shrink: 0;
+    padding: 0 18px 0 70px;
+    background: var(--sb-bg);
+}
+
+.sidebar-brand {
+    color: var(--sb-ink);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-brand img {
+    display: block;
+    height: 36px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 14px 16px;
+}
+
+.sidebar-nav a,
+.sidebar-action,
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    color: var(--sb-ink);
+    font-size: .92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-profile:hover {
+    background: var(--sb-field);
+}
+
+.sidebar-nav a[aria-current="page"],
+.sidebar-profile[aria-current="page"] {
+    background: var(--sb-accent);
+    color: #fff;
+}
+
+/* Bagian bawah: Kucing + Profile, nempel ke dasar kalau menu pendek */
+.sidebar-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+    padding: 14px;
+    border-top: 1px solid var(--sb-border);
+}
+
+.sidebar-action {
+    justify-content: center;
+    background: var(--sb-accent);
+    color: #fff;
+    font-weight: 700;
+}
+
+.sidebar-action:hover,
+.sidebar-action[aria-current="page"] {
+    background: var(--sb-accent-dark);
+}
+
+.sidebar a:focus-visible,
+.sidebar-toggle:focus-visible {
+    outline: 3px solid var(--sb-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Tombol toggle (selalu kelihatan, posisi tetap) ---------- */
+
+.sidebar-toggle {
+    position: fixed;
+    top: 13px;
+    left: 14px;
+    z-index: 1010;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--sb-accent);
+    box-shadow: 0 4px 14px rgb(30 36 87 / 20%);
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.sidebar-toggle:hover {
+    background: var(--sb-accent-dark);
+}
+
+.sidebar-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 5px;
+    background: #fff;
+    transition: transform var(--sb-speed) ease, opacity var(--sb-speed) ease;
+}
+
+/* Saat sidebar terbuka, ikon hamburger berubah jadi X */
+.sidebar-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.sidebar-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.sidebar-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* ---------- Halaman: ngikutin sidebar ---------- */
+
+body > main.app-main {
+    margin-left: var(--sb-width);
+    padding: var(--sb-topbar) 32px 32px;
+    transition: margin-left var(--sb-speed) ease;
+}
+
+/* Desktop: sidebar ditutup -> halaman jadi penuh */
+@media (min-width: 901px) {
+    html.sb-collapsed .sidebar {
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform var(--sb-speed) ease, visibility 0s linear var(--sb-speed);
+    }
+
+    html.sb-collapsed body > main.app-main {
+        margin-left: 0;
+    }
+}
+
+/* Tablet & HP: sidebar jadi laci yang menimpa halaman (halaman tetap penuh) */
+@media (max-width: 900px) {
+    .sidebar {
+        width: min(290px, 84vw);
+        transform: translateX(-100%);
+        visibility: hidden;
+        box-shadow: 8px 0 25px rgb(30 36 87 / 12%);
+        transition: transform var(--sb-speed) ease, visibility 0s linear var(--sb-speed);
+    }
+
+    html.sb-mobile-open .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform var(--sb-speed) ease, visibility 0s linear 0s;
+    }
+
+    body > main.app-main {
+        margin-left: 0;
+        padding: var(--sb-topbar) 22px 28px;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: block;
+        background: rgb(30 36 87 / 42%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--sb-speed) ease, visibility var(--sb-speed) ease;
+    }
+
+    html.sb-mobile-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    html.sb-mobile-open body {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 600px) {
+    body > main.app-main {
+        padding: var(--sb-topbar) 14px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .sidebar-overlay,
+    .sidebar-toggle span,
+    body > main.app-main {
+        transition: none;
+    }
+}

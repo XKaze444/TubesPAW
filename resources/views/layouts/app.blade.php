@@ -5,8 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>@yield('title') | {{ config('app.name') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/mirupng.png') }}?v=1">
 
-    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
+    {{-- Pulihkan status sidebar (desktop) sebelum halaman dirender, biar tidak berkedip --}}
+    <script>
+        (function () {
+            try {
+                if (window.innerWidth > 900 && localStorage.getItem('sidebar') === 'closed') {
+                    document.documentElement.classList.add('sb-collapsed');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
 
     @stack('styles')
 
@@ -14,45 +26,71 @@
 </head>
 <body>
 
-    @include('components.navbar')
+    @include('components.sidebar')
 
-    <main>
+    <main class="app-main">
         @yield('content')
     </main>
 
 <script>
     (function () {
-        console.log('[nav] init'); // hapus setelah kebukti jalan
+        var root = document.documentElement;
+        var toggle = document.getElementById('sidebarToggle');
+        var overlay = document.getElementById('sidebarOverlay');
+        var sidebar = document.getElementById('sidebar');
+        if (!toggle || !overlay || !sidebar) return;
 
-        const toggle = document.getElementById('navToggle');
-        const overlay = document.getElementById('navOverlay');
-        const panel = document.getElementById('navPanel');
+        var mobile = window.matchMedia('(max-width: 900px)');
 
-        if (!toggle || !overlay || !panel) return;
-
-        function setOpen(open) {
-            document.body.classList.toggle('nav-open', open);
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        function isOpen() {
+            return mobile.matches
+                ? root.classList.contains('sb-mobile-open')
+                : !root.classList.contains('sb-collapsed');
         }
 
-        toggle.addEventListener('click', function () {
-            setOpen(!document.body.classList.contains('nav-open'));
-        });
+        function sync() {
+            toggle.setAttribute('aria-expanded', isOpen() ? 'true' : 'false');
+        }
 
+        function setOpen(open) {
+            if (mobile.matches) {
+                root.classList.toggle('sb-mobile-open', open);
+            } else {
+                root.classList.toggle('sb-collapsed', !open);
+                try { localStorage.setItem('sidebar', open ? 'open' : 'closed'); } catch (e) {}
+            }
+            sync();
+        }
+
+        toggle.addEventListener('click', function () { setOpen(!isOpen()); });
         overlay.addEventListener('click', function () { setOpen(false); });
 
-        panel.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () { setOpen(false); });
+        // Di HP/tablet, sidebar menutup sendiri setelah pilih menu
+        sidebar.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (mobile.matches) setOpen(false);
+            });
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') setOpen(false);
+            if (e.key === 'Escape' && mobile.matches) setOpen(false);
         });
 
-        window.addEventListener('resize', function () {
-            if (window.innerWidth > 900) setOpen(false);
+        mobile.addEventListener('change', function () {
+            root.classList.remove('sb-mobile-open');
+            sync();
         });
+
+        // Posisi scroll sidebar dipertahankan antar halaman
+        try {
+            var saved = sessionStorage.getItem('sidebarScroll');
+            if (saved) sidebar.scrollTop = parseInt(saved, 10) || 0;
+            sidebar.addEventListener('scroll', function () {
+                sessionStorage.setItem('sidebarScroll', sidebar.scrollTop);
+            }, { passive: true });
+        } catch (e) {}
+
+        sync();
     })();
 </script>
 

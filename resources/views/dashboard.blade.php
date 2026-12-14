@@ -130,20 +130,30 @@
         </section>
     @endunless
 
-    {{-- Daftar Tiket --}}
-    <section class="dashboard-section ticket-section">
-        <div class="dashboard-section-heading ticket-heading">
-            <div>
-                <h2>{{ $isStaff ? 'Tiket Terbaru' : 'Tiket Saya' }}</h2>
-                <p>
-                    {{ $isStaff
-                        ? 'Daftar tiket yang baru masuk ke sistem.'
-                        : 'Perkembangan tiket layanan milikmu.' }}
-                </p>
-            </div>
-        </div>
+{{-- Daftar Tiket --}}
+<section class="dashboard-section ticket-section">
 
-        <div class="dashboard-ticket-list">
+    {{-- Kucing mengintip dari atas tiket --}}
+    <div class="dashboard-cat-decoration">
+        <img
+            src="{{ asset('images/dashboard-hidingcat.png') }}"
+            alt=""
+            aria-hidden="true"
+        >
+    </div>
+
+    <div class="dashboard-section-heading ticket-heading">
+        <div>
+            <h2>{{ $isStaff ? 'Tiket Terbaru' : 'Tiket Saya' }}</h2>
+            <p>
+                {{ $isStaff
+                    ? 'Daftar tiket yang baru masuk ke sistem.'
+                    : 'Perkembangan tiket layanan milikmu.' }}
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-ticket-list">
             @forelse ($tickets as $t)
                 <article class="dashboard-ticket">
                     <div class="dashboard-ticket-main">

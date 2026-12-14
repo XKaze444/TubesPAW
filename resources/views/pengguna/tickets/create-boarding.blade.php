@@ -20,6 +20,20 @@
     </div>
 
     <div class="groom-form-card boarding-form-card">
+<div class="ticket-hidingcat">
+    <picture>
+        <source
+            media="(max-width: 600px)"
+            srcset="{{ asset('images/dashboard-hidingcat.png') }}"
+        >
+
+        <img
+            src="{{ asset('images/ticket-hidingcat.png') }}"
+            alt=""
+            aria-hidden="true"
+        >
+    </picture>
+</div>
         <form method="POST" action="{{ route('pengguna.tickets.boarding.store') }}">
             @csrf
 

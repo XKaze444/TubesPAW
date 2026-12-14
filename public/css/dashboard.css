@@ -463,7 +463,10 @@ body:has(.dashboard-page) { background: #f3f4fc; }
 
 /* ---------- Tiket terbaru ---------- */
 
-.ticket-section { margin-top: 40px; }
+.ticket-section {
+    position: relative;
+    margin-top: 40px;
+}
 
 .ticket-section .dashboard-section-heading h2 {
     color: var(--dashboard-ink);
@@ -735,4 +738,23 @@ body:has(.dashboard-page) { background: #f3f4fc; }
     .dashboard-ticket { padding: 20px; border-radius: 22px; }
     .ticket-service-name { font-size: 20px; }
     .ticket-step-label { padding: 8px 12px; font-size: 12px; }
+}
+
+/* ---------- Kucing dekorasi dashboard ---------- */
+
+.dashboard-cat-decoration {
+    position: absolute;
+    top: -65px;
+    right: 35px;
+    width: 170px;
+    height: 90px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.dashboard-cat-decoration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }

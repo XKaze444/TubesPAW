@@ -19,7 +19,6 @@ body {
 
 body > main {
     min-width: 0;
-    padding: 32px;
 }
 
 body > main > main {
@@ -72,10 +71,6 @@ svg {
 ================================ */
 
 @media (max-width: 900px) {
-    body > main {
-        padding: 84px 22px 28px;
-    }
-
     .page {
         max-width: 100%;
     }
@@ -131,10 +126,6 @@ svg {
 ================================ */
 
 @media (max-width: 600px) {
-    body > main {
-        padding: 82px 14px 24px;
-    }
-
     .page h1 {
         font-size: 26px;
         line-height: 1.2;
@@ -310,4 +301,15 @@ svg {
     th {
         overflow-wrap: anywhere;
     }
+
+        .dashboard-cat-decoration {
+        height: 70px;
+    }
+
+    .dashboard-cat-decoration img {
+        width: 125px;
+        right: 15px;
+        bottom: -25px;
+    }
 }
+

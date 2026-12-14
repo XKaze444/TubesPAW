@@ -4,6 +4,7 @@
 @section('title', 'Article')
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
     <link rel="stylesheet" href="{{ asset('css/article.css') }}">
 @endpush
 

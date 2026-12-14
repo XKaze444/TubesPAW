@@ -416,3 +416,34 @@
 .groom-aside-dark span { color: #fff; }
 .groom-aside-dark .groom-steps li::before,
 .groom-aside-dark .groom-tips li::before { background: #fff; color: var(--accent-dark); }
+
+.groom-form-card {
+    position: relative;
+    overflow: visible;
+}
+
+.ticket-hidingcat {
+    position: absolute;
+    top: 50%;
+    right: -45px;
+    width: 120px;
+    transform: translateY(-50%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ticket-hidingcat img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .ticket-hidingcat {
+        top: -65px;
+        right: 15px;
+        width: 110px;
+        transform: none;
+    }
+}

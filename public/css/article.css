@@ -1,23 +1,16 @@
 
-:root {
-    --ground: #f2f4f3;
-    --field: #e2e8e5;
-    --ink: #12201b;
-    --accent: #0e7c5a;
-    --accent-dark: #0a6248;
-    --radius: 15px;
-}
+/* article.css: pakai palet MiruPaw dari wash.css (--ink, --accent, --field, dst).
+   Jangan deklarasi ulang :root di sini. */
 
 .article-page {
     width: 100%;
     color: var(--ink);
-    font-family: "Segoe UI", system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
 }
 
 .article-container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
@@ -50,20 +43,21 @@
 
 .article-header p {
     margin: 10px 0 0;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .article-total {
     min-width: 130px;
+    border: 1px solid var(--border);
     padding: 16px 22px;
     border-radius: var(--radius);
-    background: var(--field);
+    background: #fff;
     display: flex;
     flex-direction: column;
 }
 
 .article-total span {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.875rem;
 }
 
@@ -90,7 +84,7 @@
     align-items: center;
     gap: 12px;
     padding: 0 16px;
-    border: 1px solid #d5ded9;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: white;
 }
@@ -99,7 +93,7 @@
     width: 21px;
     height: 21px;
     flex-shrink: 0;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .search-wrapper input {
@@ -112,12 +106,12 @@
 }
 
 .search-wrapper input::placeholder {
-    color: #94a3b8;
+    color: var(--muted);
 }
 
 #searchCount {
     flex-shrink: 0;
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.875rem;
 }
 
@@ -132,7 +126,7 @@
 .breed-card {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #e2e8e5;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     background: white;
     display: flex;
@@ -167,7 +161,7 @@
     height: 100%;
     display: grid;
     place-items: center;
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.875rem;
 }
 
@@ -177,7 +171,7 @@
     left: 12px;
     padding: 5px 12px;
     border-radius: 8px;
-    background: rgba(18, 32, 27, 0.85);
+    background: rgba(30, 36, 87, 0.85);
     color: white;
     font-size: 0.8rem;
     font-weight: 600;
@@ -202,7 +196,7 @@
 .breed-description {
     min-height: 66px;
     margin: 10px 0 18px;
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.9rem;
     line-height: 1.55;
 }
@@ -225,7 +219,7 @@
 
 .breed-meta span,
 .breed-temperament span {
-    color: #64748b;
+    color: var(--muted);
     font-size: 0.8rem;
 }
 
@@ -249,7 +243,7 @@
     min-height: 44px;
     margin-top: auto;
     padding: 10px 16px;
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--accent);
     color: white;
     display: flex;
@@ -264,16 +258,6 @@
 .breed-link:hover {
     background: var(--accent-dark);
     color: white;
-}
-
-.article-page {
-    margin-top: 0;
-    padding-top: 0;
-}
-
-main {
-    margin-top: 0;
-    padding-top: 0;
 }
 
 /* Empty State */
@@ -299,7 +283,7 @@ main {
 .article-empty p,
 .search-empty p {
     margin: 8px 0 0;
-    color: #64748b;
+    color: var(--muted);
 }
 
 .search-empty[hidden] {
@@ -351,8 +335,4 @@ main {
     .breed-link {
         transition: none;
     }
-}
-
-body {
-    margin: 0;
 }
