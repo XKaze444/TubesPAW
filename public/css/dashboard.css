@@ -766,3 +766,8 @@ body:has(.dashboard-page) { background: #f3f4fc; }
 .dashboard-header {
     padding-top: 40px;
 }
+
+.dashboard-header h1 #greeting {
+    font-family: 'Fredoka', sans-serif !important;
+    font-weight: 700 !important;
+}

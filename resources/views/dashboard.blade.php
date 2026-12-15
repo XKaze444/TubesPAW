@@ -12,7 +12,7 @@
 
     <header class="dashboard-header">
         <div><br>
-            <h1>Welcome, {{ auth()->user()->name }}!</h1>
+            <h1><span id="greeting">Halo</span>, {{ auth()->user()->name }}!</h1>
             <p class="dashboard-description">
                 {{ $isStaff
                     ? 'Pantau aktivitas dan perkembangan tiket layanan.'
@@ -238,4 +238,16 @@
     </section>
 
 </main>
+<script>
+    (function () {
+        const h = new Date().getHours();
+        let sapaan = 'Malam';
+
+        if (h >= 5 && h < 11) sapaan = 'Pagi';
+        else if (h >= 11 && h < 15) sapaan = 'Siang';
+        else if (h >= 15 && h < 18) sapaan = 'Sore';
+
+        document.getElementById('greeting').textContent = sapaan;
+    })();
+</script>
 @endsection
