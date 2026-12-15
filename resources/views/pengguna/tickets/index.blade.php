@@ -58,7 +58,19 @@
 
                             <td>{{ $ticket->type->name }}</td>
 
-                            <td>{{ $ticket->cat->name }}</td>
+                            <td>
+                                <div class="ticket-cat-info">
+                                    @if ($ticket->cat && $ticket->cat->photo_path)
+                                        <img src="{{ asset('storage/' . $ticket->cat->photo_path) }}"
+                                            alt="Foto {{ $ticket->cat->name }}"
+                                            class="ticket-cat-photo">
+                                    @else
+                                        <span class="ticket-cat-placeholder">🐱</span>
+                                    @endif
+
+                                    <span>{{ $ticket->cat?->name ?? 'Kucing tidak ditemukan' }}</span>
+                                </div>
+                            </td>
 
                             <td>{{ $ticket->service->name }}</td>
 
