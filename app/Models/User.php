@@ -38,6 +38,16 @@ class User extends Authenticatable
     public function cats()    { return $this->hasMany(Cat::class); }
     public function tickets() { return $this->hasMany(Ticket::class); }
 
+    public function reviewsGiven()
+    {
+        return $this->hasMany(Review::class, 'user_id');
+    }
+
+    public function reviewsReceived()
+    {
+        return $this->hasMany(Review::class, 'worker_id');
+    }
+
     
 }
 

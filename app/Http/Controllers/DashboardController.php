@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
@@ -57,14 +58,24 @@ class DashboardController extends Controller
                 ->sortDesc();
         }
 
-        // Daftar tiket terbaru.
+        // Daftar tiket terbaru beserta pekerja dan review.
         $tickets = (clone $base)
-            ->with(['user', 'cat', 'service'])
+            ->with([
+                'user',
+                'cat',
+                'service',
+                'worker',
+                'review',
+            ])
             ->latest()
             ->limit(8)
             ->get();
-$labels = collect(TicketStatus::cases())
-    ->mapWithKeys(fn ($status) => [$status->value => $status->name]);
+
+        $labels = collect(TicketStatus::cases())
+            ->mapWithKeys(fn ($status) => [
+                $status->value => $status->name
+            ]);
+
         return view('dashboard', [
             'range' => $range,
             'ranges' => self::RANGES,

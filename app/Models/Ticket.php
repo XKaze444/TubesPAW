@@ -70,6 +70,19 @@ public function worker()  { return $this->belongsTo(User::class, 'worker_id'); }
 public function cat()     { return $this->belongsTo(Cat::class); }
 public function service() { return $this->belongsTo(Service::class); }
 
+public function review()
+{
+    return $this->hasOne(Review::class);
+}
+
+public function canBeReviewed(): bool
+{
+    return $this->status === TicketStatus::Selesai
+        && $this->payment_status === PaymentStatus::Dibayar
+        && $this->worker_id !== null
+        && $this->review === null;
+}
+
 // Langkah "Diambil" hanya ada untuk tiket yang dijemput pekerja
 public function steps(): array
 {

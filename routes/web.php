@@ -15,7 +15,7 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\CatApiController;
 use App\Http\Controllers\ArticleController;
-
+use App\Http\Controllers\ReviewController;
 
 
 Route::redirect('/', '/login');
@@ -39,6 +39,10 @@ Route::middleware(['auth', 'role:pengguna|admin'])
         Route::post('tickets/{ticket}/bayar', [PaymentController::class, 'pay'])->name('tickets.pay.store');
 
         Route::get('history', [HistoryController::class, 'index'])->name('history.index');
+        
+        Route::post('tickets/{ticket}/review', [ReviewController::class, 'store'])
+            ->middleware('role:pengguna')
+            ->name('tickets.review.store');
 
         Route::resource('tickets', TicketController::class);
         Route::resource('cats', CatController::class)->except('show');

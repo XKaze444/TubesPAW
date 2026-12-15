@@ -19,8 +19,20 @@
         </div>
     </div>
 
+    {{-- Notifikasi Berhasil --}}
     @if (session('success'))
-        <div class="notice">{{ session('success') }}</div>
+        <div class="notice">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- Notifikasi Error --}}
+    @if ($errors->any())
+        <div class="notice" role="alert">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
     @endif
 
     <div class="history-card">
@@ -33,7 +45,8 @@
         </div>
 
         {{-- Search dan Filter --}}
-        <form method="GET" action="{{ route('pengguna.history.index') }}"
+        <form method="GET"
+              action="{{ route('pengguna.history.index') }}"
               class="history-filter">
 
             <div class="history-search">
@@ -45,27 +58,32 @@
                 >
             </div>
 
-<select name="status">
-    <option value="">Semua Status</option>
-    <option value="selesai" @selected($status === 'selesai')>
-        Selesai
-    </option>
-    <option value="ditolak" @selected($status === 'ditolak')>
-        Ditolak
-    </option>
-</select>
+            <select name="status">
+                <option value="">Semua Status</option>
+
+                <option value="selesai" @selected($status === 'selesai')>
+                    Selesai
+                </option>
+
+                <option value="ditolak" @selected($status === 'ditolak')>
+                    Ditolak
+                </option>
+            </select>
 
             <select name="jenis">
                 <option value="">Semua Jenis Layanan</option>
+
                 <option value="grooming" @selected($jenis === 'grooming')>
                     Grooming
                 </option>
+
                 <option value="penitipan" @selected($jenis === 'penitipan')>
                     Penitipan
                 </option>
             </select>
 
-            <button type="submit" class="groom-btn groom-btn-primary">
+            <button type="submit"
+                    class="groom-btn groom-btn-primary">
                 Cari
             </button>
 
@@ -75,11 +93,14 @@
                     Reset
                 </a>
             @endif
+
         </form>
 
         {{-- Tabel Riwayat --}}
         <div class="groom-table-wrap">
+
             <table class="groom-table">
+
                 <thead>
                     <tr>
                         <th>Kode Tiket</th>
@@ -89,18 +110,23 @@
                         <th>Total</th>
                         <th>Status</th>
                         <th>Tanggal</th>
-                        <th></th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
                 <tbody>
+
                     @forelse ($tickets as $ticket)
+
                         <tr>
+
                             <td class="groom-ticket-code">
                                 {{ $ticket->code }}
                             </td>
 
-                            <td>{{ $ticket->cat->name }}</td>
+                            <td>
+                                {{ $ticket->cat->name }}
+                            </td>
 
                             <td>
                                 <span class="history-type">
@@ -108,7 +134,9 @@
                                 </span>
                             </td>
 
-                            <td>{{ $ticket->service->name }}</td>
+                            <td>
+                                {{ $ticket->service->name }}
+                            </td>
 
                             <td>
                                 Rp {{ number_format($ticket->total_price, 0, ',', '.') }}
@@ -124,36 +152,82 @@
                                 {{ $ticket->updated_at->format('d/m/Y') }}
                             </td>
 
+                            {{-- Detail dan Review --}}
                             <td>
-                                <a href="{{ route('pengguna.tickets.show', $ticket) }}"
-                                   class="groom-btn">
-                                    Detail
-                                </a>
+                                <div class="review-actions">
+
+                                    <a href="{{ route('pengguna.tickets.show', $ticket) }}"
+                                       class="groom-btn">
+                                        Detail
+                                    </a>
+
+                                    @if ($ticket->review)
+
+                                        <span class="review-completed"
+                                              title="Ulasan sudah diberikan">
+                                            ★ {{ $ticket->review->rating }}/5
+                                        </span>
+
+                                    @elseif (
+                                        $ticket->canBeReviewed()
+                                        && auth()->user()->hasRole('pengguna')
+                                    )
+
+                                        <button
+                                            type="button"
+                                            class="groom-btn groom-btn-primary"
+                                            onclick="document.getElementById('review-{{ $ticket->id }}').showModal()"
+                                        >
+                                            ☆ Beri Ulasan
+                                        </button>
+
+                                        @include('pengguna.history.review-modal', [
+                                            'ticket' => $ticket
+                                        ])
+
+                                    @endif
+
+                                </div>
                             </td>
+
                         </tr>
+
                     @empty
+
                         <tr>
                             <td colspan="8">
+
                                 <div class="groom-ticket-empty">
+
                                     @if ($search || $status || $jenis)
                                         Tidak ada tiket yang sesuai dengan pencarian atau filter.
                                     @else
                                         Belum ada riwayat tiket.
                                     @endif
+
                                 </div>
+
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
+
             </table>
+
         </div>
 
+        {{-- Pagination --}}
         @if ($tickets->hasPages())
+
             <div class="groom-pagination">
                 {{ $tickets->links() }}
             </div>
+
         @endif
 
     </div>
+
 </div>
 @endsection

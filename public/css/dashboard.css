@@ -771,3 +771,246 @@ body:has(.dashboard-page) { background: #f3f4fc; }
     font-family: 'Fredoka', sans-serif !important;
     font-weight: 700 !important;
 }
+
+
+/* ========================================
+   DASHBOARD REVIEW & RATING
+======================================== */
+
+.dashboard-review-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 4px;
+    padding-top: 18px;
+    border-top: 1px solid #d9ddf2;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.dashboard-review-info {
+    flex: 1;
+}
+
+.dashboard-review-info h4 {
+    margin: 0 0 4px;
+    color: #1e2457;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-review-info p {
+    margin: 0;
+    color: #6a70a0;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Tombol Beri Ulasan */
+
+.dashboard-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 999px;
+    background: #3d4a9e;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s ease,
+                transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.dashboard-review-btn:hover {
+    background: #2d3880;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(61, 74, 158, .2);
+}
+
+.dashboard-review-btn:active {
+    transform: scale(.97);
+}
+
+/* Hasil Rating */
+
+.dashboard-review-result {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #fff5d6;
+    border: 1px solid #f6e3a5;
+    border-radius: 999px;
+    color: #946200;
+    white-space: nowrap;
+}
+
+.dashboard-review-stars {
+    color: #e5ad20;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.dashboard-review-result strong {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Typography Modal Dashboard */
+
+.dashboard-page .review-modal-header h2 {
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1e2457;
+    line-height: 1.1;
+}
+
+.dashboard-page .review-modal {
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.dashboard-page .review-modal-footer .groom-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: #e3e6f8;
+    color: #1e2457;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.dashboard-page .review-modal-footer .groom-btn-primary {
+    background: #3d4a9e;
+    color: #ffffff;
+}
+
+.dashboard-page .review-modal-footer .groom-btn-primary:hover {
+    background: #2d3880;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .dashboard-review-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-review-btn {
+        width: 100%;
+    }
+
+    .dashboard-review-result {
+        width: 100%;
+    }
+
+    .dashboard-page .review-modal-header h2 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-review-btn {
+        transition: none;
+    }
+}
+
+/* Perbaikan layout kartu tiket dan rating */
+
+.dashboard-ticket {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 18px;
+}
+
+.dashboard-ticket-main {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1;
+}
+
+.dashboard-ticket-progress {
+    width: 100%;
+    min-width: 0;
+    grid-column: 2;
+}
+
+.dashboard-ticket .dashboard-review-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid #d9ddf2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dashboard-ticket .ticket-code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-ticket .ticket-service-name {
+    overflow-wrap: break-word;
+}
+
+.dashboard-ticket .ticket-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Responsive tablet dan HP */
+
+@media (max-width: 1000px) {
+    .dashboard-ticket {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-ticket-main,
+    .dashboard-ticket-progress,
+    .dashboard-ticket .dashboard-review-section {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard-ticket .ticket-steps {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-ticket .dashboard-review-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-review-result {
+        justify-content: center;
+    }
+
+    .dashboard-review-btn {
+        width: 100%;
+    }
+}
