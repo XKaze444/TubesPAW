@@ -2,6 +2,34 @@
 @csrf
 
 <div class="cat-form-group">
+    <label for="photo">Foto Kucing</label>
+
+    @if(isset($cat) && $cat->photo_path)
+        <div style="margin-bottom: 12px;">
+            <img
+                src="{{ asset('storage/' . $cat->photo_path) }}"
+                alt="Foto {{ $cat->name }}"
+                style="width: 150px; height: 150px; object-fit: cover; border-radius: 12px;"
+            >
+        </div>
+    @endif
+
+    <input
+        type="file"
+        id="photo"
+        name="photo"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+
+    @error('photo')
+        <small class="cat-form-error">{{ $message }}</small>
+    @enderror
+</div>
+
+
+<div class="cat-form-group">
     <label for="name">Nama Kucing <span>*</span></label>
     <input
         type="text"

@@ -40,7 +40,15 @@
             @forelse ($cats as $cat)
                 <div class="cat-card">
 
-                    <div class="cat-icon">🐱</div>
+                    <div class="cat-icon">
+    @if ($cat->photo_path)
+        <img src="{{ asset('storage/' . $cat->photo_path) }}"
+             alt="Foto {{ $cat->name }}"
+             style="width: 100px; height: 100px; object-fit: cover; border-radius: 12px;">
+    @else
+        🐱
+    @endif
+</div>
 
                     
                     <div class="cat-info">

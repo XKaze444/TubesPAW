@@ -19,7 +19,7 @@
     </div>
 
     <div class="cat-form-card">
-        <form method="POST" action="{{ route('pengguna.cats.store') }}">
+        <form method="POST" action="{{ route('pengguna.cats.store') }}" enctype="multipart/form-data">
             @include('pengguna.cats._form')
 
             <div class="cat-form-actions">

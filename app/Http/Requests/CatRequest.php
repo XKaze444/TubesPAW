@@ -20,6 +20,7 @@ public function rules(): array
         'weight' => ['nullable', 'numeric', 'min:0.01', 'max:999.99'],
         'birth_date' => ['required', 'date', 'before_or_equal:today'],
         'special_notes' => ['nullable', 'string'],
+        'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
     ];
 }
 
@@ -31,6 +32,9 @@ public function messages(): array
         'birth_date.before_or_equal' => 'Kucingnya belum lahir?',
         'gender.required' => 'Silakan pilih jenis kelamin kucing.',
         'gender.in' => 'Jenis kelamin yang dipilih tidak valid.',
+        'photo.image' => 'File harus berupa gambar.',
+        'photo.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+        'photo.max' => 'Ukuran foto maksimal 2 MB.',
     ];
 }
 }

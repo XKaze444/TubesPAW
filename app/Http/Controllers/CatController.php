@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CatRequest;
 use App\Models\Cat;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class CatController extends Controller
 {
@@ -24,15 +25,26 @@ class CatController extends Controller
         return view('pengguna.cats.create');
     }
 
-    public function store(CatRequest $request)
-    {
-        Gate::authorize('create', Cat::class);
+    
+public function store(CatRequest $request)
+{
+    Gate::authorize('create', Cat::class);
 
-        auth()->user()->cats()->create($request->validated());
+    $data = $request->validated();
 
-        return redirect()->route('pengguna.cats.index')
-            ->with('success', 'Data kucing berhasil ditambahkan.');
+    if ($request->hasFile('photo')) {
+        $data['photo_path'] = $request->file('photo')
+            ->store('cats', 'public');
     }
+
+    unset($data['photo']);
+
+    auth()->user()->cats()->create($data);
+
+    return redirect()->route('pengguna.cats.index')
+        ->with('success', 'Data kucing berhasil ditambahkan.');
+}
+
 
     public function edit(Cat $cat)
     {
@@ -41,15 +53,33 @@ class CatController extends Controller
         return view('pengguna.cats.edit', compact('cat'));
     }
 
-    public function update(CatRequest $request, Cat $cat)
-    {
-        Gate::authorize('update', $cat);
+   
+public function update(CatRequest $request, Cat $cat)
+{
+    Gate::authorize('update', $cat);
 
-        $cat->update($request->validated());
+    $data = $request->validated();
 
-        return redirect()->route('pengguna.cats.index')
-            ->with('success', 'Data kucing berhasil diperbarui.');
+    if ($request->hasFile('photo')) {
+
+        // Hapus foto lama jika tersedia
+        if ($cat->photo_path) {
+            Storage::disk('public')->delete($cat->photo_path);
+        }
+
+        // Simpan foto baru
+        $data['photo_path'] = $request->file('photo')
+            ->store('cats', 'public');
     }
+
+    unset($data['photo']);
+
+    $cat->update($data);
+
+    return redirect()->route('pengguna.cats.index')
+        ->with('success', 'Data kucing berhasil diperbarui.');
+}
+
 
     public function destroy(Cat $cat)
     {

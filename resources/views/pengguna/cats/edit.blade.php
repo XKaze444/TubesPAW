@@ -19,8 +19,7 @@
     </div>
 
     <div class="cat-form-card">
-        <form method="POST" action="{{ route('pengguna.cats.update', $cat) }}">
-            @csrf
+        <form method="POST" action="{{ route('pengguna.cats.update', $cat) }}" enctype="multipart/form-data">
             @method('PUT')
 
             @include('pengguna.cats._form')
