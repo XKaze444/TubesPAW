@@ -5,7 +5,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'To Do List')
+@section('title', 'Daftar Tiket')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
@@ -18,7 +18,7 @@
 
     <div class="todo-header">
         <div>
-            <h1>To Do List</h1>
+            <h1>Daftar Tiket</h1>
             <p>Kelola dan pantau tiket grooming dan penitipan yang perlu dikerjakan.</p> <br>
         </div>
 

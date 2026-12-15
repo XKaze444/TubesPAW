@@ -22,7 +22,7 @@
 
         <a href="{{ route('dashboard') }}"
            @if (request()->routeIs('dashboard')) aria-current="page" @endif>
-            Dashboard
+            Beranda
         </a>
 
         @if (auth()->user()->hasRole('admin'))
@@ -45,7 +45,7 @@
         @if (auth()->user()->hasRole('admin') || auth()->user()->hasRole('pekerja'))
             <a href="{{ route('todo.index') }}"
                @if (request()->routeIs('todo.*')) aria-current="page" @endif>
-                To Do List
+                Daftar Tiket
             </a>
         @endif
 
