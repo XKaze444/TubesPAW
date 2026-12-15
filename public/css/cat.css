@@ -77,19 +77,38 @@
 }
 
 .cat-icon {
-    width: 48px;
-    height: 48px;
+    width: 100px;
+    height: 130px;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 12px;
     background: var(--cat-bg);
     font-size: 1.5rem;
 }
 
-.cat-info {
-    flex: 1;
-    min-width: 0;
+.cat-icon {
+    width: fit-content;
+    height: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--cat-bg);
+}
+
+.cat-icon img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 150px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 12px;
 }
 
 .cat-name {
