@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -27,7 +28,7 @@ class ProfileController extends Controller
     public function update(Request $request)
     {
         $user = $request->user();
-
+        
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
 
@@ -37,6 +38,7 @@ class ProfileController extends Controller
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
 
             'current_password' => [
                 'required_with:password',
@@ -68,6 +70,13 @@ class ProfileController extends Controller
             $user->password = $data['password'];
         }
 
+        if ($request->hasFile('photo')) {
+            if ($user->photo_path) {
+                Storage::disk('public')->delete($user->photo_path);
+            }
+
+            $user->photo_path = $request->file('photo')->store('profiles', 'public');
+        }
         $user->save();
 
         return redirect()

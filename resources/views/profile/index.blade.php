@@ -35,20 +35,26 @@
             {{-- Profile Identity --}}
             <div class="profile-top">
 
-<div class="profile-avatar">
+            <div class="profile-avatar">
 
-    @if ($role && file_exists($iconPath))
-        <span
-            class="u-glyph"
-            style="--icon: url('{{ asset('icons/roles/' . $roleIcon) }}')">
-        </span>
-    @else
-        <span class="profile-avatar-fallback">
-            {{ strtoupper(substr($user->name, 0, 1)) }}
-        </span>
-    @endif
+                @if ($user->photo_path)
+                    <img
+                        src="{{ asset('storage/' . $user->photo_path) }}"
+                        alt="Foto Profil {{ $user->name }}"
+                        class="profile-avatar-image"
+                    >
+                @elseif ($role && file_exists($iconPath))
+                    <span
+                        class="u-glyph"
+                        style="--icon: url('{{ asset('icons/roles/' . $roleIcon) }}')">
+                    </span>
+                @else
+                    <span class="profile-avatar-fallback">
+                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                    </span>
+                @endif
 
-</div>
+            </div>
 
                 <div class="profile-identity">
                     <h2>{{ $user->name }}</h2>

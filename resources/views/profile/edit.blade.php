@@ -19,7 +19,7 @@
 
         <section class="profile-card">
 
-            <form method="POST" action="{{ route('profile.update') }}">
+            <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -28,6 +28,31 @@
                     <div class="edit-section-heading">
                         <h3>Informasi Akun</h3>
                         <p>Ubah nama dan email yang digunakan pada akun Anda.</p>
+                    </div>
+                    
+                    <div class="edit-form-group">
+                        <label for="photo">Foto Profil</label>
+
+                        @if ($user->photo_path)
+                            <img
+                                src="{{ asset('storage/' . $user->photo_path) }}"
+                                alt="Foto Profil {{ $user->name }}"
+                                class="profile-photo-preview"
+                            >
+                        @endif
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+
+                        @error('photo')
+                            <span class="edit-error">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="edit-form-group">

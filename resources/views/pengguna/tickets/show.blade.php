@@ -44,8 +44,23 @@
             </div>
         </div>
 
-        <div class="groom-detail-section">
+       <div class="groom-detail-section">
             <h3>Informasi Pemilik</h3>
+
+            <div class="ticket-owner-profile">
+                @if ($ticket->user?->photo_path)
+                    <img
+                        src="{{ asset('storage/' . $ticket->user->photo_path) }}"
+                        alt="Foto profil {{ $ticket->user->name }}"
+                        class="ticket-owner-photo"
+                    >
+                @else
+                    <div class="ticket-owner-placeholder">
+                        {{ mb_strtoupper(mb_substr($ticket->user->name ?? '?', 0, 1)) }}
+                    </div>
+                @endif
+            </div>
+
 
             <div class="groom-detail-grid">
                 <div class="groom-detail-item">
