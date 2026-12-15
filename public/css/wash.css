@@ -805,3 +805,29 @@ main h1 + p,
     background: #f3f3f3;
     border-radius: 8px;
 }
+
+.ticket-owner-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ticket-owner-photo,
+.ticket-owner-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.ticket-owner-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lavender);
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: 700;
+}
