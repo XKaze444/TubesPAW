@@ -94,56 +94,356 @@
     white-space: nowrap;
 }
 
-/* Menunggu - Kuning */
 .status-menunggu {
     background: #fff7db;
     border-color: #f5df9b;
     color: #926300;
 }
 
-/* Diambil - Biru */
 .status-diambil {
     background: #e8f1ff;
     border-color: #bfd5ff;
     color: #2457a6;
 }
 
-/* Dikerjakan - Ungu */
 .status-dikerjakan {
     background: #f1eaff;
     border-color: #d9c5ff;
     color: #7041a6;
 }
 
-/* Selesai - Hijau */
 .status-selesai {
     background: #dcfce7;
     border-color: #a7e5bb;
     color: #166534;
 }
 
-/* Ditolak - Merah */
 .status-ditolak {
     background: #fee2e2;
     border-color: #fecaca;
     color: #b91c1c;
 }
 
-/* Dibatalkan - Abu-abu */
 .status-dibatalkan {
     background: #f1f5f9;
     border-color: #dbe2ea;
     color: #475569;
 }
 
-/* Dieskalasi - Oranye */
 .status-dieskalasi {
     background: #ffedd5;
     border-color: #fed7aa;
     color: #9a3412;
 }
 
-/* Responsive */
+/* ========================================
+   REVIEW & RATING
+======================================== */
+
+.review-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: inherit;
+}
+
+.review-actions button {
+    font: inherit;
+}
+
+.review-actions .groom-btn {
+    white-space: nowrap;
+}
+
+.review-actions .groom-btn-primary {
+    background: #3d479b;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background .2s ease,
+                transform .2s ease;
+}
+
+.review-actions .groom-btn-primary:hover {
+    background: #292f69;
+    transform: translateY(-1px);
+}
+
+/* Rating yang sudah diberikan */
+
+.review-completed {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: #fff5d6;
+    color: #946200;
+    border: 1px solid #f6e3a5;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ========================================
+   REVIEW MODAL
+======================================== */
+
+.review-modal {
+    width: min(480px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px;
+    border: none;
+    border-radius: 24px;
+    margin: auto;
+    background: #fff;
+    color: var(--ink, #292f69);
+    font-family: inherit;
+    box-shadow: 0 20px 60px rgba(41, 47, 105, .2);
+}
+
+.review-modal[open] {
+    animation: reviewFadeIn .25s ease;
+}
+
+.review-modal::backdrop {
+    background: rgba(25, 29, 65, .55);
+    backdrop-filter: blur(4px);
+}
+
+.review-modal button,
+.review-modal textarea,
+.review-modal input {
+    font: inherit;
+}
+
+@keyframes reviewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal Header */
+
+.review-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.review-modal-header h2 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--ink, #292f69);
+}
+
+.review-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0fa;
+    color: #3d479b;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.review-modal-header button:hover {
+    background: #e0e2f7;
+}
+
+.review-modal form > p {
+    margin: 0;
+    color: #777b90;
+    font-family: inherit;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* Informasi Layanan */
+
+.review-service-info {
+    margin: 20px 0;
+    padding: 18px;
+    background: #f2f2fc;
+    border: 1px solid #e5e5f5;
+    border-radius: 16px;
+}
+
+.review-service-info p {
+    margin: 7px 0;
+    color: #3d479b;
+    font-family: inherit;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.review-service-info strong {
+    font-weight: 600;
+}
+
+/* ========================================
+   STAR RATING
+======================================== */
+
+.review-rating-group {
+    border: none;
+    padding: 0;
+    margin: 25px 0;
+    text-align: center;
+    min-width: 0;
+}
+
+.review-rating-group legend {
+    width: 100%;
+    margin-bottom: 12px;
+    color: var(--ink, #292f69);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.star-rating {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 8px;
+}
+
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.star-rating label {
+    color: #dedfee;
+    font-family: Arial, sans-serif;
+    font-size: clamp(32px, 8vw, 46px);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: color .15s ease,
+                transform .15s ease;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffd15a;
+}
+
+.star-rating label:hover {
+    transform: scale(1.15);
+}
+
+.star-rating input:focus-visible + label {
+    outline: 2px solid #3d479b;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+/* ========================================
+   KOMENTAR
+======================================== */
+
+.review-comment label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink, #292f69);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.review-comment textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    box-sizing: border-box;
+    padding: 14px;
+    resize: vertical;
+    border: 1px solid #dfe0ee;
+    border-radius: 14px;
+    background: #fafaff;
+    color: var(--ink, #292f69);
+    font-family: inherit;
+    font-size: .85rem;
+    line-height: 1.6;
+    outline: none;
+    transition: border-color .2s ease,
+                box-shadow .2s ease;
+}
+
+.review-comment textarea:focus {
+    border-color: #3d479b;
+    box-shadow: 0 0 0 3px rgba(61, 71, 155, .1);
+}
+
+.review-comment textarea::placeholder {
+    color: #9598ab;
+}
+
+/* ========================================
+   MODAL FOOTER
+======================================== */
+
+.review-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.review-modal-footer .groom-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease,
+                box-shadow .2s ease;
+}
+
+.review-modal-footer .groom-btn-primary {
+    background: #3d479b;
+    color: #fff;
+    border: none;
+}
+
+.review-modal-footer .groom-btn-primary:hover {
+    background: #292f69;
+    box-shadow: 0 5px 15px rgba(61, 71, 155, .2);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 1050px) {
     .history-filter {
@@ -171,5 +471,105 @@
 
     .history-filter .groom-btn {
         width: 100%;
+    }
+
+    .review-modal {
+        width: 92vw;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .review-modal-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .star-rating {
+        gap: 5px;
+    }
+
+    .review-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .review-modal-footer .groom-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .review-modal[open] {
+        animation: none;
+    }
+
+    .review-modal *,
+    .review-actions * {
+        transition: none;
+    }
+}
+
+
+/* Typography MiruPaw */
+
+.review-modal,
+.review-actions,
+.review-completed {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+/* Judul modal */
+
+.history-page .review-modal-header h2 {
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+}
+
+/* Deskripsi dan informasi layanan */
+
+.review-modal p,
+.review-service-info p {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Label form */
+
+.review-rating-group legend,
+.review-comment label {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Input komentar */
+
+.review-comment textarea {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Tombol */
+
+.review-actions .groom-btn,
+.review-modal-footer .groom-btn {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Simbol bintang */
+
+.star-rating label {
+    font-family: Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+    .history-page .review-modal-header h2 {
+        font-size: 25px;
     }
 }

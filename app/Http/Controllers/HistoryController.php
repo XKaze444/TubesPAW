@@ -18,7 +18,7 @@ class HistoryController extends Controller
         $status = $request->query('status', '');
         $jenis = $request->query('jenis', '');
 
-        $tickets = Ticket::with(['cat', 'service'])
+        $tickets = Ticket::with(['cat', 'service', 'worker', 'review'])
             ->where('user_id', auth()->id())
             ->history()
 
