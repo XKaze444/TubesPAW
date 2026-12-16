@@ -57,6 +57,7 @@ Route::middleware('auth')->group(function () {
     // Semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('latest', [NotificationController::class, 'latest'])->name('latest');
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::post('read-all', [NotificationController::class, 'readAll'])->name('read-all');
     Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');

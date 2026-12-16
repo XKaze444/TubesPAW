@@ -18,22 +18,7 @@
     <div class="sidebar-head">
         <a class="sidebar-brand" href="{{ route('dashboard') }}">MiruPAW</a>
 
-@php $unreadCount = auth()->user()->unreadNotifications()->count(); @endphp
 
-<a href="{{ route('notifications.index') }}"
-   class="sidebar-notification"
-   aria-label="Notifikasi{{ $unreadCount ? ', ' . $unreadCount . ' belum dibaca' : '' }}">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-        <path d="M10 21h4"/>
-    </svg>
-
-    @if ($unreadCount > 0)
-        <span class="notification-badge" aria-hidden="true">{{ $unreadCount > 99 ? '99+' : $unreadCount }}</span>
-    @endif
-</a>
     </div>
 
     <nav class="sidebar-nav" aria-label="Navigasi utama">

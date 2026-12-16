@@ -58,4 +58,19 @@ class NotificationController extends Controller
 
         return back()->with('success', 'Semua notifikasi ditandai sudah dibaca.');
     }
+
+    public function latest(Request $request)
+{
+    $user = $request->user();
+
+    return response()->json([
+        'unread_count' => $user->unreadNotifications()->count(),
+        'items' => $user->notifications()->limit(5)->get()->map(fn ($n) => [
+            'title'  => $n->data['title'] ?? 'Notifikasi',
+            'time'   => $n->created_at->locale('id')->diffForHumans(),
+            'unread' => is_null($n->read_at),
+            'url'    => route('notifications.open', $n->id),
+        ]),
+    ]);
+}
 }
