@@ -27,7 +27,7 @@
 <body>
 
     @include('components.sidebar')
-        @include('components.sidebar')
+
     @include('components.notification-bell')
 
     <main class="app-main">
