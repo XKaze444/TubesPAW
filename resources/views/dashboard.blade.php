@@ -511,4 +511,50 @@
     })();
 </script>
 
+@if ($ratingTicket)
+    <dialog id="rating-popup" class="review-modal" style="margin: auto;">
+        <form method="POST" action="{{ route('pengguna.tickets.review.store', $ratingTicket) }}">
+            @csrf
+
+            <div style="display: flex; justify-content: flex-start;">
+                <button type="button" aria-label="Tutup"
+                        onclick="this.closest('dialog').close()"
+                        style="background: none; border: 0; font-size: 28px; cursor: pointer;">
+                    &times;
+                </button>
+            </div>
+
+            <h2 style="text-align: center;">
+                Kucingmu {{ $ratingTicket->cat?->name }} udah {{ $ratingTicket->isPenitipan() ? 'selesai dititip' : 'di grooming' }} nih, kasih rating yuk
+            </h2>
+            <p style="text-align: center;">
+                {{ $ratingTicket->service->name }} oleh {{ $ratingTicket->worker?->name }}
+            </p>
+
+            <fieldset class="review-rating-group">
+                <legend>Berikan rating</legend>
+                <div class="star-rating">
+                    @for ($i = 5; $i >= 1; $i--)
+                        <input type="radio" name="rating" id="popup-star-{{ $i }}" value="{{ $i }}" required>
+                        <label for="popup-star-{{ $i }}" title="{{ $i }} bintang">★</label>
+                    @endfor
+                </div>
+            </fieldset>
+
+            <div class="review-comment">
+                <label for="popup-comment">Komentar (opsional)</label>
+                <textarea id="popup-comment" name="comment" rows="3" maxlength="1000"></textarea>
+            </div>
+
+            <div class="review-modal-footer">
+                <button type="submit" class="groom-btn groom-btn-primary">Kirim Ulasan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        document.getElementById('rating-popup').showModal();
+    </script>
+@endif
+
 @endsection

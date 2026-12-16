@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Enums\PaymentStatus;
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
@@ -75,6 +75,38 @@ class DashboardController extends Controller
             ->mapWithKeys(fn ($status) => [
                 $status->value => $status->name
             ]);
+
+$ratingTicket = null;
+
+
+if ($user->hasRole('pengguna') && ! $isStaff) {
+    $ratingTicket = Ticket::with(['cat','service', 'worker'])
+        ->where('user_id', $user->id)
+        ->where('status', TicketStatus::Selesai->value)
+        ->where('payment_status', PaymentStatus::Dibayar->value)
+        ->whereNotNull('worker_id')
+        ->whereNull('review_prompted_at')
+        ->doesntHave('review')
+        ->latest('completed_at')
+        ->first();
+
+    if ($ratingTicket) {
+        Ticket::whereKey($ratingTicket->id)->toBase()
+            ->update(['review_prompted_at' => now()]);
+    }
+}
+
+return view('dashboard', [
+    'range' => $range,
+    'ranges' => self::RANGES,
+    'counts' => $counts,
+    'total' => $counts->sum(),
+    'serviceCounts' => $serviceCounts,
+    'tickets' => $tickets,
+    'isStaff' => $isStaff,
+    'labels' => $labels,
+    'ratingTicket' => $ratingTicket,
+]);
 
         return view('dashboard', [
             'range' => $range,
