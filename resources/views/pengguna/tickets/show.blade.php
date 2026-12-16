@@ -154,18 +154,14 @@
                 </a>
             @endcan
 
-            @can('delete', $ticket)
-                <form method="POST"
-                      action="{{ route('pengguna.tickets.destroy', $ticket) }}"
-                      onsubmit="return confirm('Hapus tiket ini?')">
-                    @csrf
-                    @method('DELETE')
-
-                    <button type="submit" class="groom-btn groom-btn-danger">
-                        Hapus Tiket
-                    </button>
-                </form>
-            @endcan
+@can('delete', $ticket)
+    <form method="POST" action="{{ route('pengguna.tickets.cancel', $ticket) }}"
+          onsubmit="return confirm('Batalkan tiket ini? Kalau sudah dibayar, refund diproses manual oleh admin.')">
+        @csrf
+        @method('PATCH')
+        <button type="submit" class="groom-btn groom-btn-danger">Batalkan Tiket</button>
+    </form>
+@endcan
         </div>
 
     </div>

@@ -83,12 +83,12 @@
         <a href="{{ route('pengguna.tickets.show', $ticket) }}" class="groom-btn">Detail</a>
 
         @can('delete', $ticket)
-            <form method="POST" action="{{ route('pengguna.tickets.cancel', $ticket) }}"
-                  onsubmit="return confirm('Batalkan tiket ini?')">
-                @csrf
-                @method('PATCH')
-                <button type="submit" class="groom-btn groom-btn-danger">Batalkan Tiket</button>
-            </form>
+<form method="POST" action="{{ route('pengguna.tickets.cancel', $ticket) }}"
+      onsubmit="return confirm('Batalkan tiket ini? Kalau sudah dibayar, refund diproses manual oleh admin.')">
+    @csrf
+    @method('PATCH')
+    <button type="submit" class="groom-btn groom-btn-danger">Batalkan Tiket</button>
+</form>
         @endcan
     </div>
 </td>

@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Pembayaran')
@@ -5,46 +6,132 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
     <link rel="stylesheet" href="{{ asset('css/creategroom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/payment.css') }}">
 @endpush
 
 @section('content')
-<div class="page groom-page">
-    <div class="groom-header">
-        <div>
-            <h1>Pembayaran</h1>
-            <p>Ini pembayaran simulasi, tidak ada uang sungguhan yang diproses.</p>
-        </div>
+<div class="page groom-page payment-page">
+
+    <div class="payment-header">
+        <h1>Pembayaran</h1>
+        <p>Selesaikan pembayaran untuk melanjutkan pesanan layanan.</p>
     </div>
-@if (session('success'))
-    <div class="notice">{{ session('success') }}</div>
-@endif
-    <div class="groom-form-card">
-        <h3>Tiket {{ $ticket->code }}</h3>
 
-        <dl>
-            <dt>Kucing</dt><dd>{{ $ticket->cat->name }}</dd>
-            <dt>Layanan</dt><dd>{{ $ticket->service->name }}</dd>
-            @if ($ticket->isPenitipan())
-                <dt>Masa inap</dt>
-                <dd>{{ $ticket->check_in_date->format('d/m/Y') }} sampai {{ $ticket->check_out_date->format('d/m/Y') }}
-                    ({{ $ticket->total_days }} hari x Rp {{ number_format($ticket->price_snapshot, 0, ',', '.') }})</dd>
-            @endif
-            @if ($ticket->pickup_fee > 0)
-                <dt>Subtotal layanan</dt>
-                <dd>Rp {{ number_format($ticket->total_price - $ticket->pickup_fee, 0, ',', '.') }}</dd>
-                <dt>Ongkir penjemputan</dt>
-                <dd>Rp {{ number_format($ticket->pickup_fee, 0, ',', '.') }}</dd>
-            @endif
-            <dt>Total</dt><dd><strong>Rp {{ number_format($ticket->total_price, 0, ',', '.') }}</strong></dd>
-        </dl>
+    @if (session('success'))
+        <div class="payment-notice">
+            {{ session('success') }}
+        </div>
+    @endif
 
-        <form method="POST"
-      action="{{ route('pengguna.tickets.pay.store', $ticket) }}"
-      onsubmit="this.querySelector('button[type=submit]').disabled = true;">
-            @csrf
-            <a href="{{ route('pengguna.tickets.index') }}" class="groom-btn">Kembali</a>
-            <button type="submit" class="groom-btn groom-btn-primary">Bayar Sekarang</button>
-        </form>
+    <div class="payment-card">
+
+        {{-- Identitas tiket --}}
+        <div class="payment-ticket">
+            <p class="payment-ticket-label">Kode pemesanan</p>
+            <h2>{{ $ticket->code }}</h2>
+
+            <span class="payment-ticket-status">
+                Menunggu Pembayaran
+            </span>
+        </div>
+
+        {{-- Detail pembayaran --}}
+        <div class="payment-details">
+
+            <h3 class="payment-section-title">Ringkasan Pesanan</h3>
+
+            <dl class="payment-list">
+
+                <div class="payment-row">
+                    <dt>Nama Kucing</dt>
+                    <dd>{{ $ticket->cat->name }}</dd>
+                </div>
+
+                <div class="payment-row">
+                    <dt>Layanan</dt>
+                    <dd>{{ $ticket->service->name }}</dd>
+                </div>
+
+                @if ($ticket->isPenitipan())
+                    <div class="payment-row">
+                        <dt>Tanggal Check-in</dt>
+                        <dd>{{ $ticket->check_in_date->format('d/m/Y') }}</dd>
+                    </div>
+
+                    <div class="payment-row">
+                        <dt>Tanggal Check-out</dt>
+                        <dd>{{ $ticket->check_out_date->format('d/m/Y') }}</dd>
+                    </div>
+
+                    <div class="payment-row">
+                        <dt>Durasi Penitipan</dt>
+                        <dd>
+                            {{ $ticket->total_days }} hari
+                            <small>
+                                {{ $ticket->total_days }} × Rp {{ number_format($ticket->price_snapshot, 0, ',', '.') }}
+                            </small>
+                        </dd>
+                    </div>
+                @endif
+
+                <hr class="payment-divider">
+
+                <div class="payment-row">
+                    <dt>Subtotal Layanan</dt>
+                    <dd>
+                        Rp {{ number_format($ticket->total_price - $ticket->pickup_fee, 0, ',', '.') }}
+                    </dd>
+                </div>
+
+                @if ($ticket->pickup_fee > 0)
+                    <div class="payment-row">
+                        <dt>Biaya Penjemputan</dt>
+                        <dd>
+                            Rp {{ number_format($ticket->pickup_fee, 0, ',', '.') }}
+                        </dd>
+                    </div>
+                @endif
+
+            </dl>
+        </div>
+
+        {{-- Total pembayaran --}}
+        <div class="payment-total">
+            <div>
+                <div class="payment-total-label">Total Pembayaran</div>
+                <small>Termasuk seluruh biaya layanan</small>
+            </div>
+
+            <div class="payment-total-amount">
+                Rp {{ number_format($ticket->total_price, 0, ',', '.') }}
+            </div>
+        </div>
+
+        {{-- Informasi --}}
+        <div class="payment-info">
+            <span class="payment-info-icon">i</span>
+            <p>ini cuma pembayaran simulasi            </p>
+        </div>
+
+        {{-- Actions --}}
+        <div class="payment-actions">
+
+            <a href="{{ route('pengguna.tickets.index') }}" class="groom-btn">
+                Kembali
+            </a>
+
+            <form method="POST"
+                  action="{{ route('pengguna.tickets.pay.store', $ticket) }}"
+                  onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+                @csrf
+
+                <button type="submit" class="groom-btn groom-btn-primary">
+                    Bayar Sekarang
+                </button>
+            </form>
+
+        </div>
+
     </div>
 </div>
 @endsection

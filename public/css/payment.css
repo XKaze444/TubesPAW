@@ -1,0 +1,306 @@
+
+/* ========================================
+   PAYMENT - MIRUPAW PET HOTEL
+======================================== */
+
+.payment-page {
+    max-width: 900px;
+    padding-bottom: 40px;
+}
+
+/* ---------- Header ---------- */
+
+.payment-header {
+    margin-bottom: 28px;
+}
+
+.payment-header h1 {
+    margin: 0;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(32px, 4.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+}
+
+.payment-header p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ---------- Notice ---------- */
+
+.payment-notice {
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    border-radius: 16px;
+    background: #e3e6ff;
+    color: var(--accent-dark);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* ---------- Main Card ---------- */
+
+.payment-card {
+    width: 100%;
+    max-width: 680px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: #fff;
+}
+
+/* ---------- Ticket Identity ---------- */
+
+.payment-ticket {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--field);
+}
+
+.payment-ticket-label {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.payment-ticket h2 {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.payment-ticket-status {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff3cf;
+    color: #805b08;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+/* ---------- Payment Details ---------- */
+
+.payment-details {
+    padding: 24px 0;
+}
+
+.payment-section-title {
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.payment-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+}
+
+.payment-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.payment-row dt {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.payment-row dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.payment-row dd small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 400;
+}
+
+.payment-divider {
+    height: 1px;
+    margin: 20px 0;
+    border: 0;
+    background: var(--field);
+}
+
+/* ---------- Total ---------- */
+
+.payment-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #fff;
+}
+
+.payment-total-label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.payment-total small {
+    display: block;
+    margin-top: 4px;
+    color: #e3e6ff;
+    font-size: .75rem;
+    font-weight: 400;
+}
+
+.payment-total-amount {
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Information ---------- */
+
+.payment-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--ground);
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.payment-info-icon {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.payment-info p {
+    margin: 0;
+}
+
+/* ---------- Actions ---------- */
+
+.payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--field);
+}
+
+.payment-actions form {
+    margin: 0;
+}
+
+.payment-actions .groom-btn {
+    min-height: 48px;
+    padding: 0 26px;
+}
+
+.payment-actions .groom-btn-primary {
+    min-width: 170px;
+}
+
+/* ---------- Hover & Focus ---------- */
+
+.payment-actions .groom-btn,
+.payment-total {
+    transition: background-color .2s, transform .2s;
+}
+
+.payment-actions .groom-btn:hover {
+    transform: translateY(-2px);
+}
+
+.payment-actions .groom-btn:active {
+    transform: scale(.97);
+}
+
+.payment-actions .groom-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 700px) {
+    .payment-card {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .payment-header {
+        margin-bottom: 22px;
+    }
+
+    .payment-row {
+        gap: 12px;
+    }
+
+    .payment-total {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-card {
+        padding: 20px 16px;
+    }
+
+    .payment-ticket h2 {
+        font-size: 1.3rem;
+    }
+
+    .payment-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .payment-row dd {
+        text-align: left;
+    }
+
+    .payment-actions {
+        flex-direction: column-reverse;
+    }
+
+    .payment-actions > *,
+    .payment-actions .groom-btn,
+    .payment-actions form,
+    .payment-actions form button {
+        width: 100%;
+    }
+}

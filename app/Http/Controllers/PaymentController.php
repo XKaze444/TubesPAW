@@ -53,7 +53,7 @@ public function pay(Ticket $ticket)
 
     return redirect($target)->with(
         'success',
-        $alreadyPaid ? 'Tiket ini sudah dibayar sebelumnya.' : 'Pembayaran berhasil. Status tiket kini Dibayar.'
+        $alreadyPaid ? 'Tiket ini sudah dibayar sebelumnya.' : 'Pembayaran berhasil. tinggal tunggu pekerja ya~'
     );
 }
 }
