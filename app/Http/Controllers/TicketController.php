@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use App\Http\Requests\BoardingTicketRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
+use App\Services\TicketNotifier;
 
 class TicketController extends Controller
 {
@@ -48,6 +49,7 @@ public function store(GroomingTicketRequest $request)
     $fee = PickupMethod::from($data['pickup_method'])->fee();
 
     $ticket = Ticket::create([
+        
         ...$data,
         'code' => 'TKT-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4)),
         'user_id' => auth()->id(),
@@ -57,7 +59,10 @@ public function store(GroomingTicketRequest $request)
         'price_snapshot' => $service->price,
         'pickup_fee' => $fee,
         'total_price' => $service->price + $fee,
+        
     ]);
+
+    TicketNotifier::newTicket($ticket);
 
     return redirect()->route('pengguna.tickets.pay', $ticket)
         ->with('success', 'Tiket grooming berhasil dibuat. Silakan lanjut bayar.');
@@ -132,6 +137,8 @@ public function cancel(Ticket $ticket)
         ]);
     });
 
+TicketNotifier::cancelled($ticket->refresh());
+
     return redirect()->route('pengguna.tickets.index')
         ->with('success', 'Tiket berhasil dibatalkan.');
 }
@@ -198,6 +205,8 @@ public function storeBoarding(BoardingTicketRequest $request)
             'total_price' => ($days * $service->price) + $fee,
         ]);
     });
+
+    TicketNotifier::newTicket($ticket);
 
     return redirect()->route('pengguna.tickets.pay', $ticket)
         ->with('success', 'Tiket penitipan berhasil dibuat. Silakan lanjut bayar.');

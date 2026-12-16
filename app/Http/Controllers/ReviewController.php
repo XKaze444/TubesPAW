@@ -7,7 +7,7 @@ use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-
+use App\Services\TicketNotifier;
 class ReviewController extends Controller
 {
     public function store(Request $request, Ticket $ticket)
@@ -48,6 +48,8 @@ class ReviewController extends Controller
                 'comment' => $data['comment'] ?? null,
             ]);
         });
+
+        TicketNotifier::reviewed($ticket->refresh(), (int) $data['rating']);
 
         return redirect()
             ->route('pengguna.history.index')

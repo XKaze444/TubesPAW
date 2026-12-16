@@ -12,6 +12,8 @@ use App\Enums\TicketStatus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use App\Services\TicketNotifier;
+
 
 class TodoController extends Controller
 {
@@ -126,7 +128,7 @@ public function index(Request $request)
         if (! $updated) {
             return back()->with('status', "Tiket {$ticket->code} sudah diambil pekerja lain.");
         }
-
+TicketNotifier::statusChanged($ticket->refresh(), $request->user());
         return back()->with('status', $dijemput
             ? "Tiket {$ticket->code} diambil, statusnya sekarang Diambil. Jemput kucingnya, lalu ubah ke Dikerjakan setelah tiba di petshop."
             : "Tiket {$ticket->code} diambil, statusnya sekarang Sedang Dikerjakan.");
@@ -215,6 +217,10 @@ public function edit(Ticket $ticket)
 
         $ticket->update($attrs);
 
+if ($ticket->wasChanged('status')) {
+    TicketNotifier::statusChanged($ticket, $request->user());
+}
+
         return redirect()->route('todo.index')
             ->with('status', "Tiket {$ticket->code} diperbarui.");
     }
@@ -284,7 +290,7 @@ public function updateStatus(Request $request, Ticket $ticket)
         'rejection_reason.required_if' => 'Alasan pembatalan wajib diisi.',
     ]);
 
-    DB::transaction(function () use ($ticket, $data) {
+    $updated = DB::transaction(function () use ($ticket, $data) {
         $fresh = Ticket::lockForUpdate()->findOrFail($ticket->id);
 
         abort_unless($fresh->worker_id === auth()->id(), 403, 'Tiket ini bukan tiketmu.');
@@ -324,7 +330,9 @@ public function updateStatus(Request $request, Ticket $ticket)
                 'rejected_by'      => auth()->id(),
             ],
         });
+        return $fresh;
     });
+    TicketNotifier::statusChanged($updated, $request->user());
 
     return back()->with('status', 'Status tiket diperbarui.');
 }

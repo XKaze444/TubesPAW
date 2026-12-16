@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Ticket;
+use Illuminate\Http\Request;
+
+class NotificationController extends Controller
+{
+    public function index(Request $request)
+    {
+        $user   = $request->user();
+        $filter = $request->query('filter') === 'unread' ? 'unread' : 'all';
+
+        $notifications = ($filter === 'unread' ? $user->unreadNotifications() : $user->notifications())
+            ->simplePaginate(15)
+            ->withQueryString();
+
+        return view('notifications.index', [
+            'notifications' => $notifications,
+            'filter'        => $filter,
+            'unreadCount'   => $user->unreadNotifications()->count(),
+        ]);
+    }
+
+    // Klik notifikasi: tandai dibaca, lalu ke detail tiket sesuai role
+    public function open(Request $request, string $id)
+    {
+        $user         = $request->user();
+        $notification = $user->notifications()->findOrFail($id); // milik orang lain -> 404
+
+        $notification->markAsRead();
+
+        $ticket = Ticket::find($notification->data['ticket_id'] ?? null); // soft-deleted -> null
+
+        if (! $ticket) {
+            return redirect()->route('notifications.index')
+                ->with('error', 'Tiket ini sudah tidak tersedia.');
+        }
+
+        return redirect()->to(
+            $user->hasAnyRole(['admin', 'pekerja'])
+                ? route('todo.show', $ticket)
+                : route('pengguna.tickets.show', $ticket)
+        );
+    }
+
+    public function read(Request $request, string $id)
+    {
+        $request->user()->notifications()->findOrFail($id)->markAsRead();
+
+        return back();
+    }
+
+    public function readAll(Request $request)
+    {
+        $request->user()->unreadNotifications->markAsRead();
+
+        return back()->with('success', 'Semua notifikasi ditandai sudah dibaca.');
+    }
+}

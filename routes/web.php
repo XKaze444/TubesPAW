@@ -16,6 +16,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\CatApiController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\NotificationController;
 
 
 Route::redirect('/', '/login');
@@ -55,6 +56,12 @@ Route::middleware('auth')->group(function () {
 
     // Semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::prefix('notifications')->name('notifications.')->group(function () {
+    Route::get('/', [NotificationController::class, 'index'])->name('index');
+    Route::post('read-all', [NotificationController::class, 'readAll'])->name('read-all');
+    Route::get('{id}', [NotificationController::class, 'open'])->whereUuid('id')->name('open');
+    Route::post('{id}/read', [NotificationController::class, 'read'])->whereUuid('id')->name('read');
+});
 Route::get('/article', [ArticleController::class, 'index'])
     ->name('article');
     Route::view('/about', 'about')->name('about');

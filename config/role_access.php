@@ -11,6 +11,7 @@ return [
         ['Dashboard', 'Melihat dashboard dan ringkasan tiket', ['admin', 'pekerja', 'pengguna']],
         ['Profil', 'Melihat dan mengubah profil sendiri', ['admin', 'pekerja', 'pengguna']],
         ['Article dan About Us', 'Membuka halaman informasi', ['admin', 'pekerja', 'pengguna']],
+        ['Notifikasi', 'Melihat dan membaca notifikasi tiket milik sendiri', ['admin', 'pekerja', 'pengguna']],
     ],
 
     'Tiket pelanggan' => [

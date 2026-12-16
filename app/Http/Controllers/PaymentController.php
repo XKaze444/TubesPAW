@@ -6,6 +6,7 @@ use App\Enums\PaymentStatus;
 use App\Models\Ticket;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use App\Services\TicketNotifier;
 
 class PaymentController extends Controller
 {
@@ -46,7 +47,9 @@ public function pay(Ticket $ticket)
 
         return $fresh;
     });
-
+if (! $alreadyPaid) {
+    TicketNotifier::paid($paid);
+}
     $target = $paid->status === TicketStatus::Selesai
         ? route('pengguna.history.index', ['jenis' => $paid->isPenitipan() ? 'penitipan' : 'grooming'])
         : route('pengguna.tickets.index');

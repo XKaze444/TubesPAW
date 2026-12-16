@@ -274,6 +274,7 @@ body > main.app-main {
     color: var(--sb-ink);
     cursor: pointer;
     border-radius: 10px;
+        text-decoration: none;
 }
 
 .sidebar-notification:hover {
