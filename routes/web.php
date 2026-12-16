@@ -43,7 +43,7 @@ Route::middleware(['auth', 'role:pengguna|admin'])
         Route::post('tickets/{ticket}/review', [ReviewController::class, 'store'])
             ->middleware('role:pengguna')
             ->name('tickets.review.store');
-
+        Route::patch('tickets/{ticket}/batal', [TicketController::class, 'cancel'])->name('tickets.cancel');
         Route::resource('tickets', TicketController::class);
         Route::resource('cats', CatController::class)->except('show');
         Route::get('/cat-api', [CatApiController::class, 'index'])->name('cat-api.index');

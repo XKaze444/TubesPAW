@@ -38,29 +38,31 @@ $tickets = Ticket::with(['cat', 'service', 'worker'])
         return view('pengguna.tickets.create', $this->formData());
     }
 
-    public function store(GroomingTicketRequest $request)
-    {
-        Gate::authorize('create', Ticket::class);
 
-        $data    = $request->validated();
-        $service = Service::findOrFail($data['service_id']);
-        $fee     = PickupMethod::from($data['pickup_method'])->fee();
+public function store(GroomingTicketRequest $request)
+{
+    Gate::authorize('create', Ticket::class);
 
-        Ticket::create([
-            ...$data,
-            'code'           => 'TKT-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4)),
-            'user_id'        => auth()->id(),
-            'type'           => ServiceType::Grooming,
-            'status'         => TicketStatus::Menunggu,
-            'payment_status' => PaymentStatus::BelumBayar,
-            'price_snapshot' => $service->price,
-            'pickup_fee'     => $fee,
-            'total_price'    => $service->price + $fee,
-        ]);
+    $data = $request->validated();
+    $service = Service::findOrFail($data['service_id']);
+    $fee = PickupMethod::from($data['pickup_method'])->fee();
 
-        return redirect()->route('pengguna.tickets.index')
-            ->with('success', 'Tiket grooming berhasil dibuat.');
-    }
+    $ticket = Ticket::create([
+        ...$data,
+        'code' => 'TKT-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4)),
+        'user_id' => auth()->id(),
+        'type' => ServiceType::Grooming,
+        'status' => TicketStatus::Menunggu,
+        'payment_status' => PaymentStatus::BelumBayar,
+        'price_snapshot' => $service->price,
+        'pickup_fee' => $fee,
+        'total_price' => $service->price + $fee,
+    ]);
+
+    return redirect()->route('pengguna.tickets.pay', $ticket)
+        ->with('success', 'Tiket grooming berhasil dibuat. Silakan lanjut bayar.');
+}
+
 
     public function show(Ticket $ticket)
     {
@@ -111,6 +113,30 @@ if ($ticket->isPenitipan()) {
             ->with('success', 'Tiket berhasil diperbarui.');
     }
 
+
+public function cancel(Ticket $ticket)
+{
+    Gate::authorize('delete', $ticket);
+
+    DB::transaction(function () use ($ticket) {
+        $fresh = Ticket::lockForUpdate()->findOrFail($ticket->id);
+
+        abort_unless(
+            $fresh->status->canEditByUser(),
+            403,
+            'Tiket sudah diambil Pekerja.'
+        );
+
+        $fresh->update([
+            'status' => TicketStatus::Dibatalkan,
+        ]);
+    });
+
+    return redirect()->route('pengguna.tickets.index')
+        ->with('success', 'Tiket berhasil dibatalkan.');
+}
+
+
     public function destroy(Ticket $ticket)
     {
         Gate::authorize('delete', $ticket);
@@ -136,44 +162,47 @@ private function formData(ServiceType $type = ServiceType::Grooming): array
     return view('pengguna.tickets.create-boarding', $this->formData(ServiceType::Penitipan));
 }
 
+
 public function storeBoarding(BoardingTicketRequest $request)
 {
     Gate::authorize('create', Ticket::class);
 
     $data = $request->validated();
 
-    DB::transaction(function () use ($data) {
-        // Kunci baris layanan supaya dua pemesanan bersamaan tidak sama-sama lolos cek kapasitas
+    $ticket = DB::transaction(function () use ($data) {
+        // Kunci layanan untuk mencegah pemesanan bersamaan melebihi kapasitas.
         $service = Service::lockForUpdate()->findOrFail($data['service_id']);
 
-        $fee  = PickupMethod::from($data['pickup_method'])->fee();
-        $in   = Carbon::parse($data['check_in_date'])->startOfDay();
-        $out  = Carbon::parse($data['check_out_date'])->startOfDay();
+        $fee = PickupMethod::from($data['pickup_method'])->fee();
+        $in = Carbon::parse($data['check_in_date'])->startOfDay();
+        $out = Carbon::parse($data['check_out_date'])->startOfDay();
         $days = (int) $in->diffInDays($out);
 
-        if ($service->capacity !== null && $this->peakLoad($service, $in, $out) >= $service->capacity) {
+        if ($service->capacity !== null &&
+            $this->peakLoad($service, $in, $out) >= $service->capacity) {
             throw ValidationException::withMessages([
                 'check_in_date' => 'Kapasitas penitipan penuh di sebagian tanggal tersebut.',
             ]);
         }
 
-        Ticket::create([
+        return Ticket::create([
             ...$data,
-            'code'           => $this->newCode(),
-            'user_id'        => auth()->id(),
-            'type'           => ServiceType::Penitipan,
-            'status'         => TicketStatus::Menunggu,
+            'code' => $this->newCode(),
+            'user_id' => auth()->id(),
+            'type' => ServiceType::Penitipan,
+            'status' => TicketStatus::Menunggu,
             'payment_status' => PaymentStatus::BelumBayar,
-            'total_days'     => $days,
+            'total_days' => $days,
             'price_snapshot' => $service->price,
-            'pickup_fee'     => $fee,
-            'total_price'    => ($days * $service->price) + $fee,
+            'pickup_fee' => $fee,
+            'total_price' => ($days * $service->price) + $fee,
         ]);
     });
 
-    return redirect()->route('pengguna.tickets.index')
-        ->with('success', 'Tiket penitipan berhasil dibuat.');
+    return redirect()->route('pengguna.tickets.pay', $ticket)
+        ->with('success', 'Tiket penitipan berhasil dibuat. Silakan lanjut bayar.');
 }
+
 
 // Jumlah kucing terbanyak yang menginap pada satu hari mana pun di rentang [in, out)
 private function peakLoad(Service $service, Carbon $in, Carbon $out): int

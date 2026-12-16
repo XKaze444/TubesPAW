@@ -15,7 +15,9 @@
             <p>Ini pembayaran simulasi, tidak ada uang sungguhan yang diproses.</p>
         </div>
     </div>
-
+@if (session('success'))
+    <div class="notice">{{ session('success') }}</div>
+@endif
     <div class="groom-form-card">
         <h3>Tiket {{ $ticket->code }}</h3>
 

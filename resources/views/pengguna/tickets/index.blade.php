@@ -46,7 +46,7 @@
                         <th>Kucing</th>
                         <th>Layanan</th>
                         <th>Status</th>
-                        <th>Pembayaran</th>
+                        <th>Aksi</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -78,26 +78,24 @@
                                 <span class="groom-status">{{ $ticket->status->name }}</span>
                             </td>
 
-                            <td>
-                                @if ($ticket->canPay())
-                                    <a href="{{ route('pengguna.tickets.pay', $ticket) }}"
-                                       class="groom-payment-status groom-payment-link">
-                                        {{ $ticket->payment_status->label() }}
-                                    </a>
-                                @else
-                                    <span class="groom-payment-status">
-                                        {{ $ticket->payment_status->label() }}
-                                    </span>
-                                @endif
-                            </td>
+<td>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="{{ route('pengguna.tickets.show', $ticket) }}" class="groom-btn">Detail</a>
 
-                            <td>
-                                <a href="{{ route('pengguna.tickets.show', $ticket) }}" class="groom-btn">Detail</a>
-                            </td>
+        @can('delete', $ticket)
+            <form method="POST" action="{{ route('pengguna.tickets.cancel', $ticket) }}"
+                  onsubmit="return confirm('Batalkan tiket ini?')">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="groom-btn groom-btn-danger">Batalkan Tiket</button>
+            </form>
+        @endcan
+    </div>
+</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7">
+                            <td colspan="6">
                                 <div class="groom-ticket-empty">Belum ada tiket yang berjalan.</div>
                             </td>
                         </tr>
