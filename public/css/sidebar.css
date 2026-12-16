@@ -259,3 +259,41 @@ body > main.app-main {
         transition: none;
     }
 }
+
+/* ---------- Notification Icon ---------- */
+
+.sidebar-notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--sb-ink);
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.sidebar-notification:hover {
+    background: var(--sb-field);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 50px;
+    background: #e53935;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
