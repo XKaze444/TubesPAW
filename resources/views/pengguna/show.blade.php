@@ -61,7 +61,14 @@
                    style="{{ $role?->color_style }}">
 
                 <div class="user-edit-avatar user-detail-avatar">
-                    {{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}
+                    @if ($user->photo_path)
+                        <img
+                            src="{{ asset('storage/' . $user->photo_path) }}"
+                            alt="Foto Profil {{ $user->name }}"
+                        >
+                    @else
+                        {{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}
+                    @endif
                 </div>
 
                 <h3>{{ $user->name }}</h3>
