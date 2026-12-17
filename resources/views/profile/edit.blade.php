@@ -86,58 +86,59 @@
                     </div>
                 </div>
 
-                {{-- Ganti Password --}}
-                <div class="edit-section">
-                    <div class="edit-section-heading">
-                        <h3>Ganti Password</h3>
-                        <p>
-                            Kosongkan bagian ini jika tidak ingin mengganti password.
-                        </p>
-                    </div>
+            {{-- Ganti Password --}}
+            <div class="edit-section">
+                <div class="edit-section-heading">
+                    <h3>Ganti Password (Opsional)</h3>
+                    <p>
+                        Isi bagian ini hanya jika Anda ingin mengganti password.
+                        Kosongkan jika tidak ingin mengubah password.
+                    </p>
+                </div>
 
+                <div class="edit-form-group">
+                    <label for="current_password">Password Lama</label>
+                    <input
+                        type="password"
+                        id="current_password"
+                        name="current_password"
+                        placeholder="Masukkan password lama"
+                        autocomplete="current-password"
+                    >
+                    @error('current_password')
+                        <span class="edit-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="edit-form-grid">
                     <div class="edit-form-group">
-                        <label for="current_password">Password Lama</label>
+                        <label for="password">Password Baru</label>
                         <input
                             type="password"
-                            id="current_password"
-                            name="current_password"
-                            placeholder="Masukkan password lama"
-                            autocomplete="current-password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimal 8 karakter"
+                            autocomplete="new-password"
                         >
-                        @error('current_password')
+                        @error('password')
                             <span class="edit-error">{{ $message }}</span>
                         @enderror
                     </div>
 
-                    <div class="edit-form-grid">
-                        <div class="edit-form-group">
-                            <label for="password">Password Baru</label>
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Minimal 8 karakter"
-                                autocomplete="new-password"
-                            >
-                            @error('password')
-                                <span class="edit-error">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="edit-form-group">
-                            <label for="password_confirmation">
-                                Konfirmasi Password Baru
-                            </label>
-                            <input
-                                type="password"
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                placeholder="Ulangi password baru"
-                                autocomplete="new-password"
-                            >
-                        </div>
+                    <div class="edit-form-group">
+                        <label for="password_confirmation">
+                            Konfirmasi Password Baru
+                        </label>
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            placeholder="Ulangi password baru"
+                            autocomplete="new-password"
+                        >
                     </div>
                 </div>
+            </div>
 
                 {{-- Informasi Tambahan --}}
                 <div class="edit-info">

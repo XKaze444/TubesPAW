@@ -27,8 +27,9 @@ class ProfileController extends Controller
 
     public function update(Request $request)
     {
-        $user = $request->user();
         
+        $user = $request->user();
+        $changingPassword = $request->filled('password');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
 
@@ -40,10 +41,9 @@ class ProfileController extends Controller
             ],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
 
-            'current_password' => [
-                'required_with:password',
-                'current_password',
-            ],
+            'current_password' => $changingPassword
+                ? ['required', 'current_password']
+                : ['nullable'],
 
             'password' => [
                 'nullable',
@@ -66,9 +66,9 @@ class ProfileController extends Controller
         $user->name = $data['name'];
         $user->email = $data['email'];
 
-        if (!empty($data['password'])) {
-            $user->password = $data['password'];
-        }
+       if ($changingPassword) {
+         $user->password = $data['password'];
+}
 
         if ($request->hasFile('photo')) {
             if ($user->photo_path) {
