@@ -1784,3 +1784,14 @@
         width: 100%;
     }
 }
+.user-detail-avatar {
+    position: relative;
+    overflow: hidden;
+}
+
+.user-detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
