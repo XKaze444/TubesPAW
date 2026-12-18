@@ -145,3 +145,5 @@ Route::middleware(['auth', 'role:pekerja'])->group(function () {
     Route::get('/pekerja/ratings', [WorkerRatingController::class, 'index'])
         ->name('pekerja.ratings.index');
 });
+
+Route::get('/laporan/tiket/export/csv',   [ReportController::class, 'tiketCsv'])->name('laporan.export.csv');

@@ -4,15 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Enums\PaymentStatus;
 use App\Enums\TicketStatus;
+use App\Models\Review;
 use App\Models\Ticket;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use App\Models\Review;
-use App\Models\User;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
+    private const TIKET_HEADINGS = [
+        'Kode', 'Dibuat', 'Pemilik', 'Kucing', 'Jenis',
+        'Metode', 'Status', 'Pembayaran', 'Pekerja', 'Total (Rp)',
+    ];
+
     public function index()
     {
         return view('laporan.index');
@@ -94,7 +100,58 @@ class ReportController extends Controller
         return $pdf->download('laporan-tiket-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.pdf');
     }
 
-        // ---------- Laporan kinerja pekerja ----------
+    // ---------- Export tiket: CSV ----------
+
+    public function tiketCsv(Request $request): StreamedResponse
+    {
+        [$dari, $sampai] = $this->range($request);
+        $query = $this->tiketRows($request, $dari, $sampai);
+        $nama  = 'laporan-tiket-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.csv';
+
+        return response()->streamDownload(function () use ($query) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF"); // BOM biar Excel baca UTF-8 dengan benar
+            fputcsv($out, self::TIKET_HEADINGS);
+
+            $query->chunk(500, function ($rows) use ($out) {
+                foreach ($rows as $t) {
+                    fputcsv($out, $this->tiketRow($t));
+                }
+            });
+
+            fclose($out);
+        }, $nama, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    // Satu baris data, kolomnya sama dengan tabel di halaman
+    private function tiketRow($t): array
+    {
+        return [
+            $t->code,
+            optional($t->created_at)->format('d/m/Y H:i'),
+            $t->user->name ?? '-',
+            $t->cat->name ?? '-',
+            $t->type->name ?? '-',
+            $t->isDijemput() ? 'Dijemput' : 'Antar sendiri',
+            $t->status->name,
+            $t->payment_status->label(),
+            $t->worker?->name ?? '-',
+            (int) ($t->total_price ?? 0),
+        ];
+    }
+
+    // Query yang sama dengan halaman & PDF: periode + filter status
+    private function tiketRows(Request $request, Carbon $dari, Carbon $sampai)
+    {
+        $status = TicketStatus::tryFrom((string) $request->query('status'));
+
+        return $this->tiketBase($dari, $sampai)
+            ->when($status, fn ($q, $v) => $q->where('status', $v->value))
+            ->with(['user', 'cat', 'service', 'worker'])
+            ->latest();
+    }
+
+    // ---------- Laporan kinerja pekerja ----------
 
     public function kinerja(Request $request)
     {
@@ -109,39 +166,39 @@ class ReportController extends Controller
         return view('laporan.kinerja', array_merge(
             $this->kinerjaData($dari, $sampai),
             [
-                'dari' => $dari,
+                'dari'   => $dari,
                 'sampai' => $sampai,
             ]
         ));
     }
 
     public function kinerjaPdf(Request $request)
-{
-    [$dari, $sampai] = $this->range($request);
+    {
+        [$dari, $sampai] = $this->range($request);
 
-    if ($dari->gt($sampai)) {
-        return back()->withErrors([
-            'sampai' => 'Tanggal sampai tidak boleh sebelum tanggal dari.',
-        ]);
+        if ($dari->gt($sampai)) {
+            return back()->withErrors([
+                'sampai' => 'Tanggal sampai tidak boleh sebelum tanggal dari.',
+            ]);
+        }
+
+        $data = $this->kinerjaData($dari, $sampai);
+
+        $pdf = Pdf::loadView('laporan.pdf.kinerja', array_merge(
+            $data,
+            [
+                'dari'        => $dari,
+                'sampai'      => $sampai,
+                'generatedAt' => now(),
+            ]
+        ))->setPaper('a4', 'landscape');
+
+        return $pdf->download(
+            'laporan-kinerja-pekerja-' .
+            $dari->format('Ymd') . '-' .
+            $sampai->format('Ymd') . '.pdf'
+        );
     }
-
-    $data = $this->kinerjaData($dari, $sampai);
-
-    $pdf = Pdf::loadView('laporan.pdf.kinerja', array_merge(
-        $data,
-        [
-            'dari' => $dari,
-            'sampai' => $sampai,
-            'generatedAt' => now(),
-        ]
-    ))->setPaper('a4', 'landscape');
-
-    return $pdf->download(
-        'laporan-kinerja-pekerja-' .
-        $dari->format('Ymd') . '-' .
-        $sampai->format('Ymd') . '.pdf'
-    );
-}
 
     private function kinerjaData(Carbon $dari, Carbon $sampai): array
     {
@@ -174,31 +231,16 @@ class ReportController extends Controller
             ->keyBy('worker_id');
 
         // Gabungkan data pekerja, tiket, dan rating
-        $performances = $workers->map(function ($worker) use (
-            $completedTickets,
-            $reviewStats
-        ) {
+        $performances = $workers->map(function ($worker) use ($completedTickets, $reviewStats) {
             $review = $reviewStats->get($worker->id);
 
             return [
-                'id' => $worker->id,
-                'name' => $worker->name,
-
-                'completed_tickets' => (int) (
-                    $completedTickets->get($worker->id, 0)
-                ),
-
-                'total_reviews' => (int) (
-                    $review?->total_reviews ?? 0
-                ),
-
-                'total_rating' => (int) (
-                    $review?->total_rating ?? 0
-                ),
-
-                'average_rating' => $review
-                    ? round((float) $review->average_rating, 2)
-                    : null,
+                'id'                => $worker->id,
+                'name'              => $worker->name,
+                'completed_tickets' => (int) ($completedTickets->get($worker->id, 0)),
+                'total_reviews'     => (int) ($review?->total_reviews ?? 0),
+                'total_rating'      => (int) ($review?->total_rating ?? 0),
+                'average_rating'    => $review ? round((float) $review->average_rating, 2) : null,
             ];
         });
 
@@ -210,18 +252,11 @@ class ReportController extends Controller
         $totalReviews = $performances->sum('total_reviews');
 
         $summary = [
-            'total_workers' => $workers->count(),
-
-            'completed_tickets' => $performances
-                ->sum('completed_tickets'),
-
-            'total_reviews' => $totalReviews,
-
-            'average_rating' => $totalReviews > 0
-                ? round(
-                    $performances->sum('total_rating') / $totalReviews,
-                    2
-                )
+            'total_workers'     => $workers->count(),
+            'completed_tickets' => $performances->sum('completed_tickets'),
+            'total_reviews'     => $totalReviews,
+            'average_rating'    => $totalReviews > 0
+                ? round($performances->sum('total_rating') / $totalReviews, 2)
                 : null,
         ];
 

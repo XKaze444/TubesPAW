@@ -9,6 +9,15 @@
 @endpush
 
 @section('content')
+@php
+    // Filter yang sedang aktif, dibawa ke semua tombol export
+    $exportParams = array_filter([
+        'dari'   => $dari->toDateString(),
+        'sampai' => $sampai->toDateString(),
+        'status' => $status,
+    ]);
+@endphp
+
 <div class="page todo-page">
 
     <div class="todo-header">
@@ -19,8 +28,8 @@
 
         <div class="todo-header-actions">
             <a href="{{ route('laporan.index') }}" class="todo-btn">Kembali</a>
-            <a href="{{ route('laporan.tiket.pdf', array_filter(['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString(), 'status' => $status])) }}"
-               class="todo-btn todo-btn-primary">Export PDF</a>
+            <a href="{{ route('laporan.tiket.pdf', $exportParams) }}" class="todo-btn todo-btn-primary">Export PDF</a>
+            <a href="{{ route('laporan.export.csv', $exportParams) }}" class="todo-btn todo-btn-primary">Export CSV</a>
         </div>
     </div>
 
