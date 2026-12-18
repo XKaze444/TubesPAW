@@ -14,11 +14,9 @@
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
-   
+
     <div class="sidebar-head">
         <a class="sidebar-brand" href="{{ route('dashboard') }}">MiruPAW</a>
-
-
     </div>
 
     <nav class="sidebar-nav" aria-label="Navigasi utama">
@@ -39,10 +37,10 @@
                 Daftar Pengguna
             </a>
 
-            <a href="{{ route('todo.index') }}"
-   @if (request()->routeIs('todo.*')) aria-current="page" @endif>
-    Kelola Penitipan
-</a>
+            <a href="{{ route('kelola-penitipan.index') }}"
+               @if (request()->routeIs('kelola-penitipan.*')) aria-current="page" @endif>
+                Kelola Penitipan
+            </a>
 
             <a href="{{ route('laporan.index') }}"
                @if (request()->routeIs('laporan.*')) aria-current="page" @endif>
@@ -64,15 +62,15 @@
             </a>
         @endif
 
-         @if (!auth()->user()->hasRole('admin'))
+        @if (!auth()->user()->hasRole('admin'))
             <a href="{{ route('article') }}"
-            @if (request()->routeIs('article')) aria-current="page" @endif>
+               @if (request()->routeIs('article')) aria-current="page" @endif>
                 Article
             </a>
 
             <a href="{{ route('about') }}"
-        @if (request()->routeIs('about')) aria-current="page" @endif>
-            About Us
+               @if (request()->routeIs('about')) aria-current="page" @endif>
+                About Us
             </a>
         @endif
 

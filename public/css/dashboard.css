@@ -1435,3 +1435,4 @@ body:has(.dashboard-page) { background: #f3f4fc; }
     .dashboard-ticket .ticket-rejected,
     .dashboard-ticket .ticket-rejection-reason { align-self: flex-start; max-width: none; }
 }
+

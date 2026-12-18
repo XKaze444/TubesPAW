@@ -28,9 +28,7 @@
                 ongkir dan total pendapatan per periode.
             </p>
 
-            <span class="todo-btn todo-btn-primary">
-                Buka laporan
-            </span>
+            <span class="lap-card-btn">Buka laporan</span>
         </a>
 
         <a href="{{ route('laporan.tiket') }}" class="lap-card">
@@ -41,9 +39,7 @@
                 bisa difilter per periode dan status.
             </p>
 
-            <span class="todo-btn todo-btn-primary">
-                Buka laporan
-            </span>
+            <span class="lap-card-btn">Buka laporan</span>
         </a>
 
         <a href="{{ route('laporan.kinerja') }}" class="lap-card">
@@ -54,9 +50,7 @@
                 rata-rata rating, dan ulasan setiap pekerja.
             </p>
 
-            <span class="todo-btn todo-btn-primary">
-                Buka laporan
-            </span>
+            <span class="lap-card-btn">Buka laporan</span>
         </a>
 
     </div>

@@ -1,492 +1,816 @@
 
-/* ==========================================================
-   LAPORAN.CSS
-   Tampilan laporan admin
-   Konsisten dengan menu dashboard, Role, dan Pengguna.
-   Dimuat setelah wash.css dan todo.css.
-   ========================================================== */
+/* =========================================================
+   LAPORAN.CSS — TEMA MIRUPAW
+   Diselaraskan dengan dashboard.css
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* ---------- Tema ---------- */
 
 :root {
-    --lap-deep: color-mix(in srgb, var(--accent-dark) 78%, var(--ink));
-    --lap-yellow: #ffd25a;
-    --lap-blue: #cfe3ff;
-    --lap-mint: #c8f0e6;
-    --lap-lime: #dcf3c8;
+    --lap-ground: #f3f4fc;
+    --lap-white: #ffffff;
+    --lap-ink: #1e2457;
+    --lap-accent: #3d4a9e;
+    --lap-accent-dark: #2d3880;
+    --lap-muted: #6a70a0;
+    --lap-border: #dfe2f3;
 
-    --lap-transition: .2s ease;
-    --lap-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 12%, transparent);
+    --lap-yellow: #ffd25a;
+    --lap-yellow-soft: #fff0ba;
+    --lap-blue: #e3e6ff;
+    --lap-green: #dcfce7;
+    --lap-pink: #ffd6e4;
+    --lap-lavender: #e0d7ff;
+
+    --lap-shadow: 0 10px 28px rgba(45, 56, 128, .08);
+    --lap-shadow-hover: 0 16px 34px rgba(45, 56, 128, .14);
 }
 
-/* ==========================================================
-   KARTU MENU LAPORAN
-   ========================================================== */
+.todo-page,
+.todo-page * {
+    box-sizing: border-box;
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.todo-page {
+    width: 100%;
+    min-width: 0;
+    color: var(--lap-ink);
+    padding-bottom: 48px;
+}
+
+/* ---------- Animasi umum ---------- */
+
+@keyframes lap-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lap-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes lap-pop {
+    0% {
+        opacity: 0;
+        transform: scale(.94);
+    }
+    70% {
+        transform: scale(1.015);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes lap-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(61, 74, 158, .22);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(61, 74, 158, 0);
+    }
+}
+
+/* ---------- Judul halaman ---------- */
+
+.todo-page h1,
+.todo-page h2,
+.todo-page h3,
+.todo-page h4 {
+    color: var(--lap-ink);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+}
+
+.todo-page h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+}
+
+.todo-page h2 {
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.todo-page h3 {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.todo-page p {
+    color: var(--lap-muted);
+}
+
+/* ---------- Kartu utama laporan ---------- */
 
 .lap-cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .lap-card {
     position: relative;
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     gap: 10px;
-    align-content: start;
-
-    padding: 32px;
-
-    border: 1px solid var(--border);
-    border-radius: 28px;
-
-    background: #fff;
-    color: var(--ink);
-    text-decoration: none;
-
+    min-width: 0;
+    min-height: 155px;
     overflow: hidden;
-
+    padding: 25px;
+    border: 1px solid var(--lap-border);
+    border-radius: 26px;
+    background: var(--lap-white);
+    box-shadow: 0 3px 12px rgba(45, 56, 128, .035);
     transition:
-        transform var(--lap-transition),
-        border-color var(--lap-transition),
-        box-shadow var(--lap-transition),
-        background-color var(--lap-transition);
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+    animation: lap-fade-up .55s ease both;
+}
+
+.lap-card:nth-child(2) {
+    animation-delay: .08s;
+}
+
+.lap-card:nth-child(3) {
+    animation-delay: .16s;
 }
 
 .lap-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: var(--lap-shadow);
+    transform: translateY(-5px);
+    box-shadow: var(--lap-shadow-hover);
+    border-color: rgba(61, 74, 158, .25);
 }
 
-.lap-card:active {
-    transform: translateY(-1px);
-}
-
-.lap-card:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
-}
-
-/* Ikon kartu */
-
-.lap-card::before {
+.lap-card::after {
     content: "";
-
-    display: block;
-
-    width: 64px;
-    height: 64px;
-
-    margin-bottom: 10px;
-
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -45px;
+    bottom: -55px;
     border-radius: 50%;
-
-    background-color: var(--lap-yellow);
-
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d503c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7'/%3E%3C/svg%3E");
-
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 30px;
-
-    transition: transform var(--lap-transition);
+    background: rgba(255, 255, 255, .35);
+    pointer-events: none;
+    transition: transform .3s ease;
 }
 
-.lap-card:nth-child(2)::before {
-    background-color: var(--lap-blue);
+.lap-card:hover::after {
+    transform: scale(1.25);
 }
 
-.lap-card:nth-child(3)::before {
-    background-color: var(--lap-mint);
+.lap-card:nth-child(1) {
+    background: #e3e6ff;
+    border-color: #d1d6ff;
 }
 
-.lap-card:nth-child(4)::before {
-    background-color: var(--lap-lime);
+.lap-card:nth-child(2) {
+    background: #dcfce7;
+    border-color: #bce8cb;
 }
 
-/* Animasi ikon */
-
-.lap-card:hover::before {
-    transform: rotate(-6deg) scale(1.08);
+.lap-card:nth-child(3) {
+    background: #fff0ba;
+    border-color: #f5dfa0;
 }
 
-/* Judul kartu */
-
-.lap-card h2 {
-    margin: 0;
-
-    color: var(--accent);
-
-    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
-    font-size: 1.5rem;
+.lap-card .lap-label,
+.lap-card .stat-label {
+    color: var(--lap-ink);
+    font-size: 14px;
     font-weight: 700;
-
-    letter-spacing: -0.02em;
-
-    transition: color var(--lap-transition);
 }
 
-.lap-card:hover h2 {
-    color: var(--accent-dark);
-}
-
-/* Deskripsi */
-
-.lap-card p {
-    margin: 0 0 12px;
-
-    color: var(--muted);
-    line-height: 1.65;
-}
-
-/* Tombol kartu */
-
-.lap-card .todo-btn {
-    justify-self: start;
-
-    min-height: 44px;
-    padding: 0 24px;
-
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-
-    background: var(--accent);
-    color: #fff;
-
+.lap-card strong,
+.lap-card .lap-value {
+    position: relative;
+    z-index: 1;
+    color: var(--lap-accent);
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
     font-weight: 700;
-    text-decoration: none;
-
-    transition:
-        transform var(--lap-transition),
-        background-color var(--lap-transition),
-        border-color var(--lap-transition),
-        box-shadow var(--lap-transition);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
-.lap-card .todo-btn:hover {
-    transform: translateY(-2px);
-
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-
-    box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 20%, transparent);
+.lap-card:nth-child(2) strong,
+.lap-card:nth-child(2) .lap-value {
+    color: #166534;
 }
 
-/* ==========================================================
-   RINGKASAN STATISTIK
-   ========================================================== */
+.lap-card:nth-child(3) strong,
+.lap-card:nth-child(3) .lap-value {
+    color: #926300;
+}
+
+.lap-card small {
+    color: var(--lap-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ---------- Ringkasan statistik ---------- */
 
 .lap-summary {
     display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     margin-bottom: 24px;
 }
 
 .lap-stat {
-    padding: 20px 22px;
-
-    border: 1px solid transparent;
-    border-radius: 22px;
-
-    background: var(--lap-yellow);
-    color: #4a3200;
-
-    transition:
-        transform var(--lap-transition),
-        box-shadow var(--lap-transition);
+    min-width: 0;
+    padding: 22px 24px;
+    border: 1px solid var(--lap-border);
+    border-radius: 24px;
+    background: var(--lap-white);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: lap-fade-up .5s ease both;
 }
 
 .lap-stat:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     box-shadow: var(--lap-shadow);
 }
 
-.lap-stat span {
-    display: block;
+.lap-stat:nth-child(1) {
+    background: var(--lap-blue);
+    border-color: #d1d6ff;
+}
 
-    font-size: .85rem;
+.lap-stat:nth-child(2) {
+    background: var(--lap-green);
+    border-color: #bce8cb;
+}
+
+.lap-stat:nth-child(3) {
+    background: var(--lap-yellow-soft);
+    border-color: #f5dfa0;
+}
+
+.lap-stat span,
+.lap-stat .label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--lap-ink);
+    font-size: 13px;
     font-weight: 700;
 }
 
 .lap-stat strong {
     display: block;
-
-    margin-top: 6px;
-
-    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
-    font-size: 2rem;
+    color: var(--lap-accent);
+    font-family: "Fredoka", sans-serif;
+    font-size: 30px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
-/* Warna statistik */
+.lap-stat small {
+    display: block;
+    margin-top: 8px;
+    color: var(--lap-muted);
+    font-size: 12px;
+}
 
-.lap-stat:first-child {
-    background: var(--lap-deep);
+/* ---------- Panel / tabel laporan ---------- */
+
+.todo-page .card,
+.todo-page .lap-panel,
+.todo-page .lap-table-card,
+.todo-page .table-container {
+    min-width: 0;
+    border: 1px solid var(--lap-border);
+    border-radius: 25px;
+    background: var(--lap-white);
+    box-shadow: 0 3px 12px rgba(45, 56, 128, .035);
+}
+
+.todo-page .lap-panel,
+.todo-page .lap-table-card {
+    padding: 24px;
+    margin-bottom: 22px;
+    animation: lap-fade-up .55s ease both;
+}
+
+.todo-page table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--lap-ink);
+    font-size: 13px;
+}
+
+.todo-page thead th {
+    padding: 15px 16px;
+    background: #eef0fb;
+    color: var(--lap-accent-dark);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.todo-page thead th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.todo-page thead th:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.todo-page tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf0fa;
+    vertical-align: middle;
+}
+
+.todo-page tbody tr {
+    transition: background .2s ease;
+}
+
+.todo-page tbody tr:hover {
+    background: #f7f8ff;
+}
+
+.todo-page tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ---------- Form filter ---------- */
+
+.todo-page input,
+.todo-page select,
+.todo-page textarea {
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid #d9ddf2;
+    border-radius: 13px;
+    outline: none;
+    background: #fff;
+    color: var(--lap-ink);
+    font-size: 13px;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.todo-page input:focus,
+.todo-page select:focus,
+.todo-page textarea:focus {
+    border-color: var(--lap-accent);
+    box-shadow: 0 0 0 4px rgba(61, 74, 158, .11);
+}
+
+.todo-page input::placeholder,
+.todo-page textarea::placeholder {
+    color: #9ba1c2;
+}
+
+/* ---------- Tombol ---------- */
+
+.todo-page button,
+.todo-page .btn,
+.lap-export-btn,
+.lap-export a {
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.todo-page button:hover,
+.todo-page .btn:hover,
+.lap-export-btn:hover,
+.lap-export a:hover {
+    transform: translateY(-2px);
+}
+
+.todo-page button:active,
+.todo-page .btn:active,
+.lap-export-btn:active,
+.lap-export a:active {
+    transform: scale(.97);
+}
+
+.todo-page button:focus-visible,
+.todo-page a:focus-visible,
+.todo-page .btn:focus-visible {
+    outline: 2px solid var(--lap-accent);
+    outline-offset: 3px;
+}
+
+/* Tombol utama */
+
+.todo-page .btn-primary,
+.todo-page button[type="submit"] {
+    border: 0;
+    border-radius: 999px;
+    background: var(--lap-accent);
     color: #fff;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.lap-stat:nth-child(2) {
-    background: var(--lap-blue);
-    color: #1a44b8;
+.todo-page .btn-primary:hover,
+.todo-page button[type="submit"]:hover {
+    background: var(--lap-accent-dark);
+    box-shadow: 0 7px 16px rgba(61, 74, 158, .2);
 }
 
-.lap-stat:nth-child(3) {
-    background: var(--lap-mint);
-    color: #0b5f50;
-}
-
-.lap-stat:nth-child(4) {
-    background: var(--lap-lime);
-    color: #1c6b37;
-}
-
-.lap-stat:nth-child(5) {
-    background: #fde6ec;
-    color: #9f1d45;
-}
-
-.lap-stat:nth-child(6) {
-    background: #eeeef4;
-    color: #4b4b63;
-}
-
-.lap-stat:nth-child(7) {
-    background: #ffeadb;
-    color: #8f3d0c;
-}
-
-/* ==========================================================
-   TOMBOL EXPORT PDF DAN CSV
-   ========================================================== */
+/* ---------- Tombol Export ---------- */
 
 .lap-export {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-
     gap: 10px;
-
-    margin: 0 0 20px;
-    padding: 14px 18px;
-
-    border: 1px solid var(--border);
-    border-radius: 22px;
-
-    background: #fff;
-
-    transition:
-        border-color var(--lap-transition),
-        box-shadow var(--lap-transition);
 }
 
-.lap-export:hover {
-    border-color: var(--accent);
-    box-shadow: var(--lap-shadow);
-}
-
-.lap-export-label {
-    margin-right: 4px;
-
-    color: var(--muted);
-
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* Tombol export */
-
-.lap-export-btn {
+.lap-export-btn,
+.lap-export a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     gap: 8px;
-
     min-height: 42px;
-    padding: 0 20px;
-
+    padding: 11px 19px;
     border: 1px solid transparent;
     border-radius: 999px;
-
+    background: var(--lap-blue);
+    color: var(--lap-accent);
     font-size: 13px;
     font-weight: 700;
-
     text-decoration: none;
     cursor: pointer;
-
-    transition:
-        transform var(--lap-transition),
-        background-color var(--lap-transition),
-        color var(--lap-transition),
-        border-color var(--lap-transition),
-        box-shadow var(--lap-transition);
 }
 
-/* Ikon download */
-
-.lap-export-btn::before {
-    content: "";
-
-    width: 16px;
-    height: 16px;
-
-    flex-shrink: 0;
-
-    background: currentColor;
-
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 21h16'/%3E%3C/svg%3E") center / contain no-repeat;
-
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 21h16'/%3E%3C/svg%3E") center / contain no-repeat;
+.lap-export-btn:hover,
+.lap-export a:hover {
+    background: var(--lap-accent);
+    color: #fff;
+    box-shadow: 0 7px 16px rgba(61, 74, 158, .18);
 }
 
-.lap-export-csv {
-    background: #e3e6ff;
-    color: #2d3880;
+.lap-export .btn-pdf,
+.lap-export a[href*="pdf"] {
+    background: #ffe0ec;
+    color: #9d174d;
 }
 
-.lap-export-excel {
-    background: #fff1c2;
-    color: #7a5200;
-}
-
-/* Hover export */
-
-.lap-export-btn:hover {
-    transform: translateY(-3px);
-
-    box-shadow: 0 8px 16px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
-.lap-export-csv:hover {
-    background: var(--accent);
+.lap-export .btn-pdf:hover,
+.lap-export a[href*="pdf"]:hover {
+    background: #c2255c;
     color: #fff;
 }
 
-.lap-export-excel:hover {
-    background: var(--lap-yellow);
-    color: #4a3200;
+.lap-export .btn-csv,
+.lap-export a[href*="csv"] {
+    background: var(--lap-green);
+    color: #166534;
 }
 
-.lap-export-btn:active {
-    transform: translateY(-1px);
+.lap-export .btn-csv:hover,
+.lap-export a[href*="csv"]:hover {
+    background: #166534;
+    color: #fff;
 }
 
-.lap-export-btn:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
+/* ---------- Badge status ---------- */
+
+.todo-page .badge,
+.todo-page .status-badge,
+.todo-page .lap-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #eef0fb;
+    color: var(--lap-accent);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* ==========================================================
-   ANIMASI KOMPONEN LAPORAN
-   ========================================================== */
-
-/* Transisi untuk tombol di halaman laporan */
-
-.todo-page .todo-header-actions .todo-btn {
-    transition:
-        transform var(--lap-transition),
-        box-shadow var(--lap-transition),
-        background-color var(--lap-transition),
-        border-color var(--lap-transition);
+.todo-page .badge-success,
+.todo-page .status-success {
+    background: var(--lap-green);
+    color: #166534;
 }
 
-.todo-page .todo-header-actions .todo-btn:hover {
+.todo-page .badge-warning,
+.todo-page .status-warning {
+    background: var(--lap-yellow-soft);
+    color: #926300;
+}
+
+.todo-page .badge-danger,
+.todo-page .status-danger {
+    background: #ffe0ec;
+    color: #9d174d;
+}
+
+/* ---------- Pagination ---------- */
+
+.todo-page nav[role="navigation"] {
+    margin-top: 22px;
+}
+
+.todo-page nav[role="navigation"] a,
+.todo-page nav[role="navigation"] span[aria-current="page"] span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    margin: 2px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 11px;
+    background: #eef0fb;
+    color: var(--lap-accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.todo-page nav[role="navigation"] a:hover {
+    background: var(--lap-accent);
+    color: #fff;
     transform: translateY(-2px);
 }
 
-.todo-page .todo-filter-actions .todo-btn {
-    transition:
-        transform var(--lap-transition),
-        box-shadow var(--lap-transition),
-        background-color var(--lap-transition);
+.todo-page nav[role="navigation"] span[aria-current="page"] span {
+    background: var(--lap-accent);
+    color: #fff;
 }
 
-.todo-page .todo-filter-actions .todo-btn:hover {
-    transform: translateY(-2px);
+/* ---------- Empty state ---------- */
+
+.todo-page .lap-empty,
+.todo-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 35px 20px;
+    border: 1px dashed #d9ddf2;
+    border-radius: 18px;
+    background: #f8f9ff;
+    text-align: center;
+    animation: lap-fade-in .5s ease both;
 }
 
-/* ==========================================================
-   RESPONSIVE TABLET DAN MOBILE
-   ========================================================== */
+.todo-page .lap-empty h3,
+.todo-page .empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--lap-accent);
+}
+
+.todo-page .lap-empty p,
+.todo-page .empty-state p {
+    margin: 0;
+    color: var(--lap-muted);
+    font-size: 13px;
+}
+
+/* ---------- Grafik ---------- */
+
+.todo-page .lap-chart,
+.todo-page .chart-container {
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--lap-border);
+    border-radius: 24px;
+    background: #fff;
+}
+
+.todo-page .lap-chart canvas,
+.todo-page .chart-container canvas {
+    max-width: 100%;
+}
+
+/* ---------- Hover dan animasi elemen ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .todo-page .lap-card,
+    .todo-page .lap-stat,
+    .todo-page .lap-panel,
+    .todo-page .lap-table-card {
+        will-change: transform;
+    }
+
+    .todo-page .lap-export a,
+    .todo-page .lap-export-btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .todo-page .lap-export a::after,
+    .todo-page .lap-export-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 70%;
+        height: 100%;
+        transform: skewX(-20deg);
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+        );
+        transition: left .5s ease;
+        pointer-events: none;
+    }
+
+    .todo-page .lap-export a:hover::after,
+    .todo-page .lap-export-btn:hover::after {
+        left: 140%;
+    }
+}
+
+/* ---------- Responsive tablet ---------- */
 
 @media (max-width: 900px) {
-    .lap-summary {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .lap-stat strong {
-        font-size: 1.8rem;
-    }
-}
-
-@media (max-width: 640px) {
-
-    .lap-cards {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .lap-card {
-        padding: 24px;
-        border-radius: 22px;
-    }
-
-    .lap-card .todo-btn {
-        width: 100%;
-        justify-self: stretch;
-    }
-
+    .lap-cards,
     .lap-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
     }
 
-    .lap-stat {
-        padding: 16px 18px;
-        border-radius: 18px;
+    .lap-card:last-child,
+    .lap-stat:last-child {
+        grid-column: 1 / -1;
     }
 
-    .lap-stat strong {
-        font-size: 1.6rem;
+    .todo-page .lap-panel,
+    .todo-page .lap-table-card {
+        padding: 20px;
     }
 
     .lap-export {
-        padding: 14px;
-        border-radius: 20px;
-    }
-
-    .lap-export-label {
-        flex: 0 0 100%;
-    }
-
-    .lap-export-btn {
-        flex: 1;
-        min-width: 110px;
+        width: 100%;
     }
 }
 
-/* ==========================================================
-   AKSESIBILITAS
-   ========================================================== */
+/* ---------- Responsive HP ---------- */
+
+@media (max-width: 640px) {
+    .todo-page {
+        padding-bottom: 28px;
+    }
+
+    .todo-page h1 {
+        font-size: 30px;
+    }
+
+    .todo-page h2 {
+        font-size: 22px;
+    }
+
+    .lap-cards,
+    .lap-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .lap-card:last-child,
+    .lap-stat:last-child {
+        grid-column: auto;
+    }
+
+    .lap-card {
+        min-height: 125px;
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    .lap-stat {
+        padding: 19px;
+        border-radius: 20px;
+    }
+
+    .lap-stat strong {
+        font-size: 27px;
+    }
+
+    .todo-page .lap-panel,
+    .todo-page .lap-table-card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .lap-export {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .lap-export a,
+    .lap-export-btn {
+        width: 100%;
+    }
+
+    .todo-page .table-container {
+        overflow-x: auto;
+    }
+
+    .todo-page table {
+        min-width: 650px;
+    }
+
+    .todo-page input,
+    .todo-page select {
+        width: 100%;
+    }
+}
+
+/* ---------- Aksesibilitas ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .lap-card,
-    .lap-card::before,
-    .lap-card h2,
-    .lap-stat,
-    .lap-export,
-    .lap-export-btn,
-    .lap-card .todo-btn,
-    .todo-page .todo-header-actions .todo-btn,
-    .todo-page .todo-filter-actions .todo-btn {
-        transition: none !important;
+    .todo-page *,
+    .todo-page *::before,
+    .todo-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
+}
 
-    .lap-card:hover,
-    .lap-stat:hover,
-    .lap-export-btn:hover {
-        transform: none;
-    }
+/* ---------- Fix kartu laporan (kartu = link) ---------- */
+
+.todo-page a.lap-card,
+.todo-page a.lap-card:hover,
+.todo-page a.lap-card * {
+    text-decoration: none;
+}
+
+.todo-page a.lap-card {
+    color: var(--lap-ink);
+}
+
+/* isi kartu di atas lingkaran dekoratif */
+.todo-page .lap-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.todo-page .lap-card h2,
+.todo-page .lap-card h3 {
+    margin: 0;
+    color: var(--lap-ink);
+}
+
+.todo-page .lap-card p {
+    margin: 0;
+    color: var(--lap-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* tombol "Buka laporan" */
+.todo-page .lap-card .lap-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: var(--lap-accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s ease, box-shadow .2s ease;
+}
+
+.todo-page a.lap-card:hover .lap-card-btn {
+    background: var(--lap-accent-dark);
+    box-shadow: 0 7px 16px rgba(61, 74, 158, .2);
 }
