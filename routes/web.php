@@ -17,6 +17,7 @@ use App\Http\Controllers\CatApiController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\WorkerRatingController;
 
 
 Route::redirect('/', '/login');
@@ -135,4 +136,10 @@ Route::get('/todo/{ticket}', [TodoController::class, 'show'])
     ->name('todo.show');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+// Rating pekerja
+Route::middleware(['auth', 'role:pekerja'])->group(function () {
+    Route::get('/pekerja/ratings', [WorkerRatingController::class, 'index'])
+        ->name('pekerja.ratings.index');
 });

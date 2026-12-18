@@ -52,6 +52,13 @@
             </a>
         @endif
 
+        @if (auth()->user()->hasRole('pekerja'))
+            <a href="{{ route('pekerja.ratings.index') }}"
+               @if (request()->routeIs('pekerja.ratings.*')) aria-current="page" @endif>
+                Rating Saya
+            </a>
+        @endif
+
          @if (!auth()->user()->hasRole('admin'))
             <a href="{{ route('article') }}"
             @if (request()->routeIs('article')) aria-current="page" @endif>
