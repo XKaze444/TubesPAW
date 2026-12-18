@@ -154,3 +154,4 @@ Route::middleware(['auth', 'role:pekerja'])->group(function () {
 });
 
 Route::get('/laporan/tiket/export/csv',   [ReportController::class, 'tiketCsv'])->name('laporan.export.csv');
+Route::get('/laporan/transaksi/export/csv', [ReportController::class, 'transaksiCsv'])->name('laporan.transaksi.csv');
