@@ -8,6 +8,8 @@ use App\Models\Ticket;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use App\Models\Review;
+use App\Models\User;
 
 class ReportController extends Controller
 {
@@ -90,6 +92,112 @@ class ReportController extends Controller
         ])->setPaper('a4', 'landscape');
 
         return $pdf->download('laporan-tiket-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.pdf');
+    }
+
+        // ---------- Laporan kinerja pekerja ----------
+
+    public function kinerja(Request $request)
+    {
+        [$dari, $sampai] = $this->range($request);
+
+        if ($dari->gt($sampai)) {
+            return back()->withErrors([
+                'sampai' => 'Tanggal sampai tidak boleh sebelum tanggal dari.',
+            ])->withInput();
+        }
+
+        return view('laporan.kinerja', array_merge(
+            $this->kinerjaData($dari, $sampai),
+            [
+                'dari' => $dari,
+                'sampai' => $sampai,
+            ]
+        ));
+    }
+
+    private function kinerjaData(Carbon $dari, Carbon $sampai): array
+    {
+        // Ambil semua pengguna dengan role pekerja
+        $workers = User::role('pekerja')
+            ->orderBy('name')
+            ->get(['id', 'name']);
+
+        // Hitung tiket selesai setiap pekerja
+        $completedTickets = Ticket::query()
+            ->whereIn('worker_id', $workers->pluck('id'))
+            ->where('status', TicketStatus::Selesai->value)
+            ->whereBetween('completed_at', [$dari, $sampai])
+            ->selectRaw('worker_id, COUNT(*) as total')
+            ->groupBy('worker_id')
+            ->pluck('total', 'worker_id');
+
+        // Hitung ulasan setiap pekerja
+        $reviewStats = Review::query()
+            ->whereIn('worker_id', $workers->pluck('id'))
+            ->whereBetween('created_at', [$dari, $sampai])
+            ->selectRaw('
+                worker_id,
+                COUNT(*) as total_reviews,
+                SUM(rating) as total_rating,
+                AVG(rating) as average_rating
+            ')
+            ->groupBy('worker_id')
+            ->get()
+            ->keyBy('worker_id');
+
+        // Gabungkan data pekerja, tiket, dan rating
+        $performances = $workers->map(function ($worker) use (
+            $completedTickets,
+            $reviewStats
+        ) {
+            $review = $reviewStats->get($worker->id);
+
+            return [
+                'id' => $worker->id,
+                'name' => $worker->name,
+
+                'completed_tickets' => (int) (
+                    $completedTickets->get($worker->id, 0)
+                ),
+
+                'total_reviews' => (int) (
+                    $review?->total_reviews ?? 0
+                ),
+
+                'total_rating' => (int) (
+                    $review?->total_rating ?? 0
+                ),
+
+                'average_rating' => $review
+                    ? round((float) $review->average_rating, 2)
+                    : null,
+            ];
+        });
+
+        // Urutkan berdasarkan rating tertinggi
+        $performances = $performances
+            ->sortByDesc(fn ($worker) => $worker['average_rating'] ?? -1)
+            ->values();
+
+        $totalReviews = $performances->sum('total_reviews');
+
+        $summary = [
+            'total_workers' => $workers->count(),
+
+            'completed_tickets' => $performances
+                ->sum('completed_tickets'),
+
+            'total_reviews' => $totalReviews,
+
+            'average_rating' => $totalReviews > 0
+                ? round(
+                    $performances->sum('total_rating') / $totalReviews,
+                    2
+                )
+                : null,
+        ];
+
+        return compact('performances', 'summary');
     }
 
     // ---------- Helper ----------
