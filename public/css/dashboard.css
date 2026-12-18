@@ -1014,3 +1014,377 @@ body:has(.dashboard-page) { background: #f3f4fc; }
         width: 100%;
     }
 }
+
+/* =========================================
+   STATISTIK PENDAPATAN DASHBOARD ADMIN
+   ========================================= */
+
+.dr-section,
+.dr-section * {
+    box-sizing: border-box;
+}
+
+.dr-section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Periode */
+
+.dr-period {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #e3e6f8;
+    color: #3d4a9e;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Ringkasan Pendapatan */
+
+.dr-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dr-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 155px;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid transparent;
+}
+
+.dr-purple {
+    background: #e3e6ff;
+    border-color: #d1d6ff;
+    color: #3d4a9e;
+}
+
+.dr-green {
+    background: #dcfce7;
+    border-color: #bce8cb;
+    color: #166534;
+}
+
+.dr-yellow {
+    background: #fff0ba;
+    border-color: #f5dfa0;
+    color: #926300;
+}
+
+.dr-stat-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-page .dr-stat-value {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(22px, 2.5vw, 34px);
+    line-height: 1.2;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.dr-stat small {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Card Grafik */
+
+.dr-chart-card {
+    width: 100%;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--dashboard-border, #d9ddf2);
+    border-radius: 24px;
+    background: #ffffff;
+}
+
+.dr-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-page .dr-chart-header h3 {
+    margin: 0 0 6px;
+    color: #1e2457;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.dr-chart-header p {
+    margin: 0;
+    color: #6a70a0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Tombol Lihat Laporan */
+
+.dr-report-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #e3e6f8;
+    color: #3d4a9e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.dr-report-link:hover {
+    background: #3d4a9e;
+    color: #ffffff;
+}
+
+.dr-report-link:focus-visible {
+    outline: 2px solid #3d4a9e;
+    outline-offset: 3px;
+}
+
+/* Area Grafik */
+
+.dr-chart-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #c9cfea transparent;
+}
+
+.dr-chart {
+    width: 100%;
+    min-width: max(100%, calc(var(--points, 1) * 38px));
+}
+
+/* Area batang grafik */
+
+.dr-plot {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    height: 240px;
+    border-bottom: 1px solid #d9ddf2;
+
+    background: repeating-linear-gradient(
+        to top,
+        #e8eaf5 0,
+        #e8eaf5 1px,
+        transparent 1px,
+        transparent 25%
+    );
+}
+
+.dr-bar-column {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    padding: 0 5px;
+}
+
+.dr-bar-track {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+}
+
+.dr-bar {
+    position: relative;
+    width: min(100%, 48px);
+    background: linear-gradient(
+        180deg,
+        #8794de 0%,
+        #3d4a9e 100%
+    );
+    border-radius: 7px 7px 0 0;
+    transition: background .2s ease;
+}
+
+.dr-bar:hover {
+    background: #2d3880;
+}
+
+/* Garis Rata-rata */
+
+.dr-average-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--average, 0%);
+    z-index: 2;
+    border-top: 2px dashed #d49b20;
+    pointer-events: none;
+}
+
+/* Label Tanggal */
+
+.dr-chart-labels {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin-top: 12px;
+}
+
+.dr-chart-labels span {
+    min-width: 0;
+    color: #6a70a0;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Keterangan Grafik */
+
+.dr-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.dr-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6a70a0;
+}
+
+.dr-legend-bar {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: #3d4a9e;
+}
+
+.dr-legend-average {
+    display: inline-block;
+    width: 24px;
+    height: 0;
+    border-top: 2px dashed #d49b20;
+}
+
+/* Skala Grafik */
+
+.dr-chart-scale {
+    margin: 0 0 12px;
+    color: #6a70a0;
+    font-size: 12px;
+}
+
+/* Kondisi Belum Ada Transaksi */
+
+.dr-empty {
+    padding: 45px 20px;
+    border: 1px dashed #d9ddf2;
+    border-radius: 16px;
+    text-align: center;
+    background: #f8f9ff;
+}
+
+.dashboard-page .dr-empty h4 {
+    margin: 0 0 8px;
+    color: #3d4a9e;
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+}
+
+.dr-empty p {
+    margin: 0;
+    font-size: 13px;
+    color: #6a70a0;
+}
+
+/* Responsive Tablet */
+
+@media (max-width: 1200px) {
+    .dr-stat {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .dr-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dr-summary .dr-stat:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Responsive HP */
+
+@media (max-width: 600px) {
+    .dr-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .dr-stat {
+        min-height: 130px;
+        padding: 20px;
+    }
+
+    .dr-chart-card {
+        padding: 18px;
+    }
+
+    .dr-chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dr-report-link {
+        width: 100%;
+    }
+
+    .dr-plot {
+        height: 190px;
+    }
+
+    .dr-legend {
+        gap: 12px;
+        justify-content: flex-start;
+    }
+
+    .dr-section .dashboard-section-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dr-bar,
+    .dr-report-link {
+        transition: none;
+    }
+}

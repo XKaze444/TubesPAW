@@ -104,6 +104,10 @@
 
     @endhasrole
 
+    {{-- Statistik Pendapatan Admin --}}
+    @hasrole('admin')
+        @include('dashboard.revenue')
+    @endhasrole
 
     {{-- Statistik Pengguna --}}
     @unless ($isStaff)
