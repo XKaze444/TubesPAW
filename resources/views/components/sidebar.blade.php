@@ -39,8 +39,8 @@
                 Daftar Pengguna
             </a>
 
-            <a href="{{ route('kelola-penitipan.index') }}"
-   @if (request()->routeIs('kelola-penitipan.*')) aria-current="page" @endif>
+            <a href="{{ route('todo.index') }}"
+   @if (request()->routeIs('todo.*')) aria-current="page" @endif>
     Kelola Penitipan
 </a>
 
