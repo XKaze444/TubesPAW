@@ -68,19 +68,31 @@
                     
 
 <div class="groom-form-group boarding-full">
-    <label for="service_id">Jenis Kamar <span>*</span></label>
+    <label>Jenis Kamar <span>*</span></label>
 
-    <select name="service_id" id="service_id" required>
-        <option value="">Pilih jenis kamar</option>
-
+    <div class="room-picker">
         @foreach ($services as $service)
-            <option value="{{ $service->id }}"
-                @selected(old('service_id') == $service->id)>
-                {{ $service->name }}
-                (Rp {{ number_format($service->price, 0, ',', '.') }}/malam)
-            </option>
+            @php $left = $service->slotsLeft(); @endphp
+            <label class="room-option">
+                <input type="radio" name="service_id" value="{{ $service->id }}"
+                       @checked(old('service_id') == $service->id) required>
+                <span class="room-card">
+                    <span class="room-top">
+                        <span class="room-name">{{ $service->name }}</span>
+                        <span class="room-slot {{ $left === 0 ? 'is-full' : '' }}">
+                            @if ($left === null) Tersedia
+                            @elseif ($left === 0) Penuh hari ini
+                            @else Tersisa {{ $left }} slot
+                            @endif
+                        </span>
+                    </span>
+                    <span class="room-price">
+                        Rp {{ number_format($service->price, 0, ',', '.') }} / hari
+                    </span>
+                </span>
+            </label>
         @endforeach
-    </select>
+    </div>
 
     @error('service_id')
         <p class="groom-form-error">{{ $message }}</p>

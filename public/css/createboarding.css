@@ -168,3 +168,80 @@
         width: 110px;
     }
 }
+
+/* ---------- Pilihan kamar (tombol) ---------- */
+.room-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.room-picker .room-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    font-weight: inherit;
+}
+
+.room-picker .room-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.room-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 2px solid var(--field);
+    border-radius: 12px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.room-option:hover .room-card { border-color: var(--line); }
+
+.room-option input:checked + .room-card { border-color: var(--ink); }
+
+.room-option input:focus-visible + .room-card {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.room-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.room-name { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+
+.room-slot {
+    padding: 2px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--ground);
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.room-slot.is-full { color: var(--error); border-color: var(--error); }
+
+.room-price {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+@media (max-width: 420px) {
+    .room-picker { grid-template-columns: 1fr; }
+}

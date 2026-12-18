@@ -18,6 +18,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\WorkerRatingController;
+use App\Http\Controllers\BoardingRoomController;
 
 
 Route::redirect('/', '/login');
@@ -105,6 +106,11 @@ Route::middleware('role:admin')->group(function () {
         Route::get('kinerja', [ReportController::class, 'kinerja'])->name('kinerja');
         Route::get('kinerja/pdf', [ReportController::class, 'kinerjaPdf'])->name('kinerja.pdf');
     });
+
+    Route::resource('kelola-penitipan', BoardingRoomController::class)
+    ->except('show')
+    ->parameters(['kelola-penitipan' => 'room'])
+    ->names('kelola-penitipan');
 
     
 });
