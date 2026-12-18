@@ -1388,3 +1388,43 @@ body:has(.dashboard-page) { background: #f3f4fc; }
         transition: none;
     }
 }
+
+/* ---------- Fix: tiket Ditolak / Dibatalkan / Dieskalasi ---------- */
+
+.dashboard-ticket .dashboard-ticket-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Pill status keluar jalur nempel di kanan, tanpa margin aneh */
+.dashboard-ticket .ticket-rejected {
+    align-self: flex-end;
+    margin: 0;
+}
+
+/* Alasan penolakan: kotak kecil tepat di bawah pill */
+.dashboard-ticket .ticket-rejection-reason {
+    align-self: flex-end;
+    width: auto;
+    max-width: 320px;
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: #fff4f8;
+    color: #7a1f45;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* Tiket tanpa chip langkah tetap sejajar vertikal sama konten kiri */
+.dashboard-ticket:has(.ticket-rejected) { align-items: center; }
+
+@media (max-width: 1000px) {
+    .dashboard-ticket .dashboard-ticket-progress { align-items: flex-start; }
+    .dashboard-ticket .ticket-rejected,
+    .dashboard-ticket .ticket-rejection-reason { align-self: flex-start; max-width: none; }
+}
