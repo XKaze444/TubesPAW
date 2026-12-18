@@ -253,3 +253,18 @@
     .gs-grid { grid-template-columns: 1fr; gap: 10px; }
     .gs-full { grid-column: auto; }
 }
+
+.gs-assign { display: flex; flex-direction: column; gap: 10px; }
+
+.gs-assign select {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.gs-assign .gs-btn { align-self: flex-start; cursor: pointer; }
+
+.gs-escalated { color: var(--error) !important; font-weight: 700; }

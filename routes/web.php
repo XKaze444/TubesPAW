@@ -138,6 +138,7 @@ Route::middleware('role:admin')->group(function () {
     Route::get('/todo/{ticket}/edit', [TodoController::class, 'edit'])->name('todo.edit');
     Route::put('/todo/{ticket}', [TodoController::class, 'update'])->name('todo.update');
     Route::delete('/todo/{ticket}', [TodoController::class, 'destroy'])->name('todo.destroy');
+    Route::patch('/todo/{ticket}/assign', [TodoController::class, 'assign'])->name('todo.assign');
 });
 
 Route::get('/todo/{ticket}', [TodoController::class, 'show'])

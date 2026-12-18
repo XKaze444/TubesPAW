@@ -134,6 +134,48 @@ TicketNotifier::statusChanged($ticket->refresh(), $request->user());
             : "Tiket {$ticket->code} diambil, statusnya sekarang Sedang Dikerjakan.");
     }
 
+    public function assign(Request $request, Ticket $ticket)
+{
+    $data = $request->validate([
+        'worker_id' => ['required', 'integer'],
+    ], [
+        'worker_id.required' => 'Pilih pekerja dulu.',
+    ]);
+
+    $worker = User::role('pekerja')->findOrFail($data['worker_id']);
+
+    // Sama seperti take(): dijemput -> Diambil, antar sendiri -> Dikerjakan
+    $dijemput = $ticket->pickup_method === PickupMethod::Dijemput;
+
+    $attrs = [
+        'status'     => $dijemput ? self::DIAMBIL : self::DIKERJAKAN,
+        'worker_id'  => $worker->id,
+        'taken_at'   => now(),
+        'updated_at' => now(),
+    ];
+
+    if (! $dijemput) {
+        $attrs['started_at'] = now();
+    }
+
+    // Update bersyarat: gagal kalau tiket keburu diambil pekerja lain
+    $updated = Ticket::whereKey($ticket->id)
+        ->where('status', self::MENUNGGU)
+        ->whereNull('worker_id')
+        ->update($attrs);
+
+    if (! $updated) {
+        return back()->with('status', "Tiket {$ticket->code} sudah diambil atau statusnya berubah.");
+    }
+
+    $ticket->refresh();
+
+    TicketNotifier::statusChanged($ticket, $request->user()); // kabari pemilik tiket
+    TicketNotifier::assigned($ticket);                         // kabari pekerja
+
+    return back()->with('status', "Tiket {$ticket->code} ditugaskan ke {$worker->name}.");
+}
+
 
 public function edit(Ticket $ticket)
     {
@@ -267,14 +309,24 @@ if ($ticket->wasChanged('status')) {
 
 public function show(Ticket $ticket)
 {
-    $ticket->load([
-        'user',
-        'cat',
-        'service',
-        'worker',
-    ]);
+    $ticket->load(['user', 'cat', 'service', 'worker']);
 
-    return view('todo.show-groom', compact('ticket'));
+    $workers = collect();
+
+    if (auth()->user()->hasRole('admin')) {
+        $busy = Ticket::whereIn('status', [self::DIAMBIL, self::DIKERJAKAN])
+            ->whereNotNull('worker_id')
+            ->selectRaw('worker_id, count(*) as total')
+            ->groupBy('worker_id')
+            ->pluck('total', 'worker_id');
+
+        $workers = User::role('pekerja')->orderBy('name')->get(['id', 'name'])
+            ->each(fn ($w) => $w->active_tickets = $busy[$w->id] ?? 0)
+            ->sortBy('active_tickets')
+            ->values();
+    }
+
+    return view('todo.show-groom', compact('ticket', 'workers'));
 }
 
 public function updateStatus(Request $request, Ticket $ticket)

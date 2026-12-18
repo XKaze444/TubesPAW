@@ -29,7 +29,7 @@
                 'sampai' => $sampai->format('Y-m-d'),
             ]) }}"
             class="kp-btn kp-btn-primary">
-                Download PDF
+                Export PDF
             </a>
 
             <a href="{{ route('laporan.index') }}" class="kp-btn">

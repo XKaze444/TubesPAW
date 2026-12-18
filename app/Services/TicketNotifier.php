@@ -85,7 +85,29 @@ class TicketNotifier
             "Kamu dapat ulasan {$rating}/5 untuk tiket {$ticket->code}.",
         );
     }
+// Tiket menunggu terlalu lama -> admin
+public static function escalated(Ticket $ticket): void
+{
+    $minutes = max(1, (int) $ticket->created_at->diffInMinutes(now()));
 
+    self::send(
+        self::staff(['admin']),
+        $ticket,
+        'Tiket belum diambil',
+        "Sudah {$minutes} menit, tiket {$ticket->code} belum diambil. Tugaskan pekerja sekarang.",
+    );
+}
+
+// Admin menugaskan pekerja -> pekerja yang dipilih
+public static function assigned(Ticket $ticket): void
+{
+    self::send(
+        [$ticket->worker],
+        $ticket,
+        'Kamu ditugaskan',
+        "Admin menugaskan tiket {$ticket->code} kepadamu.",
+    );
+}
     private static function staff(array $roles)
     {
         return User::role($roles)->get();

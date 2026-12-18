@@ -154,6 +154,44 @@
                     <strong>{{ $ticket->worker?->name ?? 'Belum ditugaskan' }}</strong>
                 </div>
 
+                @if (auth()->user()->hasRole('admin')
+        && $ticket->status === \App\Enums\TicketStatus::Menunggu
+        && ! $ticket->worker_id)
+
+    @if ($ticket->escalated_at)
+        <div class="gs-item gs-full">
+            <span class="gs-escalated">
+                Belum diambil sejak {{ $ticket->created_at->diffForHumans() }}
+            </span>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('todo.assign', $ticket) }}" class="gs-item gs-full gs-assign">
+        @csrf
+        @method('PATCH')
+
+        <span>Tugaskan Pekerja</span>
+
+        <select name="worker_id" required>
+            <option value="">Pilih pekerja</option>
+            @foreach ($workers as $w)
+                <option value="{{ $w->id }}" @selected(old('worker_id') == $w->id)>
+                    {{ $w->name }}
+                    — {{ $w->active_tickets ? $w->active_tickets . ' tiket aktif' : 'kosong' }}
+                </option>
+            @endforeach
+        </select>
+
+        @error('worker_id')
+            <p class="groom-form-error" style="color: var(--error); font-size: .8125rem; font-weight: 600;">
+                {{ $message }}
+            </p>
+        @enderror
+
+        <button type="submit" class="gs-btn">Tugaskan</button>
+    </form>
+@endif
+
                 <div class="gs-item gs-full">
                     <span>Waktu Tiket Dibuat</span>
                     <strong>{{ $ticket->created_at->format('d M Y, H:i') }}</strong>

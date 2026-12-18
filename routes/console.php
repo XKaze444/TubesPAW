@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('tickets:complete-boarding')->dailyAt('12:00');
+Schedule::command('tickets:escalate-unclaimed')->everyMinute()->withoutOverlapping();
