@@ -22,9 +22,21 @@
             </p>
         </div>
 
-        <a href="{{ route('laporan.index') }}" class="kp-btn">
-            Kembali
-        </a>
+        <div class="kp-header-actions">
+
+            <a href="{{ route('laporan.kinerja.pdf', [
+                'dari' => $dari->format('Y-m-d'),
+                'sampai' => $sampai->format('Y-m-d'),
+            ]) }}"
+            class="kp-btn kp-btn-primary">
+                Download PDF
+            </a>
+
+            <a href="{{ route('laporan.index') }}" class="kp-btn">
+                Kembali
+            </a>
+
+        </div>
     </div>
 
     {{-- Pesan error --}}

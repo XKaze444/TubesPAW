@@ -350,3 +350,22 @@
         padding: 18px;
     }
 }
+
+/* Header Actions */
+
+.kp-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .kp-header-actions {
+        width: 100%;
+    }
+
+    .kp-header-actions .kp-btn {
+        flex: 1;
+    }
+}

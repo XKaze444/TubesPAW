@@ -103,6 +103,7 @@ Route::middleware('role:admin')->group(function () {
         Route::get('tiket', [ReportController::class, 'tiket'])->name('tiket');
         Route::get('tiket/pdf', [ReportController::class, 'tiketPdf'])->name('tiket.pdf');
         Route::get('kinerja', [ReportController::class, 'kinerja'])->name('kinerja');
+        Route::get('kinerja/pdf', [ReportController::class, 'kinerjaPdf'])->name('kinerja.pdf');
     });
 
     

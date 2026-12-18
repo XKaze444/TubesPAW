@@ -115,6 +115,34 @@ class ReportController extends Controller
         ));
     }
 
+    public function kinerjaPdf(Request $request)
+{
+    [$dari, $sampai] = $this->range($request);
+
+    if ($dari->gt($sampai)) {
+        return back()->withErrors([
+            'sampai' => 'Tanggal sampai tidak boleh sebelum tanggal dari.',
+        ]);
+    }
+
+    $data = $this->kinerjaData($dari, $sampai);
+
+    $pdf = Pdf::loadView('laporan.pdf.kinerja', array_merge(
+        $data,
+        [
+            'dari' => $dari,
+            'sampai' => $sampai,
+            'generatedAt' => now(),
+        ]
+    ))->setPaper('a4', 'landscape');
+
+    return $pdf->download(
+        'laporan-kinerja-pekerja-' .
+        $dari->format('Ymd') . '-' .
+        $sampai->format('Ymd') . '.pdf'
+    );
+}
+
     private function kinerjaData(Carbon $dari, Carbon $sampai): array
     {
         // Ambil semua pengguna dengan role pekerja
