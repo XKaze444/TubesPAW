@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Enums\PaymentStatus;
 use App\Enums\TicketStatus;
 use App\Models\Review;
@@ -48,76 +47,14 @@ class ReportController extends Controller
         [$dari, $sampai] = $this->range($request);
 
         $pdf = Pdf::loadView('laporan.pdf.transaksi', [
-            'tickets'     => $this->transaksiBase($dari, $sampai)
-                ->with(['user', 'service'])
-                ->orderBy('paid_at')
-                ->get(),
+            'tickets'     => $this->transaksiBase($dari, $sampai)->with(['user', 'service'])->orderBy('paid_at')->get(),
             'summary'     => $this->transaksiSummary($dari, $sampai),
             'dari'        => $dari,
             'sampai'      => $sampai,
             'generatedAt' => now(),
         ])->setPaper('a4', 'landscape');
 
-        return $pdf->download(
-            'laporan-transaksi-' .
-            $dari->format('Ymd') . '-' .
-            $sampai->format('Ymd') . '.pdf'
-        );
-    }
-
-    // ---------- Export transaksi CSV ----------
-
-    public function transaksiCsv(Request $request): StreamedResponse
-    {
-        [$dari, $sampai] = $this->range($request);
-
-        $query = $this->transaksiBase($dari, $sampai)
-            ->with(['user', 'service'])
-            ->orderBy('paid_at');
-
-        $nama = 'laporan-transaksi-' .
-            $dari->format('Ymd') . '-' .
-            $sampai->format('Ymd') . '.csv';
-
-        return response()->streamDownload(function () use ($query) {
-            $out = fopen('php://output', 'w');
-
-            // BOM agar Excel membaca UTF-8 dengan benar
-            fwrite($out, "\xEF\xBB\xBF");
-
-            fputcsv($out, [
-                'Kode',
-                'Tanggal Bayar',
-                'Pemilik',
-                'Jenis',
-                'Layanan',
-                'Harga Layanan',
-                'Ongkir',
-                'Total',
-            ]);
-
-            $query->chunk(500, function ($rows) use ($out) {
-                foreach ($rows as $t) {
-                    $total = (int) ($t->total_price ?? 0);
-                    $ongkir = (int) ($t->pickup_fee ?? 0);
-
-                    fputcsv($out, [
-                        $t->code,
-                        optional($t->paid_at)->format('d/m/Y H:i'),
-                        $t->user->name ?? '-',
-                        $t->type->name ?? '-',
-                        $t->service->name ?? '-',
-                        $total - $ongkir,
-                        $ongkir,
-                        $total,
-                    ]);
-                }
-            });
-
-            fclose($out);
-        }, $nama, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        return $pdf->download('laporan-transaksi-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.pdf');
     }
 
     // ---------- Laporan tiket ----------
@@ -128,7 +65,7 @@ class ReportController extends Controller
         $status = TicketStatus::tryFrom((string) $request->query('status'));
 
         return view('laporan.tiket', [
-            'tickets' => $this->tiketBase($dari, $sampai)
+            'tickets'       => $this->tiketBase($dari, $sampai)
                 ->when($status, fn ($q, $v) => $q->where('status', $v->value))
                 ->with(['user', 'cat', 'service', 'worker'])
                 ->latest()
@@ -148,7 +85,7 @@ class ReportController extends Controller
         $status = TicketStatus::tryFrom((string) $request->query('status'));
 
         $pdf = Pdf::loadView('laporan.pdf.tiket', [
-            'tickets' => $this->tiketBase($dari, $sampai)
+            'tickets'     => $this->tiketBase($dari, $sampai)
                 ->when($status, fn ($q, $v) => $q->where('status', $v->value))
                 ->with(['user', 'cat', 'service', 'worker'])
                 ->latest()
@@ -160,29 +97,20 @@ class ReportController extends Controller
             'generatedAt' => now(),
         ])->setPaper('a4', 'landscape');
 
-        return $pdf->download(
-            'laporan-tiket-' .
-            $dari->format('Ymd') . '-' .
-            $sampai->format('Ymd') . '.pdf'
-        );
+        return $pdf->download('laporan-tiket-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.pdf');
     }
 
-    // ---------- Export tiket CSV ----------
+    // ---------- Export tiket: CSV ----------
 
     public function tiketCsv(Request $request): StreamedResponse
     {
         [$dari, $sampai] = $this->range($request);
         $query = $this->tiketRows($request, $dari, $sampai);
-
-        $nama = 'laporan-tiket-' .
-            $dari->format('Ymd') . '-' .
-            $sampai->format('Ymd') . '.csv';
+        $nama  = 'laporan-tiket-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.csv';
 
         return response()->streamDownload(function () use ($query) {
             $out = fopen('php://output', 'w');
-
-            fwrite($out, "\xEF\xBB\xBF");
-
+            fwrite($out, "\xEF\xBB\xBF"); // BOM biar Excel baca UTF-8 dengan benar
             fputcsv($out, self::TIKET_HEADINGS);
 
             $query->chunk(500, function ($rows) use ($out) {
@@ -192,11 +120,10 @@ class ReportController extends Controller
             });
 
             fclose($out);
-        }, $nama, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        }, $nama, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
+    // Satu baris data, kolomnya sama dengan tabel di halaman
     private function tiketRow($t): array
     {
         return [
@@ -213,6 +140,7 @@ class ReportController extends Controller
         ];
     }
 
+    // Query yang sama dengan halaman & PDF: periode + filter status
     private function tiketRows(Request $request, Carbon $dari, Carbon $sampai)
     {
         $status = TicketStatus::tryFrom((string) $request->query('status'));
@@ -347,13 +275,8 @@ class ReportController extends Controller
             'sampai.after_or_equal' => 'Tanggal sampai tidak boleh sebelum tanggal dari.',
         ]);
 
-        $dari = isset($data['dari'])
-            ? Carbon::parse($data['dari'])->startOfDay()
-            : now()->startOfMonth();
-
-        $sampai = isset($data['sampai'])
-            ? Carbon::parse($data['sampai'])->endOfDay()
-            : now()->endOfDay();
+        $dari   = isset($data['dari']) ? Carbon::parse($data['dari'])->startOfDay() : now()->startOfMonth();
+        $sampai = isset($data['sampai']) ? Carbon::parse($data['sampai'])->endOfDay() : now()->endOfDay();
 
         return [$dari, $sampai];
     }
@@ -370,21 +293,18 @@ class ReportController extends Controller
     {
         return $this->transaksiBase($dari, $sampai)
             ->toBase()
-            ->selectRaw("
-                COUNT(*) as jumlah,
+            ->selectRaw("COUNT(*) as jumlah,
                 COALESCE(SUM(total_price), 0) as total,
                 COALESCE(SUM(pickup_fee), 0) as ongkir,
                 COALESCE(SUM(CASE WHEN type = 'grooming' THEN total_price ELSE 0 END), 0) as grooming,
-                COALESCE(SUM(CASE WHEN type = 'penitipan' THEN total_price ELSE 0 END), 0) as penitipan
-            ")
+                COALESCE(SUM(CASE WHEN type = 'penitipan' THEN total_price ELSE 0 END), 0) as penitipan")
             ->first();
     }
 
     // Laporan tiket dihitung dari tanggal tiket dibuat
     private function tiketBase(Carbon $dari, Carbon $sampai)
     {
-        return Ticket::query()
-            ->whereBetween('created_at', [$dari, $sampai]);
+        return Ticket::query()->whereBetween('created_at', [$dari, $sampai]);
     }
 
     private function tiketPerStatus(Carbon $dari, Carbon $sampai)
