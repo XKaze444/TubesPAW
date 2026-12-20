@@ -55,15 +55,7 @@
             </select>
         </label>
 
-        <label>
-            <span>Pembayaran</span>
-            <select name="pembayaran" class="todo-select">
-                <option value="">Semua</option>
-                @foreach (PaymentStatus::cases() as $opt)
-                    <option value="{{ $opt->value }}" @selected($filters['pembayaran'] === $opt->value)>{{ $opt->label() }}</option>
-                @endforeach
-            </select>
-        </label>
+
 
         <label>
             <span>Urutkan</span>
