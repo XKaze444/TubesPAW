@@ -9,6 +9,7 @@ use App\Enums\TicketStatus;
 use App\Http\Requests\GroomingTicketRequest;
 use App\Models\Service;
 use App\Models\Ticket;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -19,17 +20,57 @@ use App\Services\TicketNotifier;
 
 class TicketController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         Gate::authorize('viewAny', Ticket::class);
 
-$tickets = Ticket::with(['cat', 'service', 'worker'])
-    ->where('user_id', auth()->id())
-    ->berjalan()
-    ->latest()
-    ->paginate(10);
+        // Tiket Ditolak dan Dibatalkan adanya di Riwayat, jadi tidak ada di pilihan status
+        $statusOptions = [
+            TicketStatus::Menunggu,
+            TicketStatus::Diambil,
+            TicketStatus::Dikerjakan,
+            TicketStatus::Selesai,
+            TicketStatus::Dieskalasi,
+        ];
 
-        return view('pengguna.tickets.index', compact('tickets'));
+        $status  = TicketStatus::tryFrom((string) $request->query('status'));
+        $status  = in_array($status, $statusOptions, true) ? $status : null;
+        $type    = ServiceType::tryFrom((string) $request->query('jenis'));
+        $payment = PaymentStatus::tryFrom((string) $request->query('pembayaran'));
+        $search  = trim((string) $request->query('search'));
+        $sort    = $request->query('urutkan') === 'terlama' ? 'terlama' : null; // kosong = terbaru
+
+        $tickets = Ticket::with(['cat', 'service', 'worker'])
+            ->where('user_id', auth()->id())
+            ->berjalan()
+            ->when($status, fn ($q, $v) => $q->where('status', $v->value))
+            ->when($type, fn ($q, $v) => $q->where('type', $v->value))
+            ->when($payment, fn ($q, $v) => $q->where('payment_status', $v->value))
+            ->when($search !== '', function ($q) use ($search) {
+                $like = '%' . $search . '%';
+
+                $q->where(function ($w) use ($like) {
+                    $w->where('code', 'like', $like)
+                      ->orWhereHas('cat', fn ($k) => $k->where('name', 'like', $like))
+                      ->orWhereHas('service', fn ($s) => $s->where('name', 'like', $like));
+                });
+            })
+            ->orderBy('created_at', $sort === 'terlama' ? 'asc' : 'desc')
+            ->orderBy('id', $sort === 'terlama' ? 'asc' : 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('pengguna.tickets.index', [
+            'tickets'       => $tickets,
+            'statusOptions' => $statusOptions,
+            'filters'       => [
+                'status'     => $status?->value,
+                'jenis'      => $type?->value,
+                'pembayaran' => $payment?->value,
+                'search'     => $search,
+                'urutkan'    => $sort,
+            ],
+        ]);
     }
 
     public function create()

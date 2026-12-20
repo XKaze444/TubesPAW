@@ -31,6 +31,11 @@ public function index(Request $request)
     $payment = PaymentStatus::tryFrom((string) $request->query('pembayaran'));
     $search  = trim((string) $request->query('search'));
 
+    // Urutan hanya untuk admin. Kosong = urutan bawaan (prioritas status)
+    $sort = $isAdmin && in_array($request->query('urutkan'), ['terbaru', 'terlama'], true)
+        ? $request->query('urutkan')
+        : null;
+
     // Filter pekerja: id pekerja, atau "none" untuk tiket yang belum punya pekerja
     $workers      = User::role('pekerja')->orderBy('name')->get(['id', 'name']);
     $pekerjaParam = (string) $request->query('pekerja');
@@ -63,14 +68,15 @@ public function index(Request $request)
                   ->orWhereHas('cat', fn ($k) => $k->where('name', 'like', $like));
             });
         })
-        // Yang perlu ditangani lebih dulu tampil di atas, lalu yang paling lama
-        ->orderByRaw("CASE status
+        // Bawaan: yang perlu ditangani lebih dulu tampil di atas, lalu yang paling lama
+        ->when($sort === null, fn ($q) => $q->orderByRaw("CASE status
             WHEN 'menunggu' THEN 1
             WHEN 'diambil' THEN 2
             WHEN 'dikerjakan' THEN 3
             WHEN 'dieskalasi' THEN 4
-            ELSE 5 END")
-        ->oldest()
+            ELSE 5 END"))
+        ->orderBy('created_at', $sort === 'terbaru' ? 'desc' : 'asc')
+        ->orderBy('id', $sort === 'terbaru' ? 'desc' : 'asc')
         ->paginate(10)
         ->withQueryString();
 
@@ -97,6 +103,7 @@ public function index(Request $request)
             'pembayaran' => $payment?->value,
             'pekerja'    => $pekerja,
             'search'     => $search,
+            'urutkan'    => $sort,
         ],
     ]);
 }

@@ -38,10 +38,10 @@
         <div class="notice" role="alert">{{ $errors->first() }}</div>
     @endif
 
-    <p class="todo-total">Total tiket yang ditemukan: <strong>{{ $tickets->total() }}</strong></p>
+    <p class="todo-total" id="todo-total" data-filter-region aria-live="polite">Total tiket yang ditemukan: <strong>{{ $tickets->total() }}</strong></p>
 
     {{-- FILTER --}}
-    <form method="GET" action="{{ route('todo.index') }}" class="todo-filter">
+    <form method="GET" action="{{ route('todo.index') }}" class="todo-filter" data-auto-filter autocomplete="off">
         <label>
             <span>Status</span>
             <select name="status" class="todo-select">
@@ -71,15 +71,7 @@
             </select>
         </label>
 
-        <label>
-            <span>Pembayaran</span>
-            <select name="pembayaran" class="todo-select">
-                <option value="">Semua</option>
-                @foreach (PaymentStatus::cases() as $opt)
-                    <option value="{{ $opt->value }}" @selected($filters['pembayaran'] === $opt->value)>{{ $opt->label() }}</option>
-                @endforeach
-            </select>
-        </label>
+
 
         <label>
             <span>Pekerja</span>
@@ -92,6 +84,17 @@
             </select>
         </label>
 
+        @role('admin')
+            <label>
+                <span>Urutkan</span>
+                <select name="urutkan" class="todo-select">
+                    <option value="">Prioritas status</option>
+                    <option value="terbaru" @selected($filters['urutkan'] === 'terbaru')>Terbaru</option>
+                    <option value="terlama" @selected($filters['urutkan'] === 'terlama')>Terlama</option>
+                </select>
+            </label>
+        @endrole
+
         <label class="todo-filter-search">
             <span>Cari tiket</span>
             <input type="text" name="search" value="{{ $filters['search'] }}"
@@ -99,14 +102,15 @@
         </label>
 
         <div class="todo-filter-actions">
-            <button type="submit" class="todo-btn todo-btn-primary">Filter</button>
-            @if (array_filter($filters))
-                <a href="{{ route('todo.index') }}" class="todo-btn">Reset</a>
-            @endif
+            {{-- Filter berjalan otomatis lewat js/auto-filter.js, tombol ini hanya cadangan tanpa JavaScript --}}
+            <noscript><button type="submit" class="todo-btn todo-btn-primary">Filter</button></noscript>
+            <a href="{{ route('todo.index') }}" class="todo-btn" data-filter-reset
+               @style(['display: none' => ! array_filter($filters)])>Reset</a>
         </div>
     </form>
 
     {{-- TABEL TIKET --}}
+    <div id="todo-results" data-filter-region>
     <div class="todo-table-wrap">
         <table class="todo-table">
             <thead>
@@ -190,6 +194,7 @@
     @if ($tickets->hasPages())
         <div class="todo-pagination">{{ $tickets->links('pagination.todo') }}</div>
     @endif
+    </div>
 
 </div>
 
@@ -206,3 +211,7 @@
     });
 </script>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/auto-filter.js') }}"></script>
+@endpush

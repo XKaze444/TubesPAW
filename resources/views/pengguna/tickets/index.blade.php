@@ -4,9 +4,11 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/wash.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/todo.css') }}">
     <link rel="stylesheet" href="{{ asset('css/creategroom.css') }}">
 @endpush
 @use('App\Enums\PaymentStatus')
+@use('App\Enums\ServiceType')
 @section('content')
 <div class="page groom-page">
 
@@ -31,7 +33,61 @@
         <div class="notice">{{ session('error') }}</div>
     @endif
 
-    <div class="groom-form-card groom-ticket-card">
+    {{-- FILTER --}}
+    <form method="GET" action="{{ route('pengguna.tickets.index') }}" class="todo-filter" data-auto-filter autocomplete="off">
+        <label>
+            <span>Status</span>
+            <select name="status" class="todo-select">
+                <option value="">Semua</option>
+                @foreach ($statusOptions as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['status'] === $opt->value)>{{ $opt->name }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label>
+            <span>Jenis</span>
+            <select name="jenis" class="todo-select">
+                <option value="">Semua</option>
+                @foreach (ServiceType::cases() as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['jenis'] === $opt->value)>{{ $opt->name }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label>
+            <span>Pembayaran</span>
+            <select name="pembayaran" class="todo-select">
+                <option value="">Semua</option>
+                @foreach (PaymentStatus::cases() as $opt)
+                    <option value="{{ $opt->value }}" @selected($filters['pembayaran'] === $opt->value)>{{ $opt->label() }}</option>
+                @endforeach
+            </select>
+        </label>
+
+        <label>
+            <span>Urutkan</span>
+            <select name="urutkan" class="todo-select">
+                <option value="">Terbaru</option>
+                <option value="terlama" @selected($filters['urutkan'] === 'terlama')>Terlama</option>
+            </select>
+        </label>
+
+        <label class="todo-filter-search">
+            <span>Cari tiket</span>
+            <input type="text" name="search" value="{{ $filters['search'] }}"
+                   class="todo-input" placeholder="Kode, nama kucing, atau layanan">
+        </label>
+
+        <div class="todo-filter-actions">
+            {{-- Filter berjalan otomatis lewat js/auto-filter.js, tombol ini hanya cadangan tanpa JavaScript --}}
+            <noscript><button type="submit" class="todo-btn todo-btn-primary">Filter</button></noscript>
+            <a href="{{ route('pengguna.tickets.index') }}" class="todo-btn" data-filter-reset
+               @style(['display: none' => ! array_filter($filters)])>Reset</a>
+        </div>
+    </form>
+
+    <div class="groom-form-card groom-ticket-card" id="ticket-results" data-filter-region>
         <div class="groom-ticket-heading">
             <h3>Daftar Tiket</h3>
             <span>{{ $tickets->total() }} tiket</span>
@@ -47,7 +103,6 @@
                         <th>Layanan</th>
                         <th>Status</th>
                         <th>Aksi</th>
-                        <th></th>
                     </tr>
                 </thead>
 
@@ -96,7 +151,7 @@
                     @empty
                         <tr>
                             <td colspan="6">
-                                <div class="groom-ticket-empty">Belum ada tiket yang berjalan.</div>
+                                <div class="groom-ticket-empty">{{ array_filter($filters) ? 'Tidak ada tiket yang cocok.' : 'Belum ada tiket yang berjalan.' }}</div>
                             </td>
                         </tr>
                     @endforelse
@@ -105,11 +160,15 @@
         </div>
 
         @if ($tickets->hasPages())
-            <div class="groom-pagination">
-                {{ $tickets->links() }}
+            <div class="groom-pagination todo-pagination">
+                {{ $tickets->links('pagination.todo') }}
             </div>
         @endif
     </div>
 
 </div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/auto-filter.js') }}"></script>
+@endpush
