@@ -648,3 +648,224 @@
 
 .todo-table tbody tr td { vertical-align: middle; }
 .todo-table tbody tr td.todo-code { color: var(--accent); }
+
+/* ========================================
+   DAFTAR TIKET: versi kreatif (tiket + stub)
+======================================== */
+
+/* ---------- Total tiket: chip kuning + ikon cakar ---------- */
+
+.todo-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 10px 20px 10px 14px;
+    border-radius: 999px;
+    background: #fff1c2;
+    color: #4a3200;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(224, 161, 0, .18);
+}
+
+.todo-total::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #ffd25a;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234a3200'%3E%3Ccircle cx='5' cy='11' r='2'/%3E%3Ccircle cx='9' cy='6' r='2'/%3E%3Ccircle cx='15' cy='6' r='2'/%3E%3Ccircle cx='19' cy='11' r='2'/%3E%3Cpath d='M12 11c-3 0-6 3.5-6 6 0 2 1.7 2.5 3 2.5 1 0 2-.5 3-.5s2 .5 3 .5c1.3 0 3-.5 3-2.5 0-2.5-3-6-6-6z'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+}
+
+/* ---------- Panel filter ---------- */
+
+.todo-filter {
+    padding: 22px 24px 24px;
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    background: linear-gradient(135deg, #fff 0%, #f3f4fc 100%);
+}
+
+.todo-filter::before {
+    content: "Saring tiket";
+    flex: 0 0 100%;
+    margin-bottom: 2px;
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ---------- Tabel jadi deretan tiket ---------- */
+
+.todo-table-wrap {
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding-bottom: 8px;
+}
+
+.todo-table-wrap .todo-table {
+    min-width: 980px;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    font-size: .9rem;
+}
+
+.todo-table-wrap .todo-table th {
+    padding: 4px 14px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.todo-table-wrap .todo-table tbody tr:nth-child(n) td {
+    padding: 18px 14px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    transition: background-color .2s, border-color .2s;
+}
+
+.todo-table-wrap .todo-table tbody tr:nth-child(n) td:last-child {
+    border-right: 1px solid var(--border);
+    border-radius: 0 24px 24px 0;
+}
+
+/* Hover: seluruh baris menyala lavender */
+.todo-table-wrap .todo-table tbody tr:hover td:not(:first-child) {
+    background: #f6f7ff;
+    border-color: var(--accent);
+}
+
+.todo-table-wrap .todo-table tbody tr:hover td:last-child { border-right-color: var(--accent); }
+
+.todo-table-wrap .todo-table tbody tr {
+    transition: transform .2s;
+}
+.todo-table-wrap .todo-table tbody tr:hover { transform: translateY(-2px); }
+
+/* ---------- Stub kode (kolom pertama) + garis warna status ---------- */
+
+.todo-table-wrap .todo-table tbody tr {
+    --bar: #8a8aa3; /* default */
+}
+.todo-table tbody tr:has(.todo-status-menunggu)   { --bar: #e0a100; }
+.todo-table tbody tr:has(.todo-status-diambil)    { --bar: #2f6bff; }
+.todo-table tbody tr:has(.todo-status-dikerjakan) { --bar: #14a58a; }
+.todo-table tbody tr:has(.todo-status-selesai)    { --bar: #2e9d54; }
+.todo-table tbody tr:has(.todo-status-ditolak)    { --bar: #ec5f95; }
+.todo-table tbody tr:has(.todo-status-dibatalkan) { --bar: #8a8aa3; }
+.todo-table tbody tr:has(.todo-status-dieskalasi) { --bar: #ff8a3d; }
+
+.todo-table-wrap .todo-table tbody tr:nth-child(n) td:first-child {
+    padding-left: 26px;
+    border-left: 1px solid var(--border);
+    border-right: 2px dashed #f1d98a;
+    border-radius: 24px 0 0 24px;
+    background:
+        radial-gradient(circle 9px at 100% 0, #fff 97%, transparent 100%),
+        radial-gradient(circle 9px at 100% 100%, #fff 97%, transparent 100%),
+        linear-gradient(90deg, #fff4cc, #fffaf0);
+    box-shadow: inset 7px 0 0 var(--bar);
+    white-space: nowrap;
+}
+
+.todo-table-wrap .todo-table td:first-child,
+.todo-table-wrap .todo-table td:first-child a {
+    color: var(--accent);
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: .98rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none;
+}
+
+/* ---------- Chip jenis ---------- */
+
+.todo-table-wrap .todo-tag {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #e3e6ff;
+    color: #2d3880;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+/* ---------- Chip status: warna lembut + titik ---------- */
+
+.todo-table-wrap .todo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: var(--st-bg, #eeeef4);
+    color: var(--st-fg, #4b4b63);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.todo-table-wrap .todo-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--st-dot, #8a8aa3);
+}
+
+.todo-status-menunggu   { --st-bg: #fff3c4; --st-fg: #7a5200; --st-dot: #e0a100; }
+.todo-status-diambil    { --st-bg: #e4edff; --st-fg: #1a44b8; --st-dot: #2f6bff; }
+.todo-status-dikerjakan { --st-bg: #dcf4ee; --st-fg: #0b5f50; --st-dot: #14a58a; }
+.todo-status-selesai    { --st-bg: #e1f4e6; --st-fg: #1c6b37; --st-dot: #2e9d54; }
+.todo-status-ditolak    { --st-bg: #ffe0ec; --st-fg: #9d174d; --st-dot: #ec5f95; }
+.todo-status-dibatalkan { --st-bg: #eeeef4; --st-fg: #4b4b63; --st-dot: #8a8aa3; }
+.todo-status-dieskalasi { --st-bg: #ffeadb; --st-fg: #8f3d0c; --st-dot: #ff8a3d; }
+
+/* Titik berdenyut buat tiket yang masih jalan */
+@media (prefers-reduced-motion: no-preference) {
+    .todo-status-menunggu::before,
+    .todo-status-dikerjakan::before { animation: tiket-denyut 1.6s ease-in-out infinite; }
+}
+
+@keyframes tiket-denyut {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--st-dot) 45%, transparent); }
+    50%      { box-shadow: 0 0 0 5px transparent; }
+}
+
+/* ---------- Tombol aksi ---------- */
+
+.todo-table-wrap .todo-actions-table .todo-btn { transition: transform .2s, background-color .2s, color .2s; }
+.todo-table-wrap .todo-actions-table .todo-btn:hover { transform: translateY(-2px); }
+
+/* ---------- Animasi: tiket muncul satu per satu ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .todo-table-wrap .todo-table tbody tr { animation: tiket-masuk .45s ease backwards; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(2) { animation-delay: .05s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(3) { animation-delay: .10s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(4) { animation-delay: .15s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(5) { animation-delay: .20s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(6) { animation-delay: .25s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(7) { animation-delay: .30s; }
+    .todo-table-wrap .todo-table tbody tr:nth-child(n+8) { animation-delay: .35s; }
+}
+
+@keyframes tiket-masuk {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 640px) {
+    .todo-filter { padding: 18px; border-radius: 24px; }
+    .todo-total { font-size: .9rem; }
+}
