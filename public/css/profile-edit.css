@@ -87,3 +87,15 @@
     .edit-actions { flex-direction: column-reverse; }
     .edit-actions .profile-btn { width: 100%; }
 }
+
+/* ---------- Pratinjau foto profil ---------- */
+
+.profile-photo-preview {
+    display: block;
+    width: 110px;
+    height: 110px;
+    margin: 4px 0 12px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--line, #cdd2ee);
+}
