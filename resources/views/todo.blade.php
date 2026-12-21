@@ -205,9 +205,20 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="11"><div class="todo-empty">Tidak ada tiket yang cocok.</div></td>
+                        <td colspan="11">
+                            <div class="todo-empty">
+                                <div style="font-size: 32px; margin-bottom: 10px;">🐾</div>
+                                <strong>Tiket tidak ditemukan</strong>
+                                <p style="margin: 8px 0 15px;">
+                                    Coba ubah kata kunci atau filter pencarian kamu.
+                                </p>
+                                <a href="{{ route('todo.index') }}" class="todo-btn todo-btn-primary">
+                                    Reset Filter
+                                </a>
+                            </div>
+                        </td>
                     </tr>
-                @endforelse
+            @endforelse
             </tbody>
         </table>
     </div>
