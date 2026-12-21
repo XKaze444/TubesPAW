@@ -577,3 +577,20 @@ input[aria-invalid="true"] {
     outline-offset: 2px;
     border-radius: 4px;
 }
+
+#password-match-message {
+    margin-top: 8px;
+    font-size: 0.875rem;
+}
+
+#password-match-message:empty {
+    display: none;
+}
+
+#password-match-message:not(:empty) {
+    color: #d64545;
+}
+
+#password-match-message:not(.error) {
+    color: #31936b;
+}

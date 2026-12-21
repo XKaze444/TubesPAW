@@ -112,6 +112,7 @@
             </svg>
         </button>
     </div>
+    <p id="password-match-message" class="error" aria-live="polite"></p>
 </div>
 
 
@@ -152,7 +153,29 @@ document.querySelectorAll('[data-toggle-password]').forEach((button) => {
 });
 </script>
 
+<script>
+const passwordInput = document.getElementById('password');
+const confirmInput = document.getElementById('password_confirmation');
+const matchMessage = document.getElementById('password-match-message');
 
+function checkPasswordMatch() {
+    if (!passwordInput.value || !confirmInput.value) {
+        matchMessage.textContent = '';
+        confirmInput.removeAttribute('aria-invalid');
+        return;
+    }
 
+    if (passwordInput.value !== confirmInput.value) {
+        matchMessage.textContent = 'Kata sandi tidak cocok.';
+        confirmInput.setAttribute('aria-invalid', 'true');
+    } else {
+        matchMessage.textContent = 'Kata sandi cocok.';
+        confirmInput.removeAttribute('aria-invalid');
+    }
+}
+
+passwordInput.addEventListener('input', checkPasswordMatch);
+confirmInput.addEventListener('input', checkPasswordMatch);
+</script>
 </body>
 </html>
