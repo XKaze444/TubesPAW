@@ -30,6 +30,14 @@ public function index(Request $request)
     $metode  = PickupMethod::tryFrom((string) $request->query('metode'));
     $payment = PaymentStatus::tryFrom((string) $request->query('pembayaran'));
     $search  = trim((string) $request->query('search'));
+    $tanggalMulai = $request->query('tanggal_mulai');
+    $tanggalMulai = $request->query('tanggal_mulai');
+    $tanggalAkhir = $request->query('tanggal_akhir');
+
+    $request->validate([
+        'tanggal_mulai' => ['nullable', 'date'],
+        'tanggal_akhir' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
+    ]);
 
     // Urutan hanya untuk admin. Kosong = urutan bawaan (prioritas status)
     $sort = $isAdmin && in_array($request->query('urutkan'), [
@@ -61,6 +69,12 @@ public function index(Request $request)
         ->when($type, fn ($q, $v) => $q->where('type', $v->value))
         ->when($metode, fn ($q, $v) => $q->where('pickup_method', $v->value))
         ->when($payment, fn ($q, $v) => $q->where('payment_status', $v->value))
+        ->when($tanggalMulai, fn ($q) =>
+            $q->whereDate('created_at', '>=', $tanggalMulai)
+        )
+        ->when($tanggalAkhir, fn ($q) =>
+            $q->whereDate('created_at', '<=', $tanggalAkhir)
+        )
         ->when($pekerja === 'none', fn ($q) => $q->whereNull('worker_id'))
         ->when($pekerja !== null && $pekerja !== 'none', fn ($q) => $q->where('worker_id', (int) $pekerja))
         ->when($search !== '', function ($q) use ($search) {
@@ -133,6 +147,8 @@ public function index(Request $request)
             'pekerja'    => $pekerja,
             'search'     => $search,
             'urutkan'    => $sort,
+            'tanggal_mulai' => $tanggalMulai,
+            'tanggal_akhir' => $tanggalAkhir,
         ],
     ]);
 }

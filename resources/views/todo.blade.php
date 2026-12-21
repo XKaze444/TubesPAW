@@ -102,10 +102,24 @@
             </label>
         @endrole
 
+        <label>
+            <span>Tanggal mulai</span>
+            <input type="date" name="tanggal_mulai"
+                value="{{ $filters['tanggal_mulai'] ?? '' }}"
+                class="todo-input">
+        </label>
+
+        <label>
+            <span>Tanggal akhir</span>
+            <input type="date" name="tanggal_akhir"
+                value="{{ $filters['tanggal_akhir'] ?? '' }}"
+                class="todo-input">
+        </label>
+
         <label class="todo-filter-search">
             <span>Cari tiket</span>
             <input type="text" name="search" value="{{ $filters['search'] }}"
-                   class="todo-input" placeholder="Kode, pemilik, atau nama kucing">
+                class="todo-input" placeholder="Kode, pemilik, atau nama kucing">
         </label>
 
         <div class="todo-filter-actions">
