@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Review;
-use App\Models\Service;
 use Illuminate\Http\Request;
 
 class WorkerRatingController extends Controller
@@ -14,7 +13,7 @@ class WorkerRatingController extends Controller
 
         $query = Review::where('worker_id', $workerId);
 
-        // Statistik rating
+        // Statistik rating keseluruhan
         $totalReviews = (clone $query)->count();
 
         $averageRating = round(
@@ -43,34 +42,45 @@ class WorkerRatingController extends Controller
 
         $fiveStarPercentage = $distribution[5]['percentage'];
 
-        // Opsi filter dan sorting untuk daftar ulasan
+        // Validasi filter
         $filters = $request->validate([
             'rating' => ['nullable', 'integer', 'between:1,5'],
-            'service_id' => ['nullable', 'integer', 'exists:services,id'],
+            'service_type' => ['nullable', 'in:grooming,penitipan'],
             'sort' => ['nullable', 'in:latest,oldest'],
         ]);
 
-        $reviewQuery = (clone $query)->with(['user', 'ticket.service']);
+        $reviewQuery = (clone $query)
+            ->with(['user', 'ticket.service']);
 
+        // Filter berdasarkan rating
         if (!empty($filters['rating'])) {
             $reviewQuery->where('rating', $filters['rating']);
         }
 
-        if (!empty($filters['service_id'])) {
+        // Filter berdasarkan jenis layanan
+        if (!empty($filters['service_type'])) {
             $reviewQuery->whereHas('ticket', function ($ticketQuery) use ($filters) {
-                $ticketQuery->where('service_id', $filters['service_id']);
+                $ticketQuery->where(
+                    'type',
+                    $filters['service_type']
+                );
             });
         }
 
+        // Sorting tanggal
         $sort = $filters['sort'] ?? 'latest';
 
         $reviews = $reviewQuery
-            ->orderBy('created_at', $sort === 'oldest' ? 'asc' : 'desc')
-            ->orderBy('id', $sort === 'oldest' ? 'asc' : 'desc')
+            ->orderBy(
+                'created_at',
+                $sort === 'oldest' ? 'asc' : 'desc'
+            )
+            ->orderBy(
+                'id',
+                $sort === 'oldest' ? 'asc' : 'desc'
+            )
             ->paginate(10)
             ->withQueryString();
-
-        $services = Service::query()->orderBy('name')->get(['id', 'name']);
 
         return view('pekerja.ratings.index', compact(
             'reviews',
@@ -78,7 +88,6 @@ class WorkerRatingController extends Controller
             'averageRating',
             'distribution',
             'fiveStarPercentage',
-            'services',
             'filters',
             'sort'
         ));

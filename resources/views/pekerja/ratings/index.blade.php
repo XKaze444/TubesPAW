@@ -111,46 +111,87 @@
             <p>{{ $totalReviews }} ulasan diterima.</p>
         </div>
 
-        {{-- Filter dan sorting ulasan --}}
-        <form method="GET" action="{{ route('pekerja.ratings.index') }}" class="wr-filters">
-            <div class="wr-filter-field">
-                <label for="rating">Rating</label>
-                <select name="rating" id="rating">
-                    <option value="">Semua Bintang</option>
-                    @for ($star = 5; $star >= 1; $star--)
-                        <option value="{{ $star }}" @selected(request('rating') == $star)>
-                            {{ $star }} Bintang
-                        </option>
-                    @endfor
-                </select>
-            </div>
 
-            <div class="wr-filter-field">
-                <label for="service_id">Jenis Layanan</label>
-                <select name="service_id" id="service_id">
-                    <option value="">Semua Layanan</option>
-                    @foreach ($services as $service)
-                        <option value="{{ $service->id }}" @selected(request('service_id') == $service->id)>
-                            {{ $service->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+{{-- Filter dan sorting ulasan --}}
+<form method="GET"
+      action="{{ route('pekerja.ratings.index') }}"
+      class="wr-filters"
+      id="wr-filter-form">
 
-            <div class="wr-filter-field">
-                <label for="sort">Urutkan Tanggal</label>
-                <select name="sort" id="sort">
-                    <option value="latest" @selected($sort === 'latest')>Terbaru ke Terlama</option>
-                    <option value="oldest" @selected($sort === 'oldest')>Terlama ke Terbaru</option>
-                </select>
-            </div>
+    {{-- Filter Rating --}}
+    <div class="wr-filter-field">
+        <label for="rating">Rating</label>
 
-            <div class="wr-filter-actions">
-                <button type="submit" class="wr-filter-submit">Terapkan</button>
-                <a href="{{ route('pekerja.ratings.index') }}" class="wr-filter-reset">Reset</a>
-            </div>
-        </form>
+        <select name="rating" id="rating">
+            <option value="">Semua Bintang</option>
 
+            @for ($star = 5; $star >= 1; $star--)
+                <option value="{{ $star }}"
+                    @selected(request('rating') == $star)>
+                    {{ str_repeat('★', $star) }}
+                    {{ $star }} Bintang
+                </option>
+            @endfor
+        </select>
+    </div>
+
+    {{-- Filter Jenis Layanan --}}
+    <div class="wr-filter-field">
+        <label for="service_type">Jenis Layanan</label>
+
+        <select name="service_type" id="service_type">
+            <option value="">Semua Layanan</option>
+
+            <option value="grooming"
+                @selected(request('service_type') === 'grooming')>
+                Grooming
+            </option>
+
+            <option value="penitipan"
+                @selected(request('service_type') === 'penitipan')>
+                Penitipan
+            </option>
+        </select>
+    </div>
+
+    {{-- Sorting --}}
+    <div class="wr-filter-field">
+        <label for="sort">Urutkan Tanggal</label>
+
+        <select name="sort" id="sort">
+            <option value="latest"
+                @selected($sort === 'latest')>
+                Terbaru ke Terlama
+            </option>
+
+            <option value="oldest"
+                @selected($sort === 'oldest')>
+                Terlama ke Terbaru
+            </option>
+        </select>
+    </div>
+
+    {{-- Actions --}}
+    <div class="wr-filter-actions">
+        <button type="submit" class="wr-filter-submit">
+            Terapkan
+        </button>
+
+        <a href="{{ route('pekerja.ratings.index') }}"
+           class="wr-filter-reset"
+           id="wr-filter-reset">
+            Reset
+        </a>
+    </div>
+
+</form>
+
+
+        <div class="wr-live-status" id="wr-live-status" role="status" aria-live="polite" hidden>
+            <span class="wr-live-spinner"></span> Memperbarui ulasan...
+        </div>
+
+        <div id="wr-results" aria-live="polite">
         @if ($reviews->total() > 0)
             <p class="wr-filter-result">
                 Menampilkan {{ $reviews->firstItem() }}–{{ $reviews->lastItem() }}
@@ -234,7 +275,7 @@
 
             <div class="wr-empty">
                 <div class="wr-empty-icon">☆</div>
-                @if (request()->hasAny(['rating', 'service_id']))
+                @if (request()->hasAny(['rating', 'service_type']))
                     <h3>Ulasan Tidak Ditemukan</h3>
                     <p>Tidak ada ulasan yang sesuai dengan filter yang dipilih. Coba ubah filter atau reset pencarian.</p>
                 @else
@@ -280,8 +321,15 @@
             </div>
 
         @endif
+        </div>
 
     </section>
 
 </div>
+
+
+@push('scripts')
+    <script src="{{ asset('js/worker-rating.js') }}" defer></script>
+@endpush
+
 @endsection
