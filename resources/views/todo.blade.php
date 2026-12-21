@@ -91,6 +91,13 @@
                     <option value="">Prioritas status</option>
                     <option value="terbaru" @selected($filters['urutkan'] === 'terbaru')>Terbaru</option>
                     <option value="terlama" @selected($filters['urutkan'] === 'terlama')>Terlama</option>
+                    <option value="kucing_az" @selected($filters['urutkan'] === 'kucing_az')>
+                        Nama Kucing (A-Z)
+                    </option>
+
+                    <option value="kucing_za" @selected($filters['urutkan'] === 'kucing_za')>
+                        Nama Kucing (Z-A)
+                    </option>
                 </select>
             </label>
         @endrole
