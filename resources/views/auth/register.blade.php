@@ -84,6 +84,14 @@
 
     <p class="hint" id="password-rule">Minimal 8 karakter.</p>
 
+<div class="password-strength">
+    <div class="strength-bar">
+        <div id="strength-fill"></div>
+    </div>
+    <p id="strength-text" aria-live="polite"></p>
+</div>
+
+
     @error('password')
         <p class="error">{{ $message }}</p>
     @enderror
@@ -177,5 +185,36 @@ function checkPasswordMatch() {
 passwordInput.addEventListener('input', checkPasswordMatch);
 confirmInput.addEventListener('input', checkPasswordMatch);
 </script>
+
+<script>
+const passwordField = document.getElementById('password');
+const strengthFill = document.getElementById('strength-fill');
+const strengthText = document.getElementById('strength-text');
+
+passwordField.addEventListener('input', function () {
+    const length = this.value.length;
+
+    if (length === 0) {
+        strengthFill.style.width = '0';
+        strengthText.textContent = '';
+    } else if (length < 8) {
+        strengthFill.style.width = '30%';
+        strengthFill.style.background = '#e05252';
+        strengthText.textContent = 'Password terlalu pendek';
+        strengthText.style.color = '#e05252';
+    } else if (length < 12) {
+        strengthFill.style.width = '65%';
+        strengthFill.style.background = '#e5a329';
+        strengthText.textContent = 'Password cukup';
+        strengthText.style.color = '#e5a329';
+    } else {
+        strengthFill.style.width = '100%';
+        strengthFill.style.background = '#31936b';
+        strengthText.textContent = 'Password lebih kuat';
+        strengthText.style.color = '#31936b';
+    }
+});
+</script>
+
 </body>
 </html>

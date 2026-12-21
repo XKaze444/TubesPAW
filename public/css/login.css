@@ -594,3 +594,27 @@ input[aria-invalid="true"] {
 #password-match-message:not(.error) {
     color: #31936b;
 }
+
+.password-strength {
+    margin-top: 8px;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 6px;
+    background: #e8e8f3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#strength-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+#strength-text {
+    margin-top: 6px;
+    font-size: 0.8rem;
+}
