@@ -66,7 +66,13 @@
                         required
                         @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                     >
-                    <button type="button" class="toggle" id="toggle" aria-controls="password">
+                    <button
+                        type="button"
+                        class="toggle"
+                        id="toggle"
+                        aria-controls="password"
+                        aria-pressed="false"
+                    >
                         Tampilkan
                     </button>
                 </div>
@@ -90,14 +96,16 @@
 </main>
 
 <script>
-    const input = document.getElementById('password');
-    const toggle = document.getElementById('toggle');
+   const input = document.getElementById('password');
+const toggle = document.getElementById('toggle');
 
-    toggle.addEventListener('click', () => {
-        const hidden = input.type === 'password';
-        input.type = hidden ? 'text' : 'password';
-        toggle.textContent = hidden ? 'Sembunyikan' : 'Tampilkan';
-    });
+toggle.addEventListener('click', () => {
+    const hidden = input.type === 'password';
+
+    input.type = hidden ? 'text' : 'password';
+    toggle.textContent = hidden ? 'Sembunyikan' : 'Tampilkan';
+    toggle.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+});
 </script>
 </body>
 </html>
