@@ -38,6 +38,10 @@
 
             <h2>Selamat datang kembali</h2>
 
+            @if (session('success'))
+                <p role="status">{{ session('success') }}</p>
+            @endif
+
             <div class="field">
                 <label for="email">Email</label>
                 <input

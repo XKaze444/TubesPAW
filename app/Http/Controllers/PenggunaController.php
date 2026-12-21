@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\AccountDeleter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
@@ -117,18 +118,18 @@ $roles = Role::withCount('users')->orderBy('position')->orderBy('id')->get();
         return redirect()->route('pengguna.index')->with('success', 'Pengguna berhasil diperbarui.');
     }
 
-    public function destroy(User $user)
+    public function destroy(User $user, AccountDeleter $deleter)
     {
         abort_unless(auth()->user()?->hasRole('admin'), 403);
         if ($user->id === auth()->id()) {
             return back()->with('error', 'Kamu tidak bisa menghapus akunmu sendiri.');
         }
 
-        if ($this->isLastAdmin($user)) {
-            return back()->with('error', 'Admin terakhir tidak bisa dihapus.');
+        if ($reason = $deleter->blocker($user)) {
+            return back()->with('error', $reason);
         }
 
-        $user->delete();
+        $deleter->delete($user);
 
         return redirect()->route('pengguna.index')->with('success', 'Pengguna berhasil dihapus.');
     }

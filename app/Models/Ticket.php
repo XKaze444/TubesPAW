@@ -65,8 +65,8 @@ public function scopeBerjalan(Builder $query): Builder
         });
 }
 
-public function user()    { return $this->belongsTo(User::class); }
-public function worker()  { return $this->belongsTo(User::class, 'worker_id'); }
+public function user()    { return $this->belongsTo(User::class)->withTrashed(); }
+public function worker()  { return $this->belongsTo(User::class, 'worker_id')->withTrashed(); }
 public function cat()     { return $this->belongsTo(Cat::class); }
 public function service() { return $this->belongsTo(Service::class); }
 

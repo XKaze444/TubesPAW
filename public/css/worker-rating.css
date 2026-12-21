@@ -396,3 +396,115 @@
         justify-content: center;
     }
 }
+
+/* Filter dan sorting ulasan */
+.wr-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border, #d9ddf2);
+    background: #fbfbfe;
+}
+
+.wr-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.wr-filter-field label {
+    color: var(--ink, #1e2457);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.wr-filter-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border, #d9ddf2);
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--ink, #1e2457);
+    font: inherit;
+    font-size: .82rem;
+}
+
+.wr-filter-field select:focus {
+    border-color: #3d4a9e;
+    box-shadow: 0 0 0 3px rgba(61, 74, 158, .10);
+}
+
+.wr-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wr-filter-submit,
+.wr-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.wr-filter-submit {
+    border: 1px solid #3d4a9e;
+    background: #3d4a9e;
+    color: #fff;
+}
+
+.wr-filter-submit:hover {
+    background: #2d3880;
+}
+
+.wr-filter-reset {
+    border: 1px solid var(--border, #d9ddf2);
+    background: #fff;
+    color: #3d4a9e;
+}
+
+.wr-filter-reset:hover {
+    background: #e8eaff;
+}
+
+.wr-filter-result {
+    margin: 0;
+    padding: 13px 24px 0;
+    color: var(--muted, #6a70a0);
+    font-size: .78rem;
+}
+
+@media (max-width: 850px) {
+    .wr-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wr-filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .wr-filters {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .wr-filter-actions {
+        grid-column: auto;
+    }
+}

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\AccountDeleter;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -82,5 +84,29 @@ class ProfileController extends Controller
         return redirect()
             ->route('profile.index')
             ->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    public function destroy(Request $request, AccountDeleter $deleter)
+    {
+        $request->validateWithBag('deleteAccount', [
+            'delete_password' => ['required', 'current_password'],
+        ], [
+            'delete_password.required' => 'Masukkan password untuk menghapus akun.',
+            'delete_password.current_password' => 'Password tidak sesuai.',
+        ]);
+
+        $user = $request->user();
+
+        if ($reason = $deleter->blocker($user)) {
+            return back()->with('error', $reason);
+        }
+
+        Auth::logout();
+        $deleter->delete($user);
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'Akun berhasil dihapus.');
     }
 }

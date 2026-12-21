@@ -91,7 +91,7 @@ body {
     width: clamp(150px, 18vw, 230px);
     height: auto;
 
-    right: -20px;
+    right: -60px;
     top: 55%;
 
     transform: translateY(-50%);

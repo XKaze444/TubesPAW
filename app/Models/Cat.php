@@ -13,6 +13,6 @@ protected function casts(): array
     return ['birth_date' => 'date', 'weight' => 'decimal:2'];
 }
 
-public function user()    { return $this->belongsTo(User::class); }
+public function user()    { return $this->belongsTo(User::class)->withTrashed(); }
 public function tickets() { return $this->hasMany(Ticket::class); }
 }

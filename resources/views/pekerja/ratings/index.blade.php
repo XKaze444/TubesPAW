@@ -111,6 +111,53 @@
             <p>{{ $totalReviews }} ulasan diterima.</p>
         </div>
 
+        {{-- Filter dan sorting ulasan --}}
+        <form method="GET" action="{{ route('pekerja.ratings.index') }}" class="wr-filters">
+            <div class="wr-filter-field">
+                <label for="rating">Rating</label>
+                <select name="rating" id="rating">
+                    <option value="">Semua Bintang</option>
+                    @for ($star = 5; $star >= 1; $star--)
+                        <option value="{{ $star }}" @selected(request('rating') == $star)>
+                            {{ $star }} Bintang
+                        </option>
+                    @endfor
+                </select>
+            </div>
+
+            <div class="wr-filter-field">
+                <label for="service_id">Jenis Layanan</label>
+                <select name="service_id" id="service_id">
+                    <option value="">Semua Layanan</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}" @selected(request('service_id') == $service->id)>
+                            {{ $service->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="wr-filter-field">
+                <label for="sort">Urutkan Tanggal</label>
+                <select name="sort" id="sort">
+                    <option value="latest" @selected($sort === 'latest')>Terbaru ke Terlama</option>
+                    <option value="oldest" @selected($sort === 'oldest')>Terlama ke Terbaru</option>
+                </select>
+            </div>
+
+            <div class="wr-filter-actions">
+                <button type="submit" class="wr-filter-submit">Terapkan</button>
+                <a href="{{ route('pekerja.ratings.index') }}" class="wr-filter-reset">Reset</a>
+            </div>
+        </form>
+
+        @if ($reviews->total() > 0)
+            <p class="wr-filter-result">
+                Menampilkan {{ $reviews->firstItem() }}–{{ $reviews->lastItem() }}
+                dari {{ $reviews->total() }} ulasan yang sesuai.
+            </p>
+        @endif
+
         @forelse ($reviews as $review)
 
             <article class="wr-review">
@@ -187,8 +234,13 @@
 
             <div class="wr-empty">
                 <div class="wr-empty-icon">☆</div>
-                <h3>Belum Ada Ulasan</h3>
-                <p>Rating akan muncul setelah pengguna memberikan penilaian terhadap layananmu.</p>
+                @if (request()->hasAny(['rating', 'service_id']))
+                    <h3>Ulasan Tidak Ditemukan</h3>
+                    <p>Tidak ada ulasan yang sesuai dengan filter yang dipilih. Coba ubah filter atau reset pencarian.</p>
+                @else
+                    <h3>Belum Ada Ulasan</h3>
+                    <p>Rating akan muncul setelah pengguna memberikan penilaian terhadap layananmu.</p>
+                @endif
             </div>
 
         @endforelse

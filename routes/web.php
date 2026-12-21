@@ -80,6 +80,10 @@ Route::get('/profile/edit', [ProfileController::class, 'edit'])
 
 Route::put('/profile', [ProfileController::class, 'update'])
     ->name('profile.update');
+
+Route::delete('/profile', [ProfileController::class, 'destroy'])
+    ->middleware('throttle:6,1')
+    ->name('profile.destroy');
     // Nanti bisa ditambahkan:
     // Route::get('/profile/edit', ...)->name('profile.edit');
 });

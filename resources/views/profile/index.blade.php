@@ -23,6 +23,9 @@
         @if (session('success'))
     <div class="notice">{{ session('success') }}</div>
 @endif
+        @if (session('error'))
+            <div class="profile-alert">{{ session('error') }}</div>
+        @endif
 
         <div class="profile-header">
             <h1>Profile Saya</h1>
@@ -120,7 +123,7 @@
                     <button
                         type="button"
                         class="profile-btn profile-btn-danger"
-                        onclick="confirmDelete()">
+                        onclick="document.getElementById('deleteDialog').showModal()">
                         Hapus Akun
                     </button>
 
@@ -134,10 +137,34 @@
     
 </main>
 
-<script>
-    function confirmDelete() {
-        alert('Fitur hapus akun belum tersedia.');
-    }
-</script>
+<dialog id="deleteDialog" class="profile-dialog" aria-labelledby="deleteDialogTitle">
+    <form method="POST" action="{{ route('profile.destroy') }}">
+        @csrf
+        @method('DELETE')
+
+        <h2 id="deleteDialogTitle">Hapus akun?</h2>
+        <p>
+            Akun dan data pribadimu akan dihapus dan tidak bisa dikembalikan.
+            Riwayat transaksi tetap disimpan tanpa identitasmu.
+        </p>
+
+        <label for="delete_password">Password</label>
+        <input type="password" id="delete_password" name="delete_password"
+               autocomplete="current-password" required>
+        @if ($errors->deleteAccount->has('delete_password'))
+            <span class="profile-dialog-error">{{ $errors->deleteAccount->first('delete_password') }}</span>
+        @endif
+
+        <div class="profile-dialog-actions">
+            <button type="button" class="profile-btn"
+                    onclick="this.closest('dialog').close()">Batal</button>
+            <button type="submit" class="profile-btn profile-btn-danger">Ya, hapus akun</button>
+        </div>
+    </form>
+</dialog>
+
+@if ($errors->deleteAccount->any())
+    <script>document.getElementById('deleteDialog').showModal();</script>
+@endif
 
 @endsection
