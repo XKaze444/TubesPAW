@@ -191,34 +191,55 @@ input[aria-invalid="true"] {
    TOGGLE PASSWORD
 ========================================= */
 
-.password {
-    position: relative;
-}
 
-.password input {
-    padding-right: 120px;
-}
-
-.toggle {
-    position: absolute;
-    top: 0;
-    right: 0;
-
-    height: 52px;
-    padding: 0 16px;
-
-    border: 0;
+.password-toggle {
+    margin-top: 8px;
+    padding: 0;
+    border: none;
     background: transparent;
-
-    color: var(--ink);
+    color: var(--accent);
     font: inherit;
+    font-size: 0.875rem;
     font-weight: 600;
-
     cursor: pointer;
 }
 
-.toggle:hover {
-    color: var(--accent);
+.password-toggle:hover {
+    text-decoration: underline;
+}
+
+.password-toggle:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 50px;
+    box-sizing: border-box;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    color: #252650;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #484a9c;
+    border-radius: 5px;
 }
 
 /* =========================================
@@ -505,4 +526,54 @@ input[aria-invalid="true"] {
         scroll-behavior: auto !important;
         transition: none !important;
     }
+}
+
+
+/* Password input with eye icon */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 60px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 50px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-left: 1px solid #d8d9f0;
+    border-radius: 0;
+    background: transparent;
+
+    color: #252650;
+    cursor: pointer;
+}
+
+.eye-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.password-toggle:hover {
+    color: #484a9c;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #484a9c;
+    outline-offset: 2px;
+    border-radius: 4px;
 }

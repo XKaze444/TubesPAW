@@ -55,25 +55,65 @@
                 @enderror
             </div>
 
-            <div class="field">
-                <label for="password">Kata sandi</label>
-                <input id="password" name="password" type="password"
-                       autocomplete="new-password" required
-                       aria-describedby="password-rule"
-                       @error('password') aria-invalid="true" @enderror>
-                <p class="hint" id="password-rule">Minimal 8 karakter.</p>
-                @error('password')
-                    <p class="error">{{ $message }}</p>
-                @enderror
-            </div>
+            
+            
 
-            <div class="field">
-                <label for="password_confirmation">Ulangi kata sandi</label>
-                <input id="password_confirmation"
-                       name="password_confirmation"
-                       type="password"
-                       autocomplete="new-password" required>
-            </div>
+<div class="field">
+    <label for="password">Kata sandi</label>
+
+    <div class="password-wrapper">
+        <input id="password" name="password" type="password"
+               autocomplete="new-password" required
+               aria-describedby="password-rule"
+               @error('password') aria-invalid="true" @enderror>
+
+        <button type="button" class="password-toggle"
+                data-toggle-password="password"
+                aria-label="Tampilkan kata sandi"
+                aria-pressed="false">
+
+            <svg class="eye-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+
+    <p class="hint" id="password-rule">Minimal 8 karakter.</p>
+
+    @error('password')
+        <p class="error">{{ $message }}</p>
+    @enderror
+</div>
+
+<div class="field">
+    <label for="password_confirmation">Ulangi kata sandi</label>
+
+    <div class="password-wrapper">
+        <input id="password_confirmation"
+               name="password_confirmation"
+               type="password"
+               autocomplete="new-password" required>
+
+        <button type="button" class="password-toggle"
+                data-toggle-password="password_confirmation"
+                aria-label="Tampilkan kata sandi"
+                aria-pressed="false">
+
+            <svg class="eye-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
 
             <button type="submit" class="submit">Daftar</button>
 
@@ -84,5 +124,35 @@
         </form>
     </section>
 </main>
+
+
+
+<script>
+document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+    const input = document.getElementById(button.dataset.togglePassword);
+
+    const eye = button.querySelector('svg');
+
+    button.addEventListener('click', () => {
+        const show = input.type === 'password';
+
+        input.type = show ? 'text' : 'password';
+
+        button.setAttribute(
+            'aria-label',
+            show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+        );
+
+        button.setAttribute('aria-pressed', String(show));
+
+        eye.innerHTML = show
+            ? '<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-4 4.8"/><path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>'
+            : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+    });
+});
+</script>
+
+
+
 </body>
 </html>
