@@ -19,6 +19,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\WorkerRatingController;
 use App\Http\Controllers\BoardingRoomController;
+use App\Http\Controllers\GroomingServiceController;
 
 
 Route::redirect('/', '/login');
@@ -115,6 +116,11 @@ Route::middleware('role:admin')->group(function () {
     ->except('show')
     ->parameters(['kelola-penitipan' => 'room'])
     ->names('kelola-penitipan');
+
+    Route::resource('kelola-grooming', GroomingServiceController::class)
+    ->except('show')
+    ->parameters(['kelola-grooming' => 'service'])
+    ->names('kelola-grooming');
 
     
 });

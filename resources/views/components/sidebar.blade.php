@@ -42,6 +42,11 @@
                 Kelola Penitipan
             </a>
 
+            <a href="{{ route('kelola-grooming.index') }}"
+               @if (request()->routeIs('kelola-grooming.*')) aria-current="page" @endif>
+                Kelola Grooming
+            </a>
+
             <a href="{{ route('laporan.index') }}"
                @if (request()->routeIs('laporan.*')) aria-current="page" @endif>
                 Lihat Laporan

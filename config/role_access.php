@@ -34,5 +34,6 @@ return [
         ['Manajemen role', 'Buat, ubah, hapus, dan urutkan role', ['admin']],
         ['Daftar pengguna', 'Melihat, mengubah, dan menghapus akun pengguna', ['admin']],
         ['Kelola penitipan', 'Atur harga, kapasitas, dan status kamar penitipan', ['admin']],
+        ['Kelola grooming', 'Tambah, ubah, hapus, dan atur harga layanan grooming', ['admin']],
     ],
 ];
