@@ -19,7 +19,9 @@ class EscalateUnclaimedTickets extends Command
         $tickets = Ticket::where('status', TicketStatus::Menunggu->value)
             ->whereNull('worker_id')
             ->whereNull('escalated_at')
-            ->where('created_at', '<=', $limit)
+            // Hanya yang sudah dibayar, waktunya dihitung sejak pembayaran
+            ->sudahMasuk()
+            ->where('paid_at', '<=', $limit)
             ->get();
 
         $sent = 0;

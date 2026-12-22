@@ -33,7 +33,8 @@ class NotificationController extends Controller
 
         $ticket = Ticket::find($notification->data['ticket_id'] ?? null); // soft-deleted -> null
 
-        if (! $ticket) {
+        // Notifikasi lama dari tiket yang belum dibayar tidak boleh membuka halaman staff
+        if (! $ticket || ($user->hasAnyRole(['admin', 'pekerja']) && ! $ticket->sudahMasuk())) {
             return redirect()->route('notifications.index')
                 ->with('error', 'Tiket ini sudah tidak tersedia.');
         }

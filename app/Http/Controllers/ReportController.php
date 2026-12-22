@@ -330,7 +330,7 @@ public function transaksiCsv(Request $request): StreamedResponse
     // Laporan tiket dihitung dari tanggal tiket dibuat
     private function tiketBase(Carbon $dari, Carbon $sampai)
     {
-        return Ticket::query()->whereBetween('created_at', [$dari, $sampai]);
+        return Ticket::query()->sudahMasuk()->whereBetween('created_at', [$dari, $sampai]);
     }
 
     private function tiketPerStatus(Carbon $dari, Carbon $sampai)

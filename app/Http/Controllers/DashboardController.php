@@ -33,6 +33,8 @@ class DashboardController extends Controller
 
         if (!$isStaff) {
             $base->where('user_id', $user->id);
+        } else {
+            $base->sudahMasuk();
         }
 
         $now = now();

@@ -33,6 +33,57 @@
         <div class="notice">{{ session('error') }}</div>
     @endif
 
+    {{-- BELUM DIBAYAR: belum masuk daftar tiket dan belum dilihat pekerja --}}
+    @if ($unpaidTickets->isNotEmpty())
+        <div class="groom-form-card groom-ticket-card">
+            <div class="groom-ticket-heading">
+                <h3>Menunggu Pembayaran</h3>
+                <span>{{ $unpaidTickets->count() }} tiket</span>
+            </div>
+            <p>Tiket di bawah ini baru diproses setelah dibayar.</p>
+
+            <div class="groom-table-wrap">
+                <table class="groom-table">
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Jenis</th>
+                            <th>Kucing</th>
+                            <th>Layanan</th>
+                            <th>Total</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($unpaidTickets as $ticket)
+                            <tr>
+                                <td class="groom-ticket-code">{{ $ticket->code }}</td>
+                                <td>{{ $ticket->type->name }}</td>
+                                <td>{{ $ticket->cat?->name ?? 'Kucing tidak ditemukan' }}</td>
+                                <td>{{ $ticket->service->name }}</td>
+                                <td>Rp {{ number_format($ticket->total_price, 0, ',', '.') }}</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <a href="{{ route('pengguna.tickets.pay', $ticket) }}" class="groom-btn groom-btn-primary">Bayar</a>
+                                        <a href="{{ route('pengguna.tickets.show', $ticket) }}" class="groom-btn">Detail</a>
+                                        @can('delete', $ticket)
+                                            <form method="POST" action="{{ route('pengguna.tickets.cancel', $ticket) }}"
+                                                  onsubmit="return confirm('Batalkan tiket ini?')">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="groom-btn groom-btn-danger">Batalkan Tiket</button>
+                                            </form>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
     {{-- FILTER --}}
     <form method="GET" action="{{ route('pengguna.tickets.index') }}" class="todo-filter" data-auto-filter autocomplete="off">
         <label>

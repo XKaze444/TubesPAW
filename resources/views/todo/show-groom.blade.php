@@ -17,9 +17,25 @@
             <p>Informasi lengkap tiket {{ $ticket->code }}.</p>
         </div>
 
-        <a href="{{ route('todo.index') }}" class="gs-btn">
-            Kembali
-        </a>
+        <div class="gs-header-actions">
+            <a href="{{ route('todo.index') }}" class="gs-btn">
+                Kembali
+            </a>
+
+            {{-- Syaratnya sama dengan TodoController::take() --}}
+            @role('pekerja')
+                @if ($ticket->status === \App\Enums\TicketStatus::Menunggu
+                    && $ticket->payment_status === \App\Enums\PaymentStatus::Dibayar
+                    && ! $ticket->worker_id)
+                    <form method="POST" action="{{ route('todo.take', $ticket) }}">
+                        @csrf
+                        <button type="submit" class="gs-btn gs-btn-primary">
+                            {{ $ticket->isDijemput() ? 'Ambil & Jemput' : 'Ambil Tiket' }}
+                        </button>
+                    </form>
+                @endif
+            @endrole
+        </div>
     </div>
 
     @if (session('status'))

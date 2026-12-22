@@ -46,6 +46,27 @@ public function canPay(): bool
         && ! in_array($this->status, [TicketStatus::Ditolak, TicketStatus::Dibatalkan]);
 }
 
+// Tiket baru "masuk" (kelihatan staff) setelah dibayar. Tiket lama yang belum
+// dibayar tapi sudah dipegang pekerja tetap dianggap masuk supaya tidak nyangkut.
+public function sudahMasuk(): bool
+{
+    return $this->payment_status === PaymentStatus::Dibayar || $this->worker_id !== null;
+}
+
+public function scopeSudahMasuk(Builder $query): Builder
+{
+    return $query->where(function (Builder $q) {
+        $q->where('payment_status', PaymentStatus::Dibayar->value)
+          ->orWhereNotNull('worker_id');
+    });
+}
+
+public function scopeBelumMasuk(Builder $query): Builder
+{
+    return $query->where('payment_status', PaymentStatus::BelumBayar->value)
+        ->whereNull('worker_id');
+}
+
 public function scopeHistory(Builder $query): Builder
 {
     return $query->where(function (Builder $q) {

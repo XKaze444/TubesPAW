@@ -61,6 +61,7 @@ public function index(Request $request)
     }
 
     $tickets = Ticket::with(['user', 'cat', 'service', 'worker'])
+        ->sudahMasuk()
         // Pekerja hanya melihat tiket yang masih aktif, admin melihat semuanya
         ->when(! $isAdmin, fn ($q) => $q->whereIn('status', [
             self::MENUNGGU, self::DIAMBIL, self::DIKERJAKAN,
@@ -174,11 +175,12 @@ public function index(Request $request)
 
         $updated = Ticket::whereKey($ticket->id)
             ->where('status', self::MENUNGGU)
+            ->where('payment_status', PaymentStatus::Dibayar->value)
             ->whereNull('worker_id')
             ->update($attrs);
 
         if (! $updated) {
-            return back()->with('status', "Tiket {$ticket->code} sudah diambil pekerja lain.");
+            return back()->with('status', "Tiket {$ticket->code} belum dibayar atau sudah diambil pekerja lain.");
         }
 TicketNotifier::statusChanged($ticket->refresh(), $request->user());
         return back()->with('status', $dijemput
@@ -213,11 +215,12 @@ TicketNotifier::statusChanged($ticket->refresh(), $request->user());
     // Update bersyarat: gagal kalau tiket keburu diambil pekerja lain
     $updated = Ticket::whereKey($ticket->id)
         ->where('status', self::MENUNGGU)
+        ->where('payment_status', PaymentStatus::Dibayar->value)
         ->whereNull('worker_id')
         ->update($attrs);
 
     if (! $updated) {
-        return back()->with('status', "Tiket {$ticket->code} sudah diambil atau statusnya berubah.");
+        return back()->with('status', "Tiket {$ticket->code} belum dibayar, sudah diambil, atau statusnya berubah.");
     }
 
     $ticket->refresh();
@@ -231,6 +234,7 @@ TicketNotifier::statusChanged($ticket->refresh(), $request->user());
 
 public function edit(Ticket $ticket)
     {
+        abort_unless($ticket->sudahMasuk(), 404);
         $this->abortIfLocked($ticket);
 
         $ticket->load(['user', 'cat', 'service', 'worker']);
@@ -244,6 +248,7 @@ public function edit(Ticket $ticket)
 
     public function update(Request $request, Ticket $ticket)
     {
+        abort_unless($ticket->sudahMasuk(), 404);
         $this->abortIfLocked($ticket);
 
         $allowed = collect($this->statusOptions($ticket))->map(fn ($s) => $s->value)->all();
@@ -354,6 +359,7 @@ if ($ticket->wasChanged('status')) {
 
     public function destroy(Ticket $ticket)
     {
+        abort_unless($ticket->sudahMasuk(), 404);
         $ticket->delete();
 
         return back()->with('status', "Tiket {$ticket->code} dihapus.");
@@ -361,6 +367,8 @@ if ($ticket->wasChanged('status')) {
 
 public function show(Ticket $ticket)
 {
+    abort_unless($ticket->sudahMasuk(), 404);
+
     $ticket->load(['user', 'cat', 'service', 'worker']);
 
     $workers = collect();

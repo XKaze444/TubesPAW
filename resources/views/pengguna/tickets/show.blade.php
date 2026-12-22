@@ -39,7 +39,7 @@
                     {{ $ticket->status->name }}
                 </span>
                 <span class="groom-payment-status">
-                    {{ $ticket->payment_status->name }}
+                    {{ $ticket->payment_status->label() }}
                 </span>
             </div>
         </div>
@@ -147,6 +147,13 @@
         @endif
 
         <div class="groom-detail-actions">
+            @if ($ticket->canPay())
+                <a href="{{ route('pengguna.tickets.pay', $ticket) }}"
+                   class="groom-btn groom-btn-primary">
+                    Bayar Sekarang
+                </a>
+            @endif
+
             @can('update', $ticket)
                 <a href="{{ route('pengguna.tickets.edit', $ticket) }}"
                    class="groom-btn groom-btn-primary">

@@ -51,6 +51,12 @@
 .gs-btn:hover { background: var(--ground); border-color: var(--muted); }
 .gs-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+.gs-btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
+.gs-btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+.gs-header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gs-header-actions form { margin: 0; }
+
 /* ---------- Header tiket: stub kuning ---------- */
 
 .gs-ticket-header {
@@ -239,6 +245,8 @@
 
 @media (max-width: 700px) {
     .groom-show-header { align-items: flex-start; flex-direction: column; }
+    .gs-header-actions { width: 100%; }
+    .gs-header-actions > * { flex: 1; }
     .groom-show-header .gs-btn { width: 100%; }
 
     .gs-card-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }

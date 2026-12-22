@@ -43,6 +43,7 @@ class TicketController extends Controller
         $tickets = Ticket::with(['cat', 'service', 'worker'])
             ->where('user_id', auth()->id())
             ->berjalan()
+            ->sudahMasuk()
             ->when($status, fn ($q, $v) => $q->where('status', $v->value))
             ->when($type, fn ($q, $v) => $q->where('type', $v->value))
             ->when($payment, fn ($q, $v) => $q->where('payment_status', $v->value))
@@ -60,7 +61,16 @@ class TicketController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        // Belum dibayar: ditampilkan terpisah, belum masuk daftar tiket
+        $unpaidTickets = Ticket::with(['cat', 'service'])
+            ->where('user_id', auth()->id())
+            ->berjalan()
+            ->belumMasuk()
+            ->latest()
+            ->get();
+
         return view('pengguna.tickets.index', [
+            'unpaidTickets' => $unpaidTickets,
             'tickets'       => $tickets,
             'statusOptions' => $statusOptions,
             'filters'       => [
@@ -102,8 +112,6 @@ public function store(GroomingTicketRequest $request)
         'total_price' => $service->price + $fee,
         
     ]);
-
-    TicketNotifier::newTicket($ticket);
 
     return redirect()->route('pengguna.tickets.pay', $ticket)
         ->with('success', 'Tiket grooming berhasil dibuat. Silakan lanjut bayar.');
@@ -178,7 +186,9 @@ public function cancel(Ticket $ticket)
         ]);
     });
 
-TicketNotifier::cancelled($ticket->refresh());
+if ($ticket->refresh()->sudahMasuk()) {
+    TicketNotifier::cancelled($ticket);
+}
 
     return redirect()->route('pengguna.tickets.index')
         ->with('success', 'Tiket berhasil dibatalkan.');
@@ -246,8 +256,6 @@ public function storeBoarding(BoardingTicketRequest $request)
             'total_price' => ($days * $service->price) + $fee,
         ]);
     });
-
-    TicketNotifier::newTicket($ticket);
 
     return redirect()->route('pengguna.tickets.pay', $ticket)
         ->with('success', 'Tiket penitipan berhasil dibuat. Silakan lanjut bayar.');

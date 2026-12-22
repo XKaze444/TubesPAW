@@ -48,7 +48,10 @@ public function pay(Ticket $ticket)
         return $fresh;
     });
 if (! $alreadyPaid) {
-    TicketNotifier::paid($paid);
+    // Tiket baru masuk antrean setelah dibayar
+    $paid->worker_id === null
+        ? TicketNotifier::newTicket($paid)
+        : TicketNotifier::paid($paid);
 }
     $target = $paid->status === TicketStatus::Selesai
         ? route('pengguna.history.index', ['jenis' => $paid->isPenitipan() ? 'penitipan' : 'grooming'])

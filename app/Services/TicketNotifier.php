@@ -10,19 +10,19 @@ use Illuminate\Support\Facades\Notification;
 
 class TicketNotifier
 {
-    // Pengguna buat tiket -> admin + semua pekerja
+    // Tiket baru dibayar -> admin + semua pekerja
     public static function newTicket(Ticket $ticket): void
     {
         self::send(
             self::staff(['admin', 'pekerja']),
             $ticket,
             'Tiket baru',
-            "Tiket {$ticket->code} masuk dan menunggu pekerja.",
+            "Tiket {$ticket->code} sudah dibayar dan menunggu pekerja.",
             except: $ticket->user,
         );
     }
 
-    // Pembayaran masuk -> admin + pekerja yang memegang tiket (kalau ada)
+    // Pembayaran untuk tiket yang sudah dipegang pekerja -> admin + pekerja itu
     public static function paid(Ticket $ticket): void
     {
         self::send(
@@ -88,7 +88,7 @@ class TicketNotifier
 // Tiket menunggu terlalu lama -> admin
 public static function escalated(Ticket $ticket): void
 {
-    $minutes = max(1, (int) $ticket->created_at->diffInMinutes(now()));
+    $minutes = max(1, (int) ($ticket->paid_at ?? $ticket->created_at)->diffInMinutes(now()));
 
     self::send(
         self::staff(['admin']),
