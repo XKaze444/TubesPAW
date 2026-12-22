@@ -68,7 +68,9 @@ Route::middleware('auth')->group(function () {
 });
 Route::get('/article', [ArticleController::class, 'index'])
     ->name('article');
-    Route::view('/about', 'about')->name('about');
+    Route::view('/about', 'about')
+    ->middleware('role:pengguna|admin')
+    ->name('about');
     Route::view('/wash-now', 'wash-now')->name('wash-now');
 
 
@@ -163,5 +165,7 @@ Route::middleware(['auth', 'role:pekerja'])->group(function () {
         ->name('pekerja.ratings.index');
 });
 
-Route::get('/laporan/tiket/export/csv',   [ReportController::class, 'tiketCsv'])->name('laporan.export.csv');
-Route::get('/laporan/transaksi/export/csv', [ReportController::class, 'transaksiCsv'])->name('laporan.transaksi.csv');
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/laporan/tiket/export/csv', [ReportController::class, 'tiketCsv'])->name('laporan.export.csv');
+    Route::get('/laporan/transaksi/export/csv', [ReportController::class, 'transaksiCsv'])->name('laporan.transaksi.csv');
+});

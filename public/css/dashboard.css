@@ -63,10 +63,12 @@ body:has(.dashboard-page) { background: #f3f4fc; }
 
 .dashboard-header h1 {
     margin: 0;
+    margin-top: -75px;
+    margin-left: 0px;
     color: var(--dashboard-ink);
     font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
     font-size: clamp(36px, 5vw, 54px);
-    font-weight: 700;
+    font-weight: 1000;
     line-height: 1.05;
     letter-spacing: -1px;
 }
@@ -95,6 +97,7 @@ body:has(.dashboard-page) { background: #f3f4fc; }
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.3px;
+    margin-top:0;
 }
 
 .dashboard-section-heading p {

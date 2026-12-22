@@ -544,7 +544,7 @@ input[aria-invalid="true"] {
 .password-toggle {
     position: absolute;
     right: 0;
-    top: 50%;
+    top: 35%;
     transform: translateY(-50%);
 
     width: 50px;

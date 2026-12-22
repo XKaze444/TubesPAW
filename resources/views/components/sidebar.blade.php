@@ -73,10 +73,12 @@
                 Article
             </a>
 
-            <a href="{{ route('about') }}"
-               @if (request()->routeIs('about')) aria-current="page" @endif>
-                About Us
-            </a>
+@if (!auth()->user()->hasRole('pekerja'))
+    <a href="{{ route('about') }}"
+       @if (request()->routeIs('about')) aria-current="page" @endif>
+        About Us
+    </a>
+@endif
         @endif
 
         @if (auth()->user()->hasRole('pengguna'))

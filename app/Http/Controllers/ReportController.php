@@ -23,7 +23,33 @@ class ReportController extends Controller
     {
         return view('laporan.index');
     }
+public function transaksiCsv(Request $request): StreamedResponse
+{
+    [$dari, $sampai] = $this->range($request);
+    $query = $this->transaksiBase($dari, $sampai)->with(['user', 'service'])->orderBy('paid_at');
+    $nama  = 'laporan-transaksi-' . $dari->format('Ymd') . '-' . $sampai->format('Ymd') . '.csv';
 
+    return response()->streamDownload(function () use ($query) {
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF"); // biar Excel baca UTF-8
+        fputcsv($out, ['Kode', 'Tanggal Bayar', 'Pemilik', 'Jenis', 'Layanan', 'Harga Layanan', 'Ongkir', 'Total']);
+
+        foreach ($query->lazy(500) as $t) {
+            fputcsv($out, [
+                $t->code,
+                $t->paid_at->format('d/m/Y H:i'),
+                $t->user->name ?? '-',
+                $t->type->name,
+                $t->service->name ?? '-',
+                (int) ($t->total_price - $t->pickup_fee),
+                (int) $t->pickup_fee,
+                (int) $t->total_price,
+            ]);
+        }
+
+        fclose($out);
+    }, $nama, ['Content-Type' => 'text/csv; charset=UTF-8']);
+}
     // ---------- Laporan transaksi ----------
 
     public function transaksi(Request $request)
