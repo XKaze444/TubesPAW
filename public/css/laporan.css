@@ -814,3 +814,15 @@
     background: var(--lap-accent-dark);
     box-shadow: 0 7px 16px rgba(61, 74, 158, .2);
 }
+/* Menyamakan warna tombol Export PDF dan Export CSV */
+.todo-header-actions .todo-btn-primary {
+    background: #3d4a9e !important;
+    color: #ffffff !important;
+    border-color: #3d4a9e !important;
+}
+
+.todo-header-actions .todo-btn-primary:hover {
+    background: #303b85 !important;
+    border-color: #303b85 !important;
+    color: #ffffff !important;
+}
